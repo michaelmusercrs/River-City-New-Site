@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
 const navLinks = [
@@ -57,6 +57,7 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
+              <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
               <div className="flex flex-col items-center space-y-6 pt-16">
                 {navLinks.map(link => (
                   <NavLink key={link.href} {...link} onClick={() => setSheetOpen(false)} />
