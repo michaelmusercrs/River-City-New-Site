@@ -44,6 +44,7 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
     if (isBrendon) return "black truck";
+    if (isHunter) return "tan silverado truck";
     return "professional portrait headshot";
   };
 
@@ -121,11 +122,14 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
                 </>
               ) : isHunter ? (
                 <>
-                 <p>
+                  <p>
                     Hunter has been with River City since day 1. He enjoys playing on his off time.
                   </p>
                   <p>
                     He is married to Mary Rivers and they have 2 babies, one child and a dog named Bandit.
+                  </p>
+                   <p>
+                    You can expect Hunter to arrive at your property in a tan Chevy Silverado Z71, ready to provide a thorough inspection.
                   </p>
                 </>
               ) : (
