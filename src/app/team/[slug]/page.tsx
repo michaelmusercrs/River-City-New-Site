@@ -86,6 +86,18 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
                     . This connection to the community reinforces our company's identity as a trusted, local business.
                   </p>
                 </>
+              ) : isBrendon ? (
+                <>
+                  <p>
+                    As the son of owner Chris Muse, Brendon is proud to be the 3rd generation in the family business. He brings a deep-rooted passion for quality craftsmanship and customer service to his role as a Sales Inspector.
+                  </p>
+                  <p>
+                    When he's not on a roof, Brendon is a devoted husband to his beautiful wife, A'Lena Muse, and a passionate fan of Alabama football. He takes pride in upholding the family legacy of trust and excellence that River City Roofing Solutions is known for.
+                  </p>
+                  <p>
+                    Don't be surprised when he pulls up to your property in his signature black Dodge Ram 2500 Cummins dually – a truck as reliable and hard-working as he is.
+                  </p>
+                </>
               ) : (
                 <>
                   <p>
