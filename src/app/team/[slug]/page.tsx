@@ -69,10 +69,7 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
               {isSara ? (
                 <>
                   <p>
-                    As a dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
-                  </p>
-                  <p>
-                    [Placeholder for more detailed bio: Discuss {member.name}'s background, specific expertise, years in the industry, and personal approach to their work. You could mention a key achievement or what they enjoy most about working with clients.]
+                    As the dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
                   </p>
                   <p>
                     When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys watching Alabama football and Braves baseball. She is also the proud owner of the office mascot, Chipper the Goldendoodle. This connection to the community reinforces our company's identity as a trusted, local business.
