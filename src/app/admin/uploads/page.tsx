@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { uploadFile } from './actions';
 
 export default function FileUploadPage() {
@@ -34,8 +35,7 @@ export default function FileUploadPage() {
     setLoading(true);
 
     try {
-      const formData = new FormData();
-      formData.append('file', file);
+      const formData = new FormData(event.currentTarget);
       
       const result = await uploadFile(formData);
 
@@ -71,10 +71,25 @@ export default function FileUploadPage() {
        <Card className="w-full max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">Upload a File</CardTitle>
-          <CardDescription>Upload images for your website here. They will be saved to the `/uploads` directory.</CardDescription>
+          <CardDescription>Upload images and specify where they should be used on the website.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="image-type">Image Type</Label>
+               <Select name="imageType" required>
+                <SelectTrigger id="image-type">
+                  <SelectValue placeholder="Select where the image will go..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="team-profile">Team Member Profile</SelectItem>
+                  <SelectItem value="blog-main">Blog Post Main Image</SelectItem>
+                  <SelectItem value="logo">Company Logo</SelectItem>
+                  <SelectItem value="general">General Project/Service Image</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
             <div className="space-y-2">
               <Label htmlFor="file">File</Label>
               <Input
@@ -86,6 +101,7 @@ export default function FileUploadPage() {
                 accept="image/png, image/jpeg, image/gif, image/webp"
               />
             </div>
+            
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Uploading...' : 'Upload File'}
             </Button>
@@ -95,4 +111,3 @@ export default function FileUploadPage() {
     </div>
   );
 }
-
