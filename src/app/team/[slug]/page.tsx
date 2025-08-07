@@ -1,0 +1,80 @@
+import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
+import { notFound } from 'next/navigation';
+import { Phone, Mail, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import AiImage from '@/components/AiImage';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Card, CardContent } from '@/components/ui/card';
+
+export async function generateStaticParams() {
+  return teamMembers.map((member) => ({
+    slug: member.slug,
+  }));
+}
+
+export default function TeamMemberPage({ params }: { params: { slug: string } }) {
+  const member = getTeamMemberBySlug(params.slug);
+
+  if (!member) {
+    notFound();
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-16">
+        <Button asChild variant="ghost" className="mb-8">
+            <Link href="/team">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Team
+            </Link>
+        </Button>
+      <div className="grid md:grid-cols-3 gap-12">
+        <div className="md:col-span-1">
+            <Card className="bg-card">
+                <CardContent className="pt-6 flex flex-col items-center text-center">
+                    <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
+                        <AiImage data-ai-hint="professional portrait headshot" alt={member.name} width={192} height={192} className="object-cover" />
+                        <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                    </Avatar>
+                    <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
+                    <p className="text-primary font-semibold text-xl mt-1">{member.role}</p>
+                    
+                    <div className="mt-6 space-y-4 text-left w-full">
+                         <div className="flex items-center gap-4">
+                            <Mail className="h-5 w-5 text-muted-foreground" />
+                            <a href={`mailto:${member.email}`} className="text-foreground hover:text-primary transition-colors">
+                                {member.email}
+                            </a>
+                        </div>
+                        <div className="flex items-center gap-4">
+                            <Phone className="h-5 w-5 text-muted-foreground" />
+                            <a href={`tel:${member.phone}`} className="text-foreground hover:text-primary transition-colors">
+                                {member.phone}
+                            </a>
+                        </div>
+                    </div>
+
+                    <Button asChild size="lg" className="mt-8 w-full">
+                        <Link href="/contact">Contact {member.name.split(' ')[0]}</Link>
+                    </Button>
+                </CardContent>
+            </Card>
+        </div>
+        <div className="md:col-span-2">
+            <h2 className="font-headline text-3xl font-bold mb-4">About {member.name}</h2>
+            <div className="prose prose-lg dark:prose-invert text-muted-foreground space-y-4">
+                <p>
+                    As a dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
+                </p>
+                <p>
+                    [Placeholder for more detailed bio: Discuss {member.name}'s background, specific expertise, years in the industry, and personal approach to their work. You could mention a key achievement or what they enjoy most about working with clients.]
+                </p>
+                <p>
+                    When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys [Placeholder for a personal interest or hobby, e.g., "spending time with family," "fishing on the Tennessee River," or "volunteering in the local community."] This connection to the community reinforces our company's identity as a trusted, local business.
+                </p>
+            </div>
+        </div>
+      </div>
+    </div>
+  );
+}
