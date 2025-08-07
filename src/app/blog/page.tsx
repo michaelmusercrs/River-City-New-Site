@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { blogPosts } from '@/lib/blog-data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AiImage from '@/components/AiImage';
+import { cn } from '@/lib/utils';
 
 export default function BlogPage() {
   return (

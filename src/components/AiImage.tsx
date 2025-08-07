@@ -3,6 +3,7 @@
 import { generateImage } from "@/ai/flows/generate-image-flow";
 import { useEffect, useState } from "react";
 import { Skeleton } from "./ui/skeleton";
+import { cn } from "@/lib/utils";
 
 interface AiImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   'data-ai-hint': string;
@@ -43,11 +44,17 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
   }, [dataAiHint, props.width, props.height]);
 
   if (loading || !imageUrl) {
-    const width = typeof props.width === 'number' ? props.width : '100%';
-    const height = typeof props.height === 'number' ? props.height : '100%';
-    return <Skeleton className="w-full h-full" style={{width: width, height: height}} />;
+    const { width, height, className } = props;
+    const style: React.CSSProperties = {};
+    if (typeof width === 'number') style.width = `${width}px`;
+    if (typeof height === 'number') style.height = `${height}px`;
+
+    // Only set width/height if they are not 100%
+    if (typeof width === 'string' && width !== '100%') style.width = width;
+    if (typeof height === 'string' && height !== '100%') style.height = height;
+
+    return <Skeleton className={cn("w-full h-full", className)} style={style} />;
   }
 
-  // Using a standard img tag to better handle dynamically generated src
   return <img src={imageUrl} alt={alt} {...props} />;
 }

@@ -4,6 +4,7 @@ import { Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
+import { cn } from '@/lib/utils';
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -31,8 +32,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <AiImage
               data-ai-hint={post.data_ai_hint}
               alt={post.title}
-              width="100%"
-              height="100%"
+              width={1920}
+              height={600}
               className="absolute inset-0 z-0 w-full h-full object-cover"
           />
           <div className="z-20 container mx-auto px-4">

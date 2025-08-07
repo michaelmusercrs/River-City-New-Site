@@ -58,8 +58,8 @@ export default function Home() {
         <AiImage
           data-ai-hint="modern house roof"
           alt="Modern house roof"
-          width="100%"
-          height="100%"
+          width={1920}
+          height={1080}
           className="absolute inset-0 z-0 w-full h-full object-cover"
         />
         <div className="z-20 container mx-auto px-4">
