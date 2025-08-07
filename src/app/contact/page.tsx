@@ -76,7 +76,7 @@ export default function ContactPage() {
               <MapPin className="h-8 w-8 text-primary" />
               <div>
                 <h3 className="font-semibold text-lg">Our Location</h3>
-                <p className="text-muted-foreground">Serving North Alabama</p>
+                <p className="text-muted-foreground">3325 Central Pkwy SW, Decatur, AL 35603</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -90,7 +90,7 @@ export default function ContactPage() {
               <Phone className="h-8 w-8 text-primary" />
               <div>
                 <h3 className="font-semibold text-lg">Call Us</h3>
-                <a href="tel:256-394-8396" className="text-muted-foreground hover:text-primary transition-colors">(256) 394-8396</a>
+                <a href="tel:256-274-8530" className="text-muted-foreground hover:text-primary transition-colors">(256) 274-8530</a>
               </div>
             </div>
           </div>
