@@ -1,6 +1,7 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 export async function login(formData: FormData) {
   const username = formData.get('username');
@@ -16,7 +17,7 @@ export async function login(formData: FormData) {
       maxAge: 60 * 60 * 24 * 7, // One week
       path: '/',
     });
-    return { success: true, message: 'Login successful!' };
+    redirect('/admin');
   }
 
   return { success: false, message: 'Invalid username or password.' };
@@ -24,4 +25,5 @@ export async function login(formData: FormData) {
 
 export async function logout() {
   cookies().delete('session');
+  redirect('/admin/login');
 }

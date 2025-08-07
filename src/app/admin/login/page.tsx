@@ -12,24 +12,34 @@ import { login } from './actions';
 export default function AdminLoginPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoading(true);
+    setError(null);
     
-    const formData = new FormData(event.currentTarget);
-    const { success, message } = await login(formData);
+    try {
+      const formData = new FormData(event.currentTarget);
+      const result = await login(formData);
 
-    if (success) {
-      toast({ title: 'Success', description: message });
-      // Perform a full page redirect to ensure server-side components re-render
-      window.location.href = '/admin';
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: message,
-      });
+      if (result && !result.success) {
+        setError(result.message);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: result.message,
+        });
+      }
+      // a successful login will redirect via the server action
+    } catch (e) {
+      setError('An unexpected error occurred.');
+       toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'An unexpected error occurred.',
+        });
+    } finally {
       setLoading(false);
     }
   };
@@ -67,6 +77,7 @@ export default function AdminLoginPage() {
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Logging in...' : 'Login'}
             </Button>
+            {error && <p className="text-sm font-medium text-destructive">{error}</p>}
           </form>
         </CardContent>
       </Card>

@@ -2,11 +2,13 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { logout } from './login/actions';
+import { redirect } from 'next/navigation';
 
 async function AdminHeader() {
     const handleLogout = async () => {
         'use server';
         await logout();
+        redirect('/admin/login');
     }
 
     return (
@@ -27,10 +29,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   
   const isLoggedIn = session?.value === 'true';
 
-  return (
-    <div>
-      {isLoggedIn && <AdminHeader />}
-      {children}
-    </div>
-  );
+  if (isLoggedIn) {
+      return (
+        <div>
+          <AdminHeader />
+          {children}
+        </div>
+      )
+  }
+
+  // If not logged in, we let the page handle the redirect.
+  // This prevents layout from causing redirect loops.
+  return <>{children}</>;
 }
