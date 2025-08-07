@@ -4,14 +4,14 @@ import { cn } from '@/lib/utils';
 
 export default function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("relative w-48 h-[81px]", className)}>
+    <Link href="/" className={cn("relative w-20 h-20 rounded-full overflow-hidden", className)}>
         <Image
             src="/logo.png"
             alt="River City Roofing Solutions Logo"
             fill
-            sizes="192px"
+            sizes="80px"
             priority
-            className="object-contain"
+            className="object-cover"
         />
     </Link>
   );
