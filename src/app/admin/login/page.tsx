@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,6 @@ import { useToast } from '@/hooks/use-toast';
 import { login } from './actions';
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -23,16 +22,16 @@ export default function AdminLoginPage() {
 
     if (success) {
       toast({ title: 'Success', description: message });
-      router.push('/admin');
-      router.refresh(); // Ensure the layout re-renders to show the correct state
+      // Perform a full page redirect to ensure server-side components re-render
+      window.location.href = '/admin';
     } else {
       toast({
         variant: 'destructive',
         title: 'Error',
         description: message,
       });
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
