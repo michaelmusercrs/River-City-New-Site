@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Wrench, Home, Layers, ShieldCheck } from 'lucide-react';
+import { Wrench, Home, Layers, ShieldCheck, Wind } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 
 const services = [
@@ -9,7 +9,7 @@ const services = [
     icon: Home,
     image: 'https://placehold.co/600x400.png',
     data_ai_hint: 'new house roof',
-    description: 'A new roof is one of the most important investments for your home. We use only the highest quality materials from trusted manufacturers, ensuring your new roof is durable, beautiful, and built to last. Our expert team will guide you through material selection, from classic asphalt shingles to modern metal roofing, to find the perfect match for your home\'s style and budget.',
+    description: 'A new roof is one of the most important investments for your home. We use only the highest quality materials from trusted manufacturers, ensuring your new roof is durable, beautiful, and built to last. Our expert team will guide you through material selection, from classic asphalt shingles to modern metal roofing, to find the perfect fit for your home\'s style and budget.',
   },
   {
     title: 'Commercial Roofing',
@@ -31,6 +31,13 @@ const services = [
     image: 'https://placehold.co/600x400.png',
     data_ai_hint: 'house rain gutter',
     description: 'A functional gutter system is essential for protecting your roof, siding, and foundation. We install seamless gutter systems tailored to your home for maximum efficiency and curb appeal. We also offer cleaning and maintenance services to ensure your gutters remain free-flowing and effective year-round.',
+  },
+  {
+    title: 'Chimney Services',
+    icon: Wind,
+    image: 'https://placehold.co/600x400.png',
+    data_ai_hint: 'chimney cap replacement',
+    description: 'Protect your chimney from water, debris, and animals with our professional chimney cap installation and replacement services. A proper cap prevents costly flue damage and improves your home\'s safety.',
   },
 ];
 

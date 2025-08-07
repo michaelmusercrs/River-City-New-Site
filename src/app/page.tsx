@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts } from '@/lib/blog-data';
-import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users } from 'lucide-react';
+import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 
 const services = [
@@ -22,6 +22,11 @@ const services = [
     title: 'Gutter Services',
     description: 'Installation and maintenance of gutter systems to protect your property.',
   },
+  {
+    icon: <Wind className="h-10 w-10 text-primary" />,
+    title: 'Chimney Caps',
+    description: 'Protect your chimney from the elements and pests with a durable chimney cap.',
+  }
 ];
 
 const testimonials = [
@@ -75,7 +80,7 @@ export default function Home() {
       <section id="services" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">Our Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {services.map((service) => (
               <Card key={service.title} className="text-center bg-card hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2">
                 <CardHeader>
