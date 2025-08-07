@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Wrench, Home, Layers, ShieldCheck } from 'lucide-react';
+import AiImage from '@/components/AiImage';
 
 const services = [
   {
@@ -50,10 +50,9 @@ export default function ServicesPage() {
         {services.map((service, index) => (
           <div key={service.title} className="grid md:grid-cols-2 gap-12 items-center">
             <div className={`order-1 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}`}>
-              <Image
-                src={service.image}
-                alt={service.title}
+              <AiImage
                 data-ai-hint={service.data_ai_hint}
+                alt={service.title}
                 width={600}
                 height={400}
                 className="rounded-lg shadow-xl"

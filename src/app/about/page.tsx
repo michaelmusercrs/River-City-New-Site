@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CheckCircle } from 'lucide-react';
+import AiImage from '@/components/AiImage';
 
 const teamMembers = [
   {
@@ -70,10 +70,9 @@ export default function AboutPage() {
             </ul>
           </div>
           <div className="order-1 md:order-2">
-            <Image
-              src="https://placehold.co/600x700.png"
-              alt="Team discussing blueprints"
+            <AiImage
               data-ai-hint="team discussion"
+              alt="Team discussing blueprints"
               width={600}
               height={700}
               className="rounded-lg shadow-xl object-cover"
@@ -92,7 +91,7 @@ export default function AboutPage() {
             <Card key={member.name} className="text-center bg-card transform transition-all duration-300 hover:scale-105 hover:border-primary/50">
               <CardContent className="pt-6">
                 <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary/50">
-                  <AvatarImage src={member.image} alt={member.name} data-ai-hint={member.data_ai_hint} />
+                   <AiImage data-ai-hint={member.data_ai_hint} alt={member.name} width={128} height={128} />
                   <AvatarFallback>{member.avatar}</AvatarFallback>
                 </Avatar>
                 <h3 className="font-headline text-2xl font-bold">{member.name}</h3>

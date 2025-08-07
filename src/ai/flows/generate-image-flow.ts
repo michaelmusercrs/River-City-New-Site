@@ -1,0 +1,44 @@
+'use server';
+/**
+ * @fileOverview An image generation AI agent.
+ *
+ * - generateImage - A function that handles image generation.
+ * - GenerateImageInput - The input type for the generateImage function.
+ * - GenerateImageOutput - The return type for the generateImage function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const GenerateImageInputSchema = z.string().describe('The prompt for the image to generate.');
+export type GenerateImageInput = z.infer<typeof GenerateImageInputSchema>;
+
+const GenerateImageOutputSchema = z.string().describe("The generated image as a data URI.");
+export type GenerateImageOutput = z.infer<typeof GenerateImageOutputSchema>;
+
+export async function generateImage(prompt: GenerateImageInput): Promise<GenerateImageOutput> {
+  return generateImageFlow(prompt);
+}
+
+const generateImageFlow = ai.defineFlow(
+  {
+    name: 'generateImageFlow',
+    inputSchema: GenerateImageInputSchema,
+    outputSchema: GenerateImageOutputSchema,
+  },
+  async (prompt) => {
+    const {media} = await ai.generate({
+      model: 'googleai/gemini-2.0-flash-preview-image-generation',
+      prompt: `a photorealistic image of ${prompt}, cinematic lighting, high detail`,
+      config: {
+        responseModalities: ['TEXT', 'IMAGE'],
+      },
+    });
+
+    if (!media) {
+      throw new Error('Image generation failed.');
+    }
+    
+    return media.url;
+  }
+);

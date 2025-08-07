@@ -1,10 +1,10 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts } from '@/lib/blog-data';
 import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users } from 'lucide-react';
+import AiImage from '@/components/AiImage';
 
 const services = [
   {
@@ -50,13 +50,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[70vh] w-full flex items-center justify-center text-center text-white">
         <div className="absolute inset-0 bg-black/60 z-10" />
-        <Image
-          src="https://placehold.co/1920x1080.png"
-          alt="Modern house roof"
+        <AiImage
           data-ai-hint="modern house roof"
+          alt="Modern house roof"
           layout="fill"
           objectFit="cover"
           className="z-0"
+          priority
         />
         <div className="z-20 container mx-auto px-4">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
@@ -98,10 +98,9 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <Image
-                src="https://placehold.co/600x400.png"
-                alt="Our team at work"
+              <AiImage
                 data-ai-hint="roofing team"
+                alt="Our team at work"
                 width={600}
                 height={400}
                 className="rounded-lg shadow-xl"
@@ -164,10 +163,9 @@ export default function Home() {
             {latestPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
                 <Card className="h-full overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
+                  <AiImage
                     data-ai-hint={post.data_ai_hint}
+                    alt={post.title}
                     width={400}
                     height={250}
                     className="w-full h-48 object-cover"

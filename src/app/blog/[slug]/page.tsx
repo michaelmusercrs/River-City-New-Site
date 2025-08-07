@@ -1,9 +1,9 @@
 import { blogPosts, BlogPost } from '@/lib/blog-data';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import AiImage from '@/components/AiImage';
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -28,10 +28,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     <article>
       <div className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
           <div className="absolute inset-0 bg-black/60 z-10" />
-          <Image
-              src={post.image}
-              alt={post.title}
+          <AiImage
               data-ai-hint={post.data_ai_hint}
+              alt={post.title}
               layout="fill"
               objectFit="cover"
               className="z-0"
@@ -67,7 +66,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               {relatedPosts.map(related => (
                 <Link key={related.slug} href={`/blog/${related.slug}`} className="group">
                   <div className="border rounded-lg overflow-hidden h-full transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-1">
-                    <Image src={related.image} data-ai-hint={related.data_ai_hint} alt={related.title} width={400} height={200} className="w-full h-40 object-cover" />
+                    <AiImage data-ai-hint={related.data_ai_hint} alt={related.title} width={400} height={200} className="w-full h-40 object-cover" />
                     <div className="p-4">
                       <h3 className="font-headline text-lg font-semibold group-hover:text-primary transition-colors">{related.title}</h3>
                       <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{related.excerpt}</p>
