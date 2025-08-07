@@ -1,3 +1,4 @@
+
 export interface TeamMember {
   slug: string;
   name: string;
@@ -9,7 +10,7 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
     { slug: 'chris-muse', name: 'Chris Muse', role: 'Owner', phone: '256-648-1224', email: 'chrismuse@RiverCityRoofingSolutions.com' },
     { slug: 'michael-muse', name: 'Michael Muse', role: 'Owner', phone: '256-221-4290', email: 'michaelmuse@RiverCityRoofingSolutions.com' },
-    { slug: 'sara', name: 'Sara', role: 'Admin', phone: '256-810-3594', email: 'sara@RiverCityRoofingSolutions.com' },
+    { slug: 'sara-hill', name: 'Sara Hill', role: 'Office Manager', phone: '256-810-3594', email: 'sara@RiverCityRoofingSolutions.com' },
     { slug: 'destin', name: 'Destin', role: 'Admin', phone: '256-905-7738', email: 'destin@RiverCityRoofingSolutions.com' },
     { slug: 'tia', name: 'Tia', role: 'Admin', phone: '256-394-8396', email: 'tia@RiverCityRoofingSolutions.com' },
     { slug: 'john', name: 'John', role: 'Production', phone: '256-654-0875', email: 'john@RiverCityRoofingSolutions.com' },
@@ -23,7 +24,7 @@ export const teamMembers: TeamMember[] = [
     { slug: 'greg', name: 'Greg', role: 'Sales Inspector', phone: '256-221-1809', email: 'greg@RiverCityRoofingSolutions.com' }
 ];
 
-export const teamRoles: string[] = ['Owner', 'Admin', 'Production', 'Sales Inspector'];
+export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector'];
 
 export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
   return teamMembers.find((member) => member.slug === slug);

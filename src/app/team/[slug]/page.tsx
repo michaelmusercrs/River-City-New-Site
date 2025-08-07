@@ -1,3 +1,4 @@
+
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
 import { Phone, Mail, ArrowLeft } from 'lucide-react';
@@ -20,6 +21,8 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
     notFound();
   }
 
+  const isSara = member.slug === 'sara-hill';
+
   return (
     <div className="container mx-auto px-4 py-16">
         <Button asChild variant="ghost" className="mb-8">
@@ -33,7 +36,7 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
             <Card className="bg-card">
                 <CardContent className="pt-6 flex flex-col items-center text-center">
                     <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
-                        <AiImage data-ai-hint="professional portrait headshot" alt={member.name} width={192} height={192} className="object-cover" />
+                        <AiImage data-ai-hint={isSara ? "professional portrait headshot woman smiling" : "professional portrait headshot"} alt={member.name} width={192} height={192} className="object-cover" />
                         <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                     </Avatar>
                     <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
@@ -63,15 +66,31 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
         <div className="md:col-span-2">
             <h2 className="font-headline text-3xl font-bold mb-4">About {member.name}</h2>
             <div className="prose prose-lg dark:prose-invert text-muted-foreground space-y-4">
-                <p>
+              {isSara ? (
+                <>
+                  <p>
                     As a dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
-                </p>
-                <p>
+                  </p>
+                  <p>
                     [Placeholder for more detailed bio: Discuss {member.name}'s background, specific expertise, years in the industry, and personal approach to their work. You could mention a key achievement or what they enjoy most about working with clients.]
-                </p>
-                <p>
+                  </p>
+                  <p>
+                    When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys watching Alabama football and Braves baseball. She is also the proud owner of the office mascot, Chipper the Goldendoodle. This connection to the community reinforces our company's identity as a trusted, local business.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    As a dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
+                  </p>
+                  <p>
+                    [Placeholder for more detailed bio: Discuss {member.name}'s background, specific expertise, years in the industry, and personal approach to their work. You could mention a key achievement or what they enjoy most about working with clients.]
+                  </p>
+                  <p>
                     When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys [Placeholder for a personal interest or hobby, e.g., "spending time with family," "fishing on the Tennessee River," or "volunteering in the local community."] This connection to the community reinforces our company's identity as a trusted, local business.
-                </p>
+                  </p>
+                </>
+              )}
             </div>
         </div>
       </div>
