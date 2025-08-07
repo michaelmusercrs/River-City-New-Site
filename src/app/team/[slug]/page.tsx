@@ -123,13 +123,13 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
               ) : isHunter ? (
                 <>
                   <p>
-                    Hunter has been with River City since day 1. He enjoys playing on his off time.
+                    A cornerstone of River City Roofing Solutions since its inception, Hunter has been an integral part of our team from day one. His long-standing dedication is a testament to his commitment to our company and the community we serve.
                   </p>
                   <p>
-                    He is married to Mary Rivers and they have 2 babies, one child and a dog named Bandit.
+                    As a family man, Hunter is married to Mary Rivers, and together they are raising their child and their beloved dog, Bandit. When he's not ensuring our clients receive the best service, he enjoys his well-deserved downtime.
                   </p>
                    <p>
-                    You can expect Hunter to arrive at your property in a tan Chevy Silverado Z71, ready to provide a thorough inspection.
+                    You can expect Hunter to arrive at your property in his tan Chevy Silverado Z71, ready to provide a thorough and professional inspection.
                   </p>
                 </>
               ) : (
