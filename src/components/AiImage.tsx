@@ -1,11 +1,10 @@
 "use client";
 
 import { generateImage } from "@/ai/flows/generate-image-flow";
-import Image, { ImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import { Skeleton } from "./ui/skeleton";
 
-interface AiImageProps extends Omit<ImageProps, 'src' | 'alt'> {
+interface AiImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   'data-ai-hint': string;
   alt: string;
 }
@@ -27,7 +26,9 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
         console.error('Failed to generate image', e);
         // Fallback to placeholder if generation fails.
         if (isMounted) {
-          setImageUrl(`https://placehold.co/${props.width}x${props.height}.png`);
+          const width = typeof props.width === 'number' ? props.width : 600;
+          const height = typeof props.height === 'number' ? props.height : 400;
+          setImageUrl(`https://placehold.co/${width}x${height}.png`);
         }
       } finally {
         if (isMounted) {
@@ -42,8 +43,11 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
   }, [dataAiHint, props.width, props.height]);
 
   if (loading || !imageUrl) {
-    return <Skeleton className="w-full h-full" style={{width: props.width, height: props.height}} />;
+    const width = typeof props.width === 'number' ? props.width : '100%';
+    const height = typeof props.height === 'number' ? props.height : '100%';
+    return <Skeleton className="w-full h-full" style={{width: width, height: height}} />;
   }
 
-  return <Image src={imageUrl} alt={alt} {...props} />;
+  // Using a standard img tag to better handle dynamically generated src
+  return <img src={imageUrl} alt={alt} {...props} />;
 }

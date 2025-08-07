@@ -31,10 +31,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <AiImage
               data-ai-hint={post.data_ai_hint}
               alt={post.title}
-              layout="fill"
-              objectFit="cover"
-              className="z-0"
-              priority
+              width="100%"
+              height="100%"
+              className="absolute inset-0 z-0 w-full h-full object-cover"
           />
           <div className="z-20 container mx-auto px-4">
               <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter mb-4">
