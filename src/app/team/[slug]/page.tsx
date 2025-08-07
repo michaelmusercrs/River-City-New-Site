@@ -72,7 +72,11 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
                     As the dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
                   </p>
                   <p>
-                    When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys watching Alabama football and Braves baseball. She is also the proud owner of the office mascot, Chipper the Goldendoodle. This connection to the community reinforces our company's identity as a trusted, local business.
+                    When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys watching Alabama football and Braves baseball. She is also the proud owner of the office mascot,{' '}
+                    <Link href="/team/chipper" className="text-primary hover:underline">
+                      Chipper the Goldendoodle
+                    </Link>
+                    . This connection to the community reinforces our company's identity as a trusted, local business.
                   </p>
                 </>
               ) : (
