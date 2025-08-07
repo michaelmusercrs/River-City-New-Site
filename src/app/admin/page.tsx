@@ -1,7 +1,9 @@
+
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Upload, FileText, Users } from 'lucide-react';
+import Link from 'next/link';
 
 export default function AdminDashboardPage() {
   const cookieStore = cookies();
@@ -23,18 +25,20 @@ export default function AdminDashboardPage() {
       </section>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <Card className="hover:border-primary/50 transition-all cursor-pointer">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <Upload className="h-8 w-8 text-primary" />
-              <CardTitle>File Uploads</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Upload profile photos, logos, and project images.</p>
-          </CardContent>
-        </Card>
-        <Card className="hover:border-primary/50 transition-all cursor-pointer">
+        <Link href="/admin/uploads">
+          <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <Upload className="h-8 w-8 text-primary" />
+                <CardTitle>File Uploads</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">Upload profile photos, logos, and project images.</p>
+            </CardContent>
+          </Card>
+        </Link>
+        <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
           <CardHeader>
             <div className="flex items-center gap-4">
               <Users className="h-8 w-8 text-primary" />
@@ -45,7 +49,7 @@ export default function AdminDashboardPage() {
             <p className="text-muted-foreground">Edit team member information and bios.</p>
           </CardContent>
         </Card>
-        <Card className="hover:border-primary/50 transition-all cursor-pointer">
+        <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
           <CardHeader>
             <div className="flex items-center gap-4">
               <FileText className="h-8 w-8 text-primary" />
