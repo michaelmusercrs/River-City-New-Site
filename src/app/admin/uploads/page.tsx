@@ -9,11 +9,13 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { uploadFile } from './actions';
+import { teamMembers } from '@/lib/team-data';
 
 export default function FileUploadPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
+  const [imageType, setImageType] = useState<string>('');
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
@@ -48,6 +50,7 @@ export default function FileUploadPage() {
         const form = event.target as HTMLFormElement;
         form.reset();
         setFile(null);
+        setImageType('');
       } else {
         toast({
           variant: 'destructive',
@@ -77,7 +80,7 @@ export default function FileUploadPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="image-type">Image Type</Label>
-               <Select name="imageType" required>
+               <Select name="imageType" required onValueChange={setImageType}>
                 <SelectTrigger id="image-type">
                   <SelectValue placeholder="Select where the image will go..." />
                 </SelectTrigger>
@@ -89,6 +92,22 @@ export default function FileUploadPage() {
                 </SelectContent>
               </Select>
             </div>
+
+            {imageType === 'team-profile' && (
+              <div className="space-y-2">
+                <Label htmlFor="team-member">Team Member</Label>
+                <Select name="teamMemberSlug" required>
+                  <SelectTrigger id="team-member">
+                    <SelectValue placeholder="Select a team member..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {teamMembers.map(member => (
+                      <SelectItem key={member.slug} value={member.slug}>{member.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label htmlFor="file">File</Label>

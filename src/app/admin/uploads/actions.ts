@@ -17,21 +17,43 @@ async function dirExists(path: string) {
 
 export async function uploadFile(formData: FormData) {
   const file = formData.get('file') as File;
+  const imageType = formData.get('imageType') as string;
+  const teamMemberSlug = formData.get('teamMemberSlug') as string;
 
   if (!file) {
     return { success: false, message: 'No file provided.' };
+  }
+  if (!imageType) {
+    return { success: false, message: 'No image type specified.' };
   }
 
   try {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Use a unique filename to prevent overwrites, but keep the original extension
-    const extension = file.name.split('.').pop();
-    const filename = `${Date.now()}.${extension}`;
-    
-    // Define the upload directory path
-    const uploadDir = join(process.cwd(), 'public', 'uploads');
+    let filename: string;
+    let uploadDir: string;
+    let publicPath: string;
+
+    const extension = file.name.split('.').pop() || 'png';
+
+    if (imageType === 'logo') {
+      filename = `logo.png`;
+      uploadDir = join(process.cwd(), 'public');
+      publicPath = `/${filename}`;
+    } else {
+      uploadDir = join(process.cwd(), 'public', 'uploads');
+      
+      if (imageType === 'team-profile') {
+        if (!teamMemberSlug) {
+          return { success: false, message: 'No team member selected for profile photo.' };
+        }
+        filename = `${teamMemberSlug}.${extension}`;
+      } else {
+        filename = `${Date.now()}.${extension}`;
+      }
+      publicPath = `/uploads/${filename}`;
+    }
 
     // Create the upload directory if it doesn't exist
     if (!(await dirExists(uploadDir))) {
@@ -43,7 +65,7 @@ export async function uploadFile(formData: FormData) {
     await writeFile(path, buffer);
 
     console.log(`File uploaded to ${path}`);
-    return { success: true, path: `/uploads/${filename}` };
+    return { success: true, path: publicPath };
 
   } catch (error) {
     console.error('File upload error:', error);

@@ -5,8 +5,22 @@ import { Phone, Mail, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
+import fs from 'fs';
+import path from 'path';
+import Image from 'next/image';
+
+function getProfileImage(slug: string): string | null {
+  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+  for (const ext of extensions) {
+    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${slug}.${ext}`);
+    if (fs.existsSync(imagePath)) {
+      return `/uploads/${slug}.${ext}`;
+    }
+  }
+  return null;
+}
 
 export async function generateStaticParams() {
   return teamMembers.map((member) => ({
@@ -20,6 +34,8 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
   if (!member) {
     notFound();
   }
+  
+  const profileImage = getProfileImage(member.slug);
 
   const isSara = member.slug === 'sara-hill';
   const isBrendon = member.slug === 'brendon';
@@ -43,7 +59,11 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
             <Card className="bg-card">
                 <CardContent className="pt-6 flex flex-col items-center text-center">
                     <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
-                        <AiImage data-ai-hint={getAiHint()} alt={member.name} width={192} height={192} className="object-cover" />
+                        {profileImage ? (
+                          <Image src={profileImage} alt={member.name} width={192} height={192} className="object-cover" />
+                        ) : (
+                          <AiImage data-ai-hint={getAiHint()} alt={member.name} width={192} height={192} className="object-cover" />
+                        )}
                         <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                     </Avatar>
                     <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
