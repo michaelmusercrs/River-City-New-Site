@@ -22,6 +22,13 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
   }
 
   const isSara = member.slug === 'sara-hill';
+  const isBrendon = member.slug === 'brendon';
+
+  const getAiHint = () => {
+    if (isSara) return "professional portrait headshot woman smiling";
+    if (isBrendon) return "black truck";
+    return "professional portrait headshot";
+  };
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -36,7 +43,7 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
             <Card className="bg-card">
                 <CardContent className="pt-6 flex flex-col items-center text-center">
                     <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
-                        <AiImage data-ai-hint={isSara ? "professional portrait headshot woman smiling" : "professional portrait headshot"} alt={member.name} width={192} height={192} className="object-cover" />
+                        <AiImage data-ai-hint={getAiHint()} alt={member.name} width={192} height={192} className="object-cover" />
                         <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                     </Avatar>
                     <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
