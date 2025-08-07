@@ -49,9 +49,9 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
     if (typeof width === 'number') style.width = `${width}px`;
     if (typeof height === 'number') style.height = `${height}px`;
 
-    // Only set width/height if they are not 100%
-    if (typeof width === 'string' && width !== '100%') style.width = width;
-    if (typeof height === 'string' && height !== '100%') style.height = height;
+    // Handle string widths/heights like '100%' for skeleton
+    if (typeof width === 'string') style.width = width;
+    if (typeof height === 'string') style.height = height;
 
     return <Skeleton className={cn("w-full h-full", className)} style={style} />;
   }

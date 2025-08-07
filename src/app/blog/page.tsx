@@ -21,13 +21,15 @@ export default function BlogPage() {
           {blogPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
               <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
-                <AiImage
-                  data-ai-hint={post.data_ai_hint}
-                  alt={post.title}
-                  width={400}
-                  height={250}
-                  className="w-full h-56 object-cover"
-                />
+                <div className="w-full h-56 relative">
+                  <AiImage
+                    data-ai-hint={post.data_ai_hint}
+                    alt={post.title}
+                    width={400}
+                    height={250}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <CardHeader>
                   <p className="text-sm text-muted-foreground">{post.date}</p>
                   <CardTitle className="font-headline text-xl leading-snug group-hover:text-primary transition-colors">

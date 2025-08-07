@@ -101,13 +101,13 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="relative w-full h-64 md:h-full aspect-video md:aspect-auto">
               <AiImage
                 data-ai-hint="roofing team"
                 alt="Our team at work"
                 width={600}
                 height={400}
-                className="rounded-lg shadow-xl"
+                className="rounded-lg shadow-xl object-cover w-full h-full"
               />
             </div>
             <div>
@@ -167,13 +167,15 @@ export default function Home() {
             {latestPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
                 <Card className="h-full overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
-                  <AiImage
-                    data-ai-hint={post.data_ai_hint}
-                    alt={post.title}
-                    width={400}
-                    height={250}
-                    className="w-full h-48 object-cover"
-                  />
+                  <div className="w-full h-48 relative">
+                    <AiImage
+                      data-ai-hint={post.data_ai_hint}
+                      alt={post.title}
+                      width={400}
+                      height={250}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <CardHeader>
                     <CardTitle className="font-headline text-xl leading-snug group-hover:text-primary transition-colors">
                       {post.title}

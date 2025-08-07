@@ -66,7 +66,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               {relatedPosts.map(related => (
                 <Link key={related.slug} href={`/blog/${related.slug}`} className="group">
                   <div className="border rounded-lg overflow-hidden h-full transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-1">
-                    <AiImage data-ai-hint={related.data_ai_hint} alt={related.title} width={400} height={200} className="w-full h-40 object-cover" />
+                    <div className="w-full h-40 relative">
+                      <AiImage data-ai-hint={related.data_ai_hint} alt={related.title} width={400} height={200} className="w-full h-full object-cover" />
+                    </div>
                     <div className="p-4">
                       <h3 className="font-headline text-lg font-semibold group-hover:text-primary transition-colors">{related.title}</h3>
                       <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{related.excerpt}</p>

@@ -56,13 +56,13 @@ export default function ServicesPage() {
       <section className="space-y-20">
         {services.map((service, index) => (
           <div key={service.title} className="grid md:grid-cols-2 gap-12 items-center">
-            <div className={`order-1 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}`}>
+            <div className={`order-1 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'} relative w-full h-64 md:h-auto md:aspect-video`}>
               <AiImage
                 data-ai-hint={service.data_ai_hint}
                 alt={service.title}
                 width={600}
                 height={400}
-                className="rounded-lg shadow-xl"
+                className="rounded-lg shadow-xl object-cover w-full h-full"
               />
             </div>
             <div className={`order-2 ${index % 2 === 0 ? 'md:order-2' : 'md:order-1'}`}>
