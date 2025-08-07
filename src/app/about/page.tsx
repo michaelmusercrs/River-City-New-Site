@@ -1,34 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import AiImage from '@/components/AiImage';
-
-const teamMembers = [
-  {
-    name: 'David Chen',
-    role: 'Founder & CEO',
-    avatar: 'DC',
-    image: 'https://placehold.co/400x400.png',
-    data_ai_hint: 'male portrait',
-    bio: 'With over 20 years in the roofing industry, David founded River City with a commitment to quality and integrity.',
-  },
-  {
-    name: 'Maria Rodriguez',
-    role: 'Operations Manager',
-    avatar: 'MR',
-    image: 'https://placehold.co/400x400.png',
-    data_ai_hint: 'female portrait',
-    bio: 'Maria ensures every project runs smoothly, from initial consultation to final inspection, guaranteeing client satisfaction.',
-  },
-  {
-    name: 'Brian Wilson',
-    role: 'Lead Project Foreman',
-    avatar: 'BW',
-    image: 'https://placehold.co/400x400.png',
-    data_ai_hint: 'male portrait professional',
-    bio: 'Brian leads our crews on-site, bringing expert craftsmanship and a keen eye for detail to every job.',
-  },
-];
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const values = [
   'Uncompromising Quality',
@@ -82,25 +57,18 @@ export default function AboutPage() {
       </section>
 
       {/* Meet the Team Section */}
-      <section>
-        <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
+       <section className="text-center bg-muted -mx-4 px-4 py-16">
+        <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-4">
           Meet Our Team
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {teamMembers.map((member) => (
-            <Card key={member.name} className="text-center bg-card transform transition-all duration-300 hover:scale-105 hover:border-primary/50">
-              <CardContent className="pt-6">
-                <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary/50">
-                   <AiImage data-ai-hint={member.data_ai_hint} alt={member.name} width={128} height={128} />
-                  <AvatarFallback>{member.avatar}</AvatarFallback>
-                </Avatar>
-                <h3 className="font-headline text-2xl font-bold">{member.name}</h3>
-                <p className="text-primary font-semibold mb-2">{member.role}</p>
-                <p className="text-muted-foreground">{member.bio}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
+            Our team is the backbone of our company. Get to know the experienced professionals dedicated to delivering excellence on every project.
+        </p>
+        <Button asChild size="lg">
+          <Link href="/team">
+            View Our Team <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
       </section>
     </div>
   );

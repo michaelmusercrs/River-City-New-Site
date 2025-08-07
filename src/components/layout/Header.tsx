@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
+  { href: "/team", label: "Meet The Team" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
