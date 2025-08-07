@@ -1,0 +1,27 @@
+'use server';
+
+import { cookies } from 'next/headers';
+
+export async function login(formData: FormData) {
+  const username = formData.get('username');
+  const password = formData.get('password');
+
+  // WARNING: This is a temporary and insecure login mechanism.
+  // In a production environment, you should use a secure authentication provider
+  // like Firebase Authentication and store user sessions properly.
+  if (username === 'admin' && password === 'password') {
+    cookies().set('session', 'true', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 7, // One week
+      path: '/',
+    });
+    return { success: true, message: 'Login successful!' };
+  }
+
+  return { success: false, message: 'Invalid username or password.' };
+}
+
+export async function logout() {
+  cookies().delete('session');
+}
