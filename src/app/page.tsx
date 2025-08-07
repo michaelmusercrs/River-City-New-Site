@@ -1,3 +1,191 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { blogPosts } from '@/lib/blog-data';
+import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users } from 'lucide-react';
+
+const services = [
+  {
+    icon: <HomeIcon className="h-10 w-10 text-primary" />,
+    title: 'Roof Replacement',
+    description: 'High-quality materials and expert installation for a long-lasting new roof.',
+  },
+  {
+    icon: <Wrench className="h-10 w-10 text-primary" />,
+    title: 'Roof Repair',
+    description: 'Quick and reliable repairs for leaks, storm damage, and wear and tear.',
+  },
+  {
+    icon: <Layers className="h-10 w-10 text-primary" />,
+    title: 'Gutter Services',
+    description: 'Installation and maintenance of gutter systems to protect your property.',
+  },
+];
+
+const testimonials = [
+  {
+    name: 'Sarah L.',
+    avatar: 'SL',
+    review: 'River City Roofing was a dream to work with. Professional, on-time, and my new roof looks incredible. Highly recommend!',
+  },
+  {
+    name: 'Mike R.',
+    avatar: 'MR',
+    review: 'They fixed a persistent leak that two other companies couldn\'t. Their team is knowledgeable and efficient. A+ service.',
+  },
+    {
+    name: 'Jessica P.',
+    avatar: 'JP',
+    review: 'The entire process from quote to cleanup was seamless. The crew was respectful of my property and the results speak for themselves.',
+  },
+];
+
 export default function Home() {
-  return <></>;
+  const latestPosts = blogPosts.slice(0, 3);
+
+  return (
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="relative h-[70vh] w-full flex items-center justify-center text-center text-white">
+        <div className="absolute inset-0 bg-black/60 z-10" />
+        <Image
+          src="https://placehold.co/1920x1080.png"
+          alt="Modern house roof"
+          data-ai-hint="modern house roof"
+          layout="fill"
+          objectFit="cover"
+          className="z-0"
+        />
+        <div className="z-20 container mx-auto px-4">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
+            Modern Roofing, <span className="text-primary">Timeless Quality.</span>
+          </h1>
+          <p className="font-body text-lg md:text-xl max-w-3xl mx-auto mb-8">
+            River City Roofing Solutions combines innovative techniques with durable materials to protect your greatest asset.
+          </p>
+          <Button asChild size="lg" className="font-bold">
+            <Link href="/contact">Get a Free Quote</Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">Our Services</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service) => (
+              <Card key={service.title} className="text-center bg-card hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2">
+                <CardHeader>
+                  <div className="mx-auto w-fit bg-muted p-4 rounded-full mb-4">
+                    {service.icon}
+                  </div>
+                  <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{service.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Us Teaser */}
+      <section className="py-16 md:py-24 bg-muted">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <Image
+                src="https://placehold.co/600x400.png"
+                alt="Our team at work"
+                data-ai-hint="roofing team"
+                width={600}
+                height={400}
+                className="rounded-lg shadow-xl"
+              />
+            </div>
+            <div>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">Your Trusted Local Roofers</h2>
+              <p className="mb-6 text-lg text-muted-foreground">
+                For over a decade, River City Roofing Solutions has been proudly serving the community. We're a family-owned business dedicated to providing honest, high-quality roofing services you can depend on.
+              </p>
+              <Button asChild variant="outline">
+                <Link href="/about" className="flex items-center gap-2">
+                  Meet The Team <Users className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section id="reviews" className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.name} className="flex flex-col bg-card">
+                <CardContent className="pt-6 flex-grow">
+                  <div className="flex text-primary mb-2">
+                    {[...Array(5)].map((_, i) => <Star key={i} fill="currentColor" className="h-5 w-5" />)}
+                  </div>
+                  <p className="text-muted-foreground italic">"{testimonial.review}"</p>
+                </CardContent>
+                <CardHeader className="flex-row items-center gap-4 pt-4">
+                  <Avatar>
+                    <AvatarFallback>{testimonial.avatar}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-bold">{testimonial.name}</p>
+                  </div>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section id="blog" className="py-16 md:py-24 bg-muted">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">From Our Blog</h2>
+            <Button asChild variant="link" className="text-primary hover:text-primary/80">
+              <Link href="/blog" className="flex items-center gap-2">
+                View All Posts <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {latestPosts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
+                <Card className="h-full overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    data-ai-hint={post.data_ai_hint}
+                    width={400}
+                    height={250}
+                    className="w-full h-48 object-cover"
+                  />
+                  <CardHeader>
+                    <CardTitle className="font-headline text-xl leading-snug group-hover:text-primary transition-colors">
+                      {post.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">{post.date}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }
