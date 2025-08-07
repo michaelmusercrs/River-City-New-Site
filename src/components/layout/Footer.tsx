@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="bg-muted border-t">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <Logo />
             <p className="mt-2 text-muted-foreground">
               Modern Roofing, Timeless Quality.

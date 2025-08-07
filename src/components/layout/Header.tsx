@@ -5,8 +5,9 @@ import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { SheetTitle } from "../ui/sheet";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -39,12 +40,8 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" passHref>
-          <div className="cursor-pointer">
-            <Logo />
-          </div>
-        </Link>
+      <div className="container mx-auto flex h-24 items-center justify-between px-4">
+        <Logo />
         <nav className="hidden md:flex items-center space-x-2">
           {navLinks.map(link => <NavLink key={link.href} {...link} />)}
         </nav>
@@ -58,6 +55,9 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
+              <div className="mt-8 flex justify-center">
+                  <Logo />
+              </div>
               <div className="flex flex-col items-center space-y-6 pt-16">
                 {navLinks.map(link => (
                   <NavLink key={link.href} {...link} onClick={() => setSheetOpen(false)} />
