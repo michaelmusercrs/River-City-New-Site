@@ -46,6 +46,11 @@ export default function Footer() {
         </div>
         <div className="mt-8 border-t border-border pt-4 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} River City Roofing Solutions. All Rights Reserved.</p>
+           <div className="mt-2">
+             <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
+                <Link href="/admin/login">not here</Link>
+             </Button>
+            </div>
         </div>
       </div>
     </footer>
