@@ -74,22 +74,22 @@ export default function ContactPage() {
             <div className="flex items-center gap-4">
               <MapPin className="h-8 w-8 text-primary" />
               <div>
-                <h3 className="font-semibold text-lg">Our Address</h3>
-                <p className="text-muted-foreground">123 River Road, Suite 456<br />Metropolis, USA 12345</p>
+                <h3 className="font-semibold text-lg">Our Location</h3>
+                <p className="text-muted-foreground">Serving North Alabama</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <Mail className="h-8 w-8 text-primary" />
               <div>
                 <h3 className="font-semibold text-lg">Email Us</h3>
-                <a href="mailto:contact@rivercityroofing.com" className="text-muted-foreground hover:text-primary transition-colors">contact@rivercityroofing.com</a>
+                <a href="mailto:office@rcrsal.com" className="text-muted-foreground hover:text-primary transition-colors">office@rcrsal.com</a>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <Phone className="h-8 w-8 text-primary" />
               <div>
                 <h3 className="font-semibold text-lg">Call Us</h3>
-                <a href="tel:555-123-4567" className="text-muted-foreground hover:text-primary transition-colors">(555) 123-4567</a>
+                <a href="tel:256-394-8396" className="text-muted-foreground hover:text-primary transition-colors">(256) 394-8396</a>
               </div>
             </div>
           </div>

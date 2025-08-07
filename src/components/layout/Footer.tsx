@@ -23,11 +23,10 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="font-headline text-lg font-semibold mb-2">Contact Us</h3>
-            <p className="text-muted-foreground">123 River Road, Suite 456</p>
-            <p className="text-muted-foreground">Metropolis, USA 12345</p>
+            <p className="text-muted-foreground">Serving North Alabama</p>
             <p className="mt-2 text-muted-foreground">
-              <a href="tel:555-123-4567" className="hover:text-primary transition-colors">
-                (555) 123-4567
+              <a href="tel:256-394-8396" className="hover:text-primary transition-colors">
+                (256) 394-8396
               </a>
             </p>
           </div>
