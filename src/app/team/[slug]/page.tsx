@@ -123,13 +123,13 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
               ) : isHunter ? (
                 <>
                   <p>
-                    A cornerstone of River City Roofing Solutions since its inception, Hunter has been an integral part of our team from day one. His long-standing dedication is a testament to his commitment to our company and the community we serve.
+                    A true cornerstone of River City Roofing Solutions, Hunter has been an indispensable part of our journey since day one. His unwavering dedication and deep-seated knowledge of the roofing industry have been instrumental in shaping our company's commitment to quality and customer satisfaction. As one of our original team members, Hunter embodies the spirit and work ethic that our reputation is built upon.
                   </p>
                   <p>
-                    As a family man, Hunter is married to Mary Rivers, and together they are raising their child and their beloved dog, Bandit. When he's not ensuring our clients receive the best service, he enjoys his well-deserved downtime.
+                    As a Sales Inspector, Hunter is known for his meticulous and honest assessments. He believes in empowering homeowners with clear, straightforward information, ensuring they can make confident decisions about their property. His goal isn't just to make a sale, but to build lasting relationships based on trust and transparency.
                   </p>
-                   <p>
-                    You can expect Hunter to arrive at your property in his tan Chevy Silverado Z71, ready to provide a thorough and professional inspection.
+                  <p>
+                    Outside of work, Hunter is a devoted family man, happily married to Mary Rivers. Together, they are raising their wonderful child and their beloved dog, Bandit. He cherishes his off-time, enjoying well-deserved moments with his family. When you schedule an inspection, you can expect Hunter to arrive at your property in his tan Chevy Silverado Z71, ready to provide the expert, friendly service he's known for.
                   </p>
                 </>
               ) : (
