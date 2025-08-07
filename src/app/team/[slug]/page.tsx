@@ -39,6 +39,7 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
 
   const isSara = member.slug === 'sara-hill';
   const isBrendon = member.slug === 'brendon';
+  const isHunter = member.slug === 'hunter';
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
@@ -116,6 +117,15 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
                   </p>
                   <p>
                     Don't be surprised when he pulls up to your property in his signature black Dodge Ram 2500 Cummins dually – a truck as reliable and hard-working as he is.
+                  </p>
+                </>
+              ) : isHunter ? (
+                <>
+                 <p>
+                    Hunter has been with River City since day 1. He enjoys playing on his off time.
+                  </p>
+                  <p>
+                    He is married to Mary Rivers and they have 2 babies, one child and a dog named Bandit.
                   </p>
                 </>
               ) : (
