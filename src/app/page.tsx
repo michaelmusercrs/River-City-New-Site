@@ -10,6 +10,7 @@ import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, Shield
 import AiImage from '@/components/AiImage';
 import LoadingScreen from '@/components/LoadingScreen';
 import { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
 
 const services = [
   {
@@ -52,14 +53,36 @@ const testimonials = [
   },
 ];
 
+const rotatingPhrases = [
+    "We Keep You Covered.",
+    "Family Owned. Family Treatment.",
+    "North Alabama's Most Trusted Roofers.",
+    "Quality You Can Count On."
+];
+
 export default function Home() {
   const latestPosts = blogPosts.slice(0, 3);
   const [loading, setLoading] = useState(true);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2000); // Simulate loading time
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    const interval = setInterval(() => {
+      setIsFading(true);
+      setTimeout(() => {
+        setPhraseIndex((prevIndex) => (prevIndex + 1) % rotatingPhrases.length);
+        setIsFading(false);
+      }, 500); // fade duration
+    }, 3000); // time each phrase is shown
+
+    return () => clearInterval(interval);
+  }, [loading]);
 
   if (loading) {
     return <LoadingScreen />;
@@ -79,10 +102,10 @@ export default function Home() {
         />
         <div className="z-20 container mx-auto px-4">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
-            Modern Roofing, <span className="text-primary">Timeless Quality.</span>
+            Your Local Roofing Professionals
           </h1>
-          <p className="font-body text-lg md:text-xl max-w-3xl mx-auto mb-8">
-            River City Roofing Solutions combines innovative techniques with durable materials to protect your greatest asset.
+          <p className={cn("font-body text-lg md:text-2xl max-w-3xl mx-auto mb-8 text-primary transition-opacity duration-500", isFading ? 'opacity-0' : 'opacity-100')}>
+            {rotatingPhrases[phraseIndex]}
           </p>
           <Button asChild size="lg" className="font-bold">
             <Link href="/contact">Get a Free Quote</Link>
