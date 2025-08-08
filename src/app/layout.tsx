@@ -6,7 +6,26 @@ import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'River City Roofing Solutions',
-  description: 'Modernized Roofing Solutions for Your Home',
+  description: 'Modernized Roofing Solutions for Your Home. We specialize in roof repair, roof replacement, shingles, storm damage, insurance claims, residential and commercial roofing, and chimney repair.',
+  keywords: [
+    'roofing',
+    'roof repair',
+    'shingles',
+    'storm damage',
+    'insurance claims',
+    'residential roofing',
+    'commercial roofing',
+    'chimney repair',
+    'roof replacement',
+    'roofing contractor',
+    'local roofer',
+    'Decatur roofer',
+    'Huntsville roofer',
+    'Madison roofer',
+    'Athens roofer',
+    'Owens Crossroads roofer',
+    'Cullman roofer'
+  ]
 };
 
 export default function RootLayout({
