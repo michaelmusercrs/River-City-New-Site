@@ -4,6 +4,9 @@
 import { writeFile } from 'fs/promises';
 import { join } from 'path';
 import { stat, mkdir } from 'fs/promises';
+import { classifyImage } from '@/ai/flows/classify-image-flow';
+import { teamMembers } from '@/lib/team-data';
+import { revalidatePath } from 'next/cache';
 
 // Helper function to check if a directory exists
 async function dirExists(path: string) {
@@ -15,57 +18,72 @@ async function dirExists(path: string) {
   }
 }
 
-export async function uploadFile(formData: FormData) {
-  const file = formData.get('file') as File;
-  const imageType = formData.get('imageType') as string;
-  const teamMemberSlug = formData.get('teamMemberSlug') as string;
-
+export async function uploadFile(file: File) {
   if (!file) {
     return { success: false, message: 'No file provided.' };
-  }
-  if (!imageType) {
-    return { success: false, message: 'No image type specified.' };
   }
 
   try {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
+    const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
+
+    const classification = await classifyImage({
+      photoDataUri: dataUri,
+      teamMemberNames: teamMembers.map(m => m.name)
+    });
+
     let filename: string;
     let uploadDir: string;
     let publicPath: string;
+    let message: string;
 
     const extension = file.name.split('.').pop() || 'png';
+    const uploadBaseDir = join(process.cwd(), 'public');
 
-    if (imageType === 'logo') {
+    if (classification.imageType === 'logo') {
       filename = `logo.png`;
-      uploadDir = join(process.cwd(), 'public');
+      uploadDir = uploadBaseDir;
       publicPath = `/${filename}`;
+      message = `AI classified image as a company logo.`;
     } else {
-      uploadDir = join(process.cwd(), 'public', 'uploads');
+      uploadDir = join(uploadBaseDir, 'uploads');
       
-      if (imageType === 'team-profile') {
-        if (!teamMemberSlug) {
-          return { success: false, message: 'No team member selected for profile photo.' };
+      if (classification.imageType === 'team-profile' && classification.teamMemberName) {
+        const member = teamMembers.find(m => m.name === classification.teamMemberName);
+        if (member) {
+          filename = `${member.slug}.${extension}`;
+          message = `AI classified image as a profile for ${member.name}.`;
+        } else {
+           filename = `${Date.now()}-general.${extension}`;
+           message = `AI identified a person, but they didn't match a known team member. Saved as general image.`;
         }
-        filename = `${teamMemberSlug}.${extension}`;
       } else {
-        filename = `${Date.now()}.${extension}`;
+         filename = `${Date.now()}-general.${extension}`;
+         if(classification.imageType === 'team-profile'){
+            message = `AI identified a person, but didn't provide a name. Saved as general image.`
+         } else {
+            message = `AI classified image as a general/project photo.`
+         }
       }
       publicPath = `/uploads/${filename}`;
     }
 
-    // Create the upload directory if it doesn't exist
     if (!(await dirExists(uploadDir))) {
       await mkdir(uploadDir, { recursive: true });
     }
 
-    // Write the file to the upload directory
     const path = join(uploadDir, filename);
     await writeFile(path, buffer);
 
+    // Revalidate paths to ensure new images are picked up
+    revalidatePath('/team');
+    revalidatePath('/team/[slug]', 'page');
+    revalidatePath('/');
+    
     console.log(`File uploaded to ${path}`);
-    return { success: true, path: publicPath };
+    return { success: true, path: publicPath, message };
 
   } catch (error) {
     console.error('File upload error:', error);
