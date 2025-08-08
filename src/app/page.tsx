@@ -1,4 +1,6 @@
 
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,6 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts } from '@/lib/blog-data';
 import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck } from 'lucide-react';
 import AiImage from '@/components/AiImage';
+import LoadingScreen from '@/components/LoadingScreen';
+import { useEffect, useState } from 'react';
 
 const services = [
   {
@@ -50,6 +54,16 @@ const testimonials = [
 
 export default function Home() {
   const latestPosts = blogPosts.slice(0, 3);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2000); // Simulate loading time
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
 
   return (
     <div className="flex flex-col">
