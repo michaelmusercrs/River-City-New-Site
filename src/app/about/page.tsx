@@ -12,7 +12,7 @@ const certifications = [
     { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
     { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
     { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
-    { name: "Better Business Bureau", href: "https://www.bbb.org/", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
+    { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
     { name: "Google Guaranteed", href: "https://www.google.com/localservices/", image: "https://placehold.co/150x80.png", data_ai_hint: "Google logo" },
 ];
 
