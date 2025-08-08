@@ -85,6 +85,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isBrendon = member.slug === 'brendon';
   const isHunter = member.slug === 'hunter';
   const isTia = member.slug === 'tia';
+  const isAaronB = member.slug === 'aaron-b';
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
@@ -212,6 +213,18 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                     <p>
                         Outside the office, Tia's greatest treasure is quality time with Mathias, whether they're exploring the wonders of nature or expressing their creativity with arts and crafts, especially painting. As an avid nature watcher and a die-hard Georgia Bulldogs fan, her enthusiasm is truly contagious.
                     </p>
+                </>
+              ) : isAaronB ? (
+                <>
+                  <p>
+                    Aaron is a proud father of two amazing kids, Jr. and Araiana. He brings a vibrant, team-oriented energy to his work, fueled by his passion for sports—he's a die-hard Alabama Roll Tide fan, a loyal supporter of the Braves, and roots for the Steelers in the NFL.
+                  </p>
+                  <p>
+                    His shingle of choice is the IKO Dynasty in Driftshake. When asked why he loves working at River City, Aaron says, "I’m able to be myself and have the support not just from co-workers or a team, but from a family." This reflects the close-knit, supportive culture we cherish.
+                  </p>
+                  <p>
+                    Outside of work, Aaron still enjoys playing basketball when he can and has a passion for coaching. He's always up for trying new food spots and isn't afraid to order steak for breakfast. His authenticity and joyful personality are a fantastic addition to the RCRS family.
+                  </p>
                 </>
               ) : (
                 <>
