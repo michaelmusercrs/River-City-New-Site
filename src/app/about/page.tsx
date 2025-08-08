@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Award, ShieldCheck, Users, CheckCircle, ArrowRight } from 'lucide-react';
+import { Award, ShieldCheck, Users, CheckCircle, ArrowRight, Tv } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -78,12 +78,33 @@ export default function AboutPage() {
         </Button>
       </section>
 
-       {/* Certifications Section */}
+       {/* TV Commercial Section */}
       <section className="py-20">
+        <div className="text-center">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-4">
+                As Seen On TV
+            </h2>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
+                Watch our commercial to learn more about how we handle storm damage and work with your insurance.
+            </p>
+        </div>
+        <div className="aspect-video max-w-4xl mx-auto bg-muted rounded-lg shadow-xl overflow-hidden">
+             {/* Placeholder for YouTube embed */}
+             <div className="w-full h-full flex items-center justify-center">
+                <div className="text-center">
+                    <Tv className="h-16 w-16 mx-auto text-primary"/>
+                    <p className="mt-4 text-muted-foreground">TV Commercial Coming Soon</p>
+                </div>
+            </div>
+        </div>
+      </section>
+
+       {/* Certifications Section */}
+      <section className="py-20 bg-muted -mx-4 px-4">
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Certifications & Partnerships
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 items-center justify-center">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 items-center justify-center max-w-5xl mx-auto">
             {certifications.map(cert => (
               <Link key={cert.name} href={cert.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
                   <AiImage
