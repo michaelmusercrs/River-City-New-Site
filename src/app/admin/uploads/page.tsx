@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { uploadFile } from './actions';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, UploadCloud, XCircle } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
 
 export default function FileUploadPage() {
   const { toast } = useToast();
@@ -40,8 +41,7 @@ export default function FileUploadPage() {
     setLoading(true);
     setUploadResult(null);
 
-    const formData = new FormData();
-    formData.append('file', file);
+    const formData = new FormData(event.currentTarget);
     
     // Using XMLHttpRequest to get upload progress
     const xhr = new XMLHttpRequest();
@@ -112,7 +112,7 @@ export default function FileUploadPage() {
        <Card className="w-full max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">Smart File Upload</CardTitle>
-          <CardDescription>Upload an image and our AI will automatically classify and place it.</CardDescription>
+          <CardDescription>Upload an image and our AI will automatically classify and place it. Add a prompt for more context.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -126,6 +126,15 @@ export default function FileUploadPage() {
                 onChange={handleFileChange}
                 accept="image/png, image/jpeg, image/gif, image/webp"
                 className="file:text-primary file:font-semibold"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="prompt">AI Prompt (Optional)</Label>
+              <Textarea
+                id="prompt"
+                name="prompt"
+                placeholder="e.g., 'A photo of a new roof installation' or 'Company logo with a transparent background'"
               />
             </div>
             

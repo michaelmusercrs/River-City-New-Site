@@ -6,12 +6,13 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
+    const prompt = formData.get('prompt') as string | undefined;
 
     if (!file) {
       return NextResponse.json({ success: false, message: 'No file uploaded.' }, { status: 400 });
     }
 
-    const result = await uploadFile(file);
+    const result = await uploadFile(file, prompt);
     
     return NextResponse.json(result);
 

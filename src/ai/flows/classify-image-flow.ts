@@ -17,7 +17,8 @@ const ClassifyImageInputSchema = z.object({
     .describe(
       "A photo to classify, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
-   teamMemberNames: z.array(z.string()).describe("A list of team member names to check against if the image is a team profile photo.")
+   teamMemberNames: z.array(z.string()).describe("A list of team member names to check against if the image is a team profile photo."),
+   prompt: z.string().optional().describe("An optional user-provided prompt for additional context.")
 });
 export type ClassifyImageInput = z.infer<typeof ClassifyImageInputSchema>;
 
@@ -41,6 +42,9 @@ const prompt = ai.definePrompt({
   - 'logo': The image is a company logo. It might contain text or graphics, but it's not a photograph of a person or a scene.
   - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is.
   - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo or a clear profile picture of a single person.
+
+  Use the user's prompt for additional context if provided.
+  User's prompt: {{{prompt}}}
 
   Here are the names of the team members:
   {{#each teamMemberNames}}- {{this}}{{/each}}

@@ -18,7 +18,7 @@ async function dirExists(path: string) {
   }
 }
 
-export async function uploadFile(file: File) {
+export async function uploadFile(file: File, prompt?: string) {
   if (!file) {
     return { success: false, message: 'No file provided.' };
   }
@@ -31,7 +31,8 @@ export async function uploadFile(file: File) {
 
     const classification = await classifyImage({
       photoDataUri: dataUri,
-      teamMemberNames: teamMembers.map(m => m.name)
+      teamMemberNames: teamMembers.map(m => m.name),
+      prompt: prompt
     });
 
     let filename: string;
