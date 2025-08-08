@@ -8,10 +8,12 @@ import { teamMembers } from '@/lib/team-data';
 import Image from 'next/image';
 
 const certifications = [
-    { name: "Owens Corning Preferred Contractor", image: "https://placehold.co/150x80.png", data_ai_hint: "Owens Corning logo" },
-    { name: "IKO RoofPro Craftsman Premier", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
-    { name: "Boral Roofing Partner", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
-    { name: "Boral Steel Roofing Partner", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
+    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors", image: "https://placehold.co/150x80.png", data_ai_hint: "Owens Corning logo" },
+    { name: "IKO RoofPro Craftsman Premier", href: "https://www.iko.com/na/residential-roofing/roofing-contractors/", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
+    { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
+    { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
+    { name: "Better Business Bureau", href: "https://www.bbb.org/", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
+    { name: "Google Guaranteed", href: "https://www.google.com/localservices/", image: "https://placehold.co/150x80.png", data_ai_hint: "Google logo" },
 ];
 
 
@@ -81,18 +83,18 @@ export default function AboutPage() {
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Certifications & Partnerships
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 items-center justify-center">
             {certifications.map(cert => (
-                <div key={cert.name} className="flex flex-col items-center text-center gap-4">
-                    <AiImage
-                        data-ai-hint={cert.data_ai_hint}
-                        alt={cert.name}
-                        width={150}
-                        height={80}
-                        className="object-contain"
-                    />
-                    <p className="text-sm text-muted-foreground font-semibold">{cert.name}</p>
-                </div>
+              <Link key={cert.name} href={cert.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
+                  <AiImage
+                      data-ai-hint={cert.data_ai_hint}
+                      alt={cert.name}
+                      width={150}
+                      height={80}
+                      className="object-contain"
+                  />
+                  <p className="text-sm text-muted-foreground font-semibold group-hover:text-primary">{cert.name}</p>
+              </Link>
             ))}
         </div>
       </section>
