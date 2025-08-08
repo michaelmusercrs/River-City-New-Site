@@ -109,7 +109,7 @@ export const blogPosts: BlogPost[] = [
     image: 'https://placehold.co/1200x600.png',
     data_ai_hint: 'roof construction',
     excerpt: 'From tear-off to final inspection, we walk you through our professional and efficient roof replacement process.',
-    content: 'A roof replacement is a major project, but we strive to make it a smooth experience. It begins with the delivery of materials and a dumpster. Our crew will carefully tear off the old roofing, inspect the underlying wood deck, and make any needed repairs. Then, we install the complete new roofing system from underlayment to shingles and flashing. The process can be noisy, but our professional team works efficiently, respectfully, and performs a thorough cleanup at the end of each day and upon completion.'
+    content: 'A full roof replacement is a significant undertaking, but at River City Roofing Solutions, we’ve refined our process to be as smooth and stress-free as possible for you. Here’s what you can expect: First, our production manager will coordinate the delivery of top-quality materials and a dumpster. Our crew then carefully protects your landscaping and property. We tear off the old roofing, inspect the underlying wood deck for any rot or damage, and replace it as needed. Next, we install a complete, modern roofing system—from underlayment and flashing to the shingles themselves. The process can be noisy, but our professional team works efficiently and performs a meticulous cleanup at the end of each day. We finish with a final inspection to ensure everything meets our high standards and is backed by our 5-year workmanship warranty.'
   },
   {
     slug: 'benefits-of-solar-panels',
@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
     image: 'https://placehold.co/1200x600.png',
     data_ai_hint: 'emergency kit',
     excerpt: 'A storm has damaged your roof. What should you do first? Here are the immediate steps to take.',
-    content: 'After a severe storm, safety is the first priority. Once it\'s safe to do so, assess the damage from the ground if possible. If you see significant damage, call us immediately at 256-274-8530. We\'re available 24/7. While you wait for our team, if you have an active leak, try to contain the water with buckets. Avoid going on the roof yourself. Our professionals can perform temporary emergency repairs, like tarping, to prevent further damage until a permanent fix can be scheduled.'
+    content: 'After a severe storm, your safety is the top priority. Once the storm has passed and it\'s safe, assess the damage from the ground. Look for missing shingles, fallen branches, or other visible issues. If you have an active leak, place a bucket underneath to contain the water and prevent further interior damage. **Do not go on the roof yourself.** A wet roof is extremely dangerous. Call us immediately at 256-274-8530. We are available 24/7 for emergencies. Our team can quickly dispatch to perform temporary repairs, like tarping, to protect your home from further damage until a permanent, safe repair can be scheduled.'
   },
   {
     slug: 'how-to-choose-a-roofer',
@@ -159,7 +159,7 @@ export const blogPosts: BlogPost[] = [
     image: 'https://placehold.co/1200x600.png',
     data_ai_hint: 'roofer handshake',
     excerpt: 'Finding a trustworthy, local contractor is the most important step. Here are the questions you need to ask.',
-    content: 'Choosing the right contractor is as important as choosing the right materials. Look for a licensed and insured roofer with a strong local reputation and positive reviews. Ask for references and look at their past work in your area. Always get a detailed, written estimate that outlines the scope of work, materials, and costs. A trustworthy contractor like River City Roofing Solutions will be transparent, communicative, and willing to answer all your questions without pressure. We\'ve inspected thousands of roofs in the area and pride ourselves on our honesty and integrity.'
+    content: 'Choosing the right contractor is as important as the materials you select. Here are key things to look for: First, ensure they are fully licensed and insured in Alabama. This protects you from liability. Second, look for a contractor with a strong local reputation and check their reviews on Google and the BBB. Third, ask for a detailed, written estimate that clearly outlines the scope of work, materials, timeline, and costs. A trustworthy contractor like River City Roofing Solutions will be transparent, communicative, and never pressure you. With over 40 years of combined experience and thousands of roofs inspected right here in North Alabama, we have built our business on honesty and integrity. We\'re proud of our work and stand behind it with a 5-year workmanship warranty.'
   },
   {
     slug: 'roof-cleaning-101',
