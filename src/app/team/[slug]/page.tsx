@@ -86,6 +86,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isHunter = member.slug === 'hunter';
   const isTia = member.slug === 'tia';
   const isAaronB = member.slug === 'aaron-b';
+  const isAaron = member.slug === 'aaron-boykin';
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
@@ -224,6 +225,18 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                   </p>
                   <p>
                     Outside of work, Aaron still enjoys playing basketball when he can and has a passion for coaching. He's always up for trying new food spots and isn't afraid to order steak for breakfast. His authenticity and joyful personality are a fantastic addition to the RCRS family.
+                  </p>
+                </>
+              ) : isAaron ? (
+                <>
+                  <p>
+                    Aaron is a dedicated family man, married to his beautiful wife, Hannah, with whom he shares three wonderful children and three beloved dogs. His work as a Sales Inspector often rewards him with breathtaking views from rooftops across the region—a perk he enjoys almost as much as meeting friendly dogs on the job. His preferred shingle is the IKO Dynasty in the striking color Biscayne.
+                  </p>
+                  <p>
+                    His background is as impressive as his work ethic. Aaron proudly served in the Marines for 8 years, completing four tours in Afghanistan and Iraq. This experience instilled a deep sense of discipline and commitment that he brings to every inspection. Before joining us, he honed his expertise as an insurance adjuster for five years, giving him an invaluable perspective on the claims process.
+                  </p>
+                  <p>
+                    An avid traveler who has visited 18 countries, Aaron’s leadership extends beyond his role at RCRS. He also serves as the President of his BNI chapter, demonstrating his commitment to professional growth and community networking. We are proud to have his experience, dedication, and positive energy on our team.
                   </p>
                 </>
               ) : (
