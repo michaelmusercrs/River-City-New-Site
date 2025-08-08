@@ -44,10 +44,19 @@ export async function uploadFile(file: File, prompt?: string) {
     const uploadBaseDir = join(process.cwd(), 'public');
 
     if (classification.imageType === 'logo') {
-      filename = `logo.png`;
-      uploadDir = uploadBaseDir;
-      publicPath = `/${filename}`;
-      message = `AI classified image as a company logo.`;
+        uploadDir = join(uploadBaseDir, 'uploads');
+        // If prompt suggests it's the main logo, overwrite logo.png
+        if (prompt?.toLowerCase().includes('main')) {
+            filename = `logo.png`;
+            uploadDir = uploadBaseDir; // Save at the root of public
+            publicPath = `/${filename}`;
+            message = `AI classified image as a main company logo and updated logo.png.`;
+        } else {
+            // Otherwise, save it in uploads with its original name
+            filename = file.name;
+            publicPath = `/uploads/${filename}`;
+            message = `AI classified image as a logo. Saved as ${filename} in /uploads.`;
+        }
     } else {
       uploadDir = join(uploadBaseDir, 'uploads');
       
@@ -57,11 +66,11 @@ export async function uploadFile(file: File, prompt?: string) {
           filename = `${member.slug}.${extension}`;
           message = `AI classified image as a profile for ${member.name}.`;
         } else {
-           filename = `${Date.now()}-general.${extension}`;
+           filename = `${Date.now()}-${file.name}`;
            message = `AI identified a person, but they didn't match a known team member. Saved as general image.`;
         }
       } else {
-         filename = `${Date.now()}-general.${extension}`;
+         filename = `${Date.now()}-${file.name}`;
          if(classification.imageType === 'team-profile'){
             message = `AI identified a person, but didn't provide a name. Saved as general image.`
          } else {
