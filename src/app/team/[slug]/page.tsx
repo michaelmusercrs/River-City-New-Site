@@ -87,6 +87,8 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isTia = member.slug === 'tia';
   const isAaronB = member.slug === 'aaron-b';
   const isAaron = member.slug === 'aaron-boykin';
+  const isJohn = member.slug === 'john';
+
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
@@ -237,6 +239,18 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                   </p>
                   <p>
                     An avid traveler who has visited 18 countries, Aaron’s leadership extends beyond his role at RCRS. He also serves as the President of his BNI chapter, demonstrating his commitment to professional growth and community networking. We are proud to have his experience, dedication, and positive energy on our team.
+                  </p>
+                </>
+              ) : isJohn ? (
+                <>
+                  <p>
+                    As our invaluable Project Manager, John brings a fantastic attitude, dedication, and a commitment to quality to every job site. He is a cornerstone of our operations, ensuring that projects run smoothly and efficiently.
+                  </p>
+                  <p>
+                    John's favorite part of the job is interacting with everyone involved, from our skilled crew to our valued customers, ensuring clear communication and a positive experience for all. His shingle of choice is the IKO Dynasty in Glacier—a testament to his eye for quality.
+                  </p>
+                  <p>
+                    A former Auburn Tiger, John is as comfortable in the great outdoors as he is managing a project. When he's not in the woods or on a roof, you might find him enjoying a good game of cards. We're incredibly lucky to have John's leadership and positive energy on the River City team.
                   </p>
                 </>
               ) : (
