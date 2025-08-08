@@ -36,7 +36,7 @@ export default function AboutPage() {
           <div className="order-2 md:order-1">
             <h2 className="font-headline text-3xl font-bold mb-4">Meet Owners Michael & Chris Muse</h2>
             <p className="text-muted-foreground mb-4">
-              With over 40 years of combined experience in the roofing industry, Michael and Chris Muse go the extra mile for your satisfaction. They have inspected thousands of roofs and navigated the insurance claims process smoothly, ensuring you can trust River City Roofing Solutions with your #1 investment.
+              With over 40 years of combined experience in the roofing industry, Michael and Chris Muse go the extra mile for your satisfaction. They have inspected thousands of roofs and have navigated the insurance claims process smoothly with all carriers, ensuring you can trust River City Roofing Solutions with your #1 investment.
             </p>
             <h3 className="font-headline text-2xl font-bold mb-4 mt-8">Our Mission & Guarantee</h3>
              <div className="flex items-start gap-4 bg-muted p-6 rounded-lg">

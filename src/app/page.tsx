@@ -1,9 +1,10 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts } from '@/lib/blog-data';
-import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind } from 'lucide-react';
+import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 
 const services = [
@@ -18,9 +19,9 @@ const services = [
     description: 'Quick and reliable repairs for leaks, storm damage, and wear and tear.',
   },
   {
-    icon: <Layers className="h-10 w-10 text-primary" />,
+    icon: <ShieldCheck className="h-10 w-10 text-primary" />,
     title: 'Gutter Services',
-    description: 'Installation and maintenance of gutter systems to protect your property.',
+    description: 'Protect your home with seamless gutter replacement and LeafX protection systems.',
   },
   {
     icon: <Wind className="h-10 w-10 text-primary" />,
@@ -113,7 +114,7 @@ export default function Home() {
             <div>
               <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">Your Trusted Local Roofers</h2>
               <p className="mb-6 text-lg text-muted-foreground">
-                For over a decade, River City Roofing Solutions has been proudly serving the community. We're a family-owned business dedicated to providing honest, high-quality roofing services you can depend on.
+                For over a decade, River City Roofing Solutions has been proudly serving the community. We're a family-owned business dedicated to providing honest, high-quality roofing services you can depend on. We work with all insurance companies to make the storm damage process simple and stress-free.
               </p>
               <Button asChild variant="outline">
                 <Link href="/about" className="flex items-center gap-2">

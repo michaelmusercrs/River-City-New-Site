@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     image: 'https://placehold.co/1200x600.png',
     data_ai_hint: 'damaged roof',
     excerpt: 'Learn to spot the early warnings of roof failure, from curling shingles to granules in your gutters, before major damage occurs.',
-    content: 'A failing roof can lead to costly water damage. Recognizing the warning signs early can save you thousands in repairs. As experienced local roofers, we encourage homeowners to look for curling or buckling shingles, cracked flashing around chimneys, and missing shingles after a storm. One of the most common signs we see is finding shingle granules in the gutters. If your roof is over 20 years old or you see any of these signs, it\'s time to call us for a free, no-obligation inspection.'
+    content: 'A failing roof can lead to costly water damage. Recognizing the warning signs early can save you thousands in repairs. As experienced local roofers, we encourage homeowners to look for curling or buckling shingles, cracked flashing around chimneys, and missing shingles after a storm. One of the most common signs we see is finding shingle granules in the gutters. If your roof is over 20 years old or you see any of these signs, it\'s time to call us for a free, no-obligation inspection. We work with all insurance companies and can help guide you through the claims process if storm damage is found.'
   },
   {
     slug: 'the-importance-of-roof-maintenance',
@@ -87,9 +87,9 @@ export const blogPosts: BlogPost[] = [
     date: 'November 18, 2023',
     author: 'Chris Muse',
     image: 'https://placehold.co/1200x600.png',
-    data_ai_hint: 'house gutters',
+    data_ai_hint: 'house gutters leaf guard',
     excerpt: 'Discover how a properly functioning gutter system protects your roof, foundation, and landscaping.',
-    content: 'Gutters are the unsung heroes of your home\'s exterior. Their primary job is to channel water away from your roof and foundation. Without them, rainwater would erode the soil around your foundation, leading to cracks and structural instability. Clogged or damaged gutters can cause water to back up onto the roof, leading to rot and leaks. Keeping your gutters clean and in good repair is one of the most important maintenance tasks for any homeowner.'
+    content: 'Gutters are the unsung heroes of your home\'s exterior. Their primary job is to channel water away from your roof and foundation. Without them, rainwater would erode the soil around your foundation, leading to cracks and structural instability. Clogged or damaged gutters can cause water to back up onto the roof, leading to rot and leaks. We offer both seamless gutter replacement and premium LeafX gutter protection systems to keep your gutters clean and functioning properly year-round.'
   },
   {
     slug: 'preparing-your-roof-for-winter',

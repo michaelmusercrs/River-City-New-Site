@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Wrench, Home, Layers, ShieldCheck, Wind } from 'lucide-react';
@@ -23,14 +24,14 @@ const services = [
     icon: Wrench,
     image: 'https://placehold.co/600x400.png',
     data_ai_hint: 'storm damaged roof',
-    description: 'After a storm hits, quick and reliable repair is crucial. Our rapid-response team specializes in identifying and repairing storm, wind, and hail damage. We provide thorough inspections, document damage for insurance claims, and perform expert repairs to restore the integrity of your roof and protect your property from further harm.',
+    description: 'After a storm hits, quick and reliable repair is crucial. Our rapid-response team specializes in identifying and repairing storm, wind, and hail damage. We provide thorough inspections, work with all insurance carriers to document damage for claims, and perform expert repairs to restore the integrity of your roof.',
   },
   {
-    title: 'Gutter Installation & Maintenance',
+    title: 'Gutter Installation & Protection',
     icon: ShieldCheck,
     image: 'https://placehold.co/600x400.png',
-    data_ai_hint: 'house rain gutter',
-    description: 'A functional gutter system is essential for protecting your roof, siding, and foundation. We install seamless gutter systems tailored to your home for maximum efficiency and curb appeal. We also offer cleaning and maintenance services to ensure your gutters remain free-flowing and effective year-round.',
+    data_ai_hint: 'house rain gutter with leaf guard',
+    description: 'A functional gutter system is essential. We install seamless gutter systems tailored to your home and offer premium LeafX gutter protection to keep them free-flowing and effective year-round, preventing clogs and water damage.',
   },
   {
     title: 'Chimney Services',
