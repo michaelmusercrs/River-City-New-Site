@@ -15,12 +15,21 @@ export default function Footer() {
   return (
     <footer className="bg-muted border-t">
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
           <div className="flex flex-col items-center md:items-start">
             <Logo />
-            <p className="mt-2 text-muted-foreground">
-              Modern Roofing, Timeless Quality.
+            <p className="mt-4 text-muted-foreground text-sm max-w-xs">
+              North Alabama’s trusted contractor with over 40 combined years of experience.
             </p>
+          </div>
+          <div>
+            <h3 className="font-headline text-lg font-semibold mb-2">Quick Links</h3>
+            <div className="flex flex-col space-y-2 items-center md:items-start">
+                 <Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Services</Link>
+                 <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link>
+                 <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+                 <Link href="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</Link>
+            </div>
           </div>
           <div>
             <h3 className="font-headline text-lg font-semibold mb-2">Contact Us</h3>
@@ -30,6 +39,7 @@ export default function Footer() {
                 (256) 274-8530
               </a>
             </p>
+            <p className="mt-2 text-muted-foreground">Hours: Open 24/7</p>
           </div>
           <div>
             <h3 className="font-headline text-lg font-semibold mb-2">Follow Us</h3>
@@ -46,11 +56,14 @@ export default function Footer() {
         </div>
         <div className="mt-8 border-t border-border pt-4 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} River City Roofing Solutions. All Rights Reserved.</p>
-           <div className="mt-2">
-             <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
-                <Link href="/admin/login">not here</Link>
-             </Button>
-            </div>
+          <div className="mt-2 space-x-4">
+            <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
+              <Link href="/privacy-policy">Privacy Policy</Link>
+            </Button>
+            <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
+              <Link href="/admin/login">not here</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </footer>

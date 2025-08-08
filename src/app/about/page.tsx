@@ -1,17 +1,19 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CheckCircle, ArrowRight } from 'lucide-react';
+import { Award, ShieldCheck, Users, CheckCircle, ArrowRight } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { teamMembers } from '@/lib/team-data';
+import Image from 'next/image';
 
-const values = [
-  'Uncompromising Quality',
-  'Honest & Transparent Pricing',
-  'Customer-Centric Service',
-  'Safety First, Always',
-  'Community Focused',
+const certifications = [
+    { name: "Owens Corning Preferred Contractor", image: "https://placehold.co/150x80.png", data_ai_hint: "Owens Corning logo" },
+    { name: "IKO RoofPro Craftsman Premier", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
+    { name: "Boral Roofing Partner", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
+    { name: "Boral Steel Roofing Partner", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
 ];
+
 
 export default function AboutPage() {
   return (
@@ -19,35 +21,38 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="text-center mb-16">
         <h1 className="font-headline text-4xl md:text-5xl font-bold mb-4">
-          Building Trust, One Roof at a Time
+          North Alabama's Trusted Roofing Experts
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          We are a team of dedicated professionals passionate about protecting your home and family with superior roofing solutions.
+          River City Roofing Solutions is a licensed and insured company serving Decatur, Huntsville, Madison, and all of North Alabama.
         </p>
       </section>
 
-      {/* Our Story & Values */}
+      {/* Meet the Owners */}
       <section className="mb-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="order-2 md:order-1">
-            <h2 className="font-headline text-3xl font-bold mb-4">Our Story</h2>
+            <h2 className="font-headline text-3xl font-bold mb-4">Meet Owners Michael & Chris Muse</h2>
             <p className="text-muted-foreground mb-4">
-              Founded in 2010, River City Roofing Solutions started with a simple mission: to provide our community with roofing services that are both high-quality and affordable. We saw a need for a contractor that homeowners could truly trust. Over the years, we've grown into a leading roofing provider in the area, but our core values of honesty, craftsmanship, and customer satisfaction have remained the same.
+              With over 40 years of combined experience in the roofing industry, Michael and Chris Muse go the extra mile for your satisfaction. They have inspected thousands of roofs and navigated the insurance claims process smoothly, ensuring you can trust River City Roofing Solutions with your #1 investment.
             </p>
-            <h3 className="font-headline text-2xl font-bold mb-4 mt-8">Our Core Values</h3>
-            <ul className="space-y-3">
-              {values.map(value => (
-                <li key={value} className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-primary" />
-                  <span className="text-muted-foreground">{value}</span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="font-headline text-2xl font-bold mb-4 mt-8">Our Mission & Guarantee</h3>
+             <div className="flex items-start gap-4 bg-muted p-6 rounded-lg">
+                <ShieldCheck className="h-10 w-10 text-primary mt-1 flex-shrink-0"/>
+                <div>
+                    <p className="text-lg font-semibold">
+                        Our mission at River City Roofing Solutions is to provide the Best Roofing Experience to our customers. We back it with our 5-year Workmanship Warranty!
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-2">
+                       If you're in need of emergency roofing services, we are here to help 24/7. Call us anytime at 256-274-8530.
+                    </p>
+                </div>
+            </div>
           </div>
           <div className="order-1 md:order-2">
             <AiImage
-              data-ai-hint="team discussion"
-              alt="Team discussing blueprints"
+              data-ai-hint="two men portraits"
+              alt="Owners Michael and Chris Muse"
               width={600}
               height={700}
               className="rounded-lg shadow-xl object-cover"
@@ -59,16 +64,37 @@ export default function AboutPage() {
       {/* Meet the Team Section */}
        <section className="text-center bg-muted -mx-4 px-4 py-16">
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-4">
-          Meet Our Team
+          Meet Our Professionals
         </h2>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
-            Our team is the backbone of our company. Get to know the experienced professionals dedicated to delivering excellence on every project.
+            Our licensed and insured roofers are ready to serve all your roof repair and installation needs. Our trained professional inspectors offer FREE inspections and will walk you through the insurance claims process.
         </p>
         <Button asChild size="lg">
           <Link href="/team">
             View Our Team <ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </Button>
+      </section>
+
+       {/* Certifications Section */}
+      <section className="py-20">
+        <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
+            Certifications & Partnerships
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center">
+            {certifications.map(cert => (
+                <div key={cert.name} className="flex flex-col items-center text-center gap-4">
+                    <AiImage
+                        data-ai-hint={cert.data_ai_hint}
+                        alt={cert.name}
+                        width={150}
+                        height={80}
+                        className="object-contain"
+                    />
+                    <p className="text-sm text-muted-foreground font-semibold">{cert.name}</p>
+                </div>
+            ))}
+        </div>
       </section>
     </div>
   );
