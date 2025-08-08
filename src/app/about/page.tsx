@@ -9,7 +9,7 @@ import Image from 'next/image';
 
 const certifications = [
     { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors", image: "https://placehold.co/150x80.png", data_ai_hint: "Owens Corning logo" },
-    { name: "IKO RoofPro Craftsman Premier", href: "https://www.iko.com/na/residential-roofing/roofing-contractors/", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
+    { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
     { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
     { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
