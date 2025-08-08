@@ -86,8 +86,9 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isHunter = member.slug === 'hunter';
   const isTia = member.slug === 'tia';
   const isAaronB = member.slug === 'aaron-b';
-  const isAaron = member.slug === 'aaron-boykin';
+  const isAaron = member.slug === 'aaron';
   const isJohn = member.slug === 'john';
+  const isAdam = member.slug === 'adam';
 
 
   const getAiHint = () => {
@@ -241,7 +242,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                     An avid traveler who has visited 18 countries, Aaron’s leadership extends beyond his role at RCRS. He also serves as the President of his BNI chapter, demonstrating his commitment to professional growth and community networking. We are proud to have his experience, dedication, and positive energy on our team.
                   </p>
                 </>
-              ) : isJohn ? (
+                ) : isJohn ? (
                 <>
                   <p>
                     As our invaluable Project Manager, John brings a fantastic attitude, dedication, and a commitment to quality to every job site. He is a cornerstone of our operations, ensuring that projects run smoothly and efficiently.
@@ -251,6 +252,18 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                   </p>
                   <p>
                     A former Auburn Tiger, John is as comfortable in the great outdoors as he is managing a project. When he's not in the woods or on a roof, you might find him enjoying a good game of cards. We're incredibly lucky to have John's leadership and positive energy on the River City team.
+                  </p>
+                </>
+              ) : isAdam ? (
+                <>
+                  <p>
+                    Adam brings a unique blend of expertise and passion to his role. His favorite part of the job is empowering homeowners by educating them on roofing products, navigating insurance claims, and clarifying the entire installation process. He is a dedicated customer advocate, ensuring every project runs smoothly from start to finish.
+                  </p>
+                  <p>
+                    With a degree in music, Adam's creativity and discipline shine through in his work. He played guitar professionally in Nashville for five years before settling in Decatur, where he is a proud and active member of the North Alabama community. His favorite shingles are the IKO Dynasty in Biscayne.
+                  </p>
+                  <p>
+                    At home, he's a devoted cat dad to Trinket. We're thrilled to have Adam's diverse background and commitment to excellence as part of the River City Roofing Solutions family.
                   </p>
                 </>
               ) : (
