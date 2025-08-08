@@ -84,11 +84,13 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isSara = member.slug === 'sara-hill';
   const isBrendon = member.slug === 'brendon';
   const isHunter = member.slug === 'hunter';
+  const isTia = member.slug === 'tia';
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
     if (isBrendon) return "black truck";
     if (isHunter) return "tan silverado truck";
+    if (isTia) return "professional portrait woman smiling";
     return "professional portrait headshot";
   };
 
@@ -198,6 +200,18 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                   <p>
                     Outside of work, Hunter is a devoted family man, happily married to Mary Rivers. Together, they are raising their wonderful child and their beloved dog, Bandit. He cherishes his off-time, enjoying well-deserved moments with his family. When you schedule an inspection, you can expect Hunter to arrive at your property in his tan Chevy Silverado Z71, ready to provide the expert, friendly service he's known for.
                   </p>
+                </>
+              ) : isTia ? (
+                <>
+                    <p>
+                        Tia brings a vibrant and positive energy to our team. She is a supermom to her adventurous 7-year-old, Mathias, and her resilient three-legged cat, Tipsy. Her family is a powerhouse of love and inspiration that shines through in her work.
+                    </p>
+                    <p>
+                        When asked what makes River City Roofing Solutions special, Tia says, "It's the family vibe. Half of us might be family by blood, but here, it feels like we're all family." This sentiment is at the core of our company culture. Her preferred roofing material is the IKO Dynasty in the Pacific Rim color, a choice as stylish and dependable as she is.
+                    </p>
+                    <p>
+                        Outside the office, Tia's greatest treasure is quality time with Mathias, whether they're exploring the wonders of nature or expressing their creativity with arts and crafts, especially painting. As an avid nature watcher and a die-hard Georgia Bulldogs fan, her enthusiasm is truly contagious.
+                    </p>
                 </>
               ) : (
                 <>
