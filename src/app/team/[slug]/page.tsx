@@ -119,7 +119,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                          <div className="flex items-center gap-4">
                             <Mail className="h-5 w-5 text-muted-foreground" />
                             <a href={`mailto:${member.email}`} className="text-foreground hover:text-primary transition-colors">
-                                {member.email}
+                                {member.altEmail}
                             </a>
                         </div>
                         <div className="flex items-center gap-4">
