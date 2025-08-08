@@ -1,15 +1,25 @@
 
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import fs from 'fs';
 import path from 'path';
 import Image from 'next/image';
+import QRCode from 'qrcode';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
 
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
@@ -22,13 +32,44 @@ function getProfileImage(slug: string): string | null {
   return null;
 }
 
+async function generateVCard(name: string, role: string, phone: string, email: string) {
+    const [firstName, lastName] = name.split(' ');
+    
+    const vCard = `BEGIN:VCARD
+VERSION:4.0
+N:${lastName};${firstName};;;
+FN:${name}
+ORG:River City Roofing Solutions
+TITLE:${role}
+TEL;TYPE=work,voice;VALUE=uri:tel:${phone}
+EMAIL:${email}
+END:VCARD`;
+
+    return vCard;
+}
+
+async function generateQrCodeDataUrl(vCard: string) {
+    try {
+        return await QRCode.toDataURL(vCard, {
+            errorCorrectionLevel: 'H',
+            type: 'image/png',
+            quality: 0.92,
+            margin: 1,
+        });
+    } catch (err) {
+        console.error(err);
+        return null;
+    }
+}
+
+
 export async function generateStaticParams() {
   return teamMembers.map((member) => ({
     slug: member.slug,
   }));
 }
 
-export default function TeamMemberPage({ params }: { params: { slug: string } }) {
+export default async function TeamMemberPage({ params }: { params: { slug: string } }) {
   const member = getTeamMemberBySlug(params.slug);
 
   if (!member) {
@@ -36,6 +77,9 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
   }
   
   const profileImage = getProfileImage(member.slug);
+  const vCardData = await generateVCard(member.name, member.role, member.phone, member.email);
+  const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
+
 
   const isSara = member.slug === 'sara-hill';
   const isBrendon = member.slug === 'brendon';
@@ -89,6 +133,29 @@ export default function TeamMemberPage({ params }: { params: { slug: string } })
                     <Button asChild size="lg" className="mt-8 w-full">
                         <Link href="/contact">Contact {member.name.split(' ')[0]}</Link>
                     </Button>
+                    
+                    {qrCodeDataUrl && (
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                 <Button variant="outline" className="mt-4 w-full">
+                                    <QrCode className="mr-2 h-5 w-5"/>
+                                    Save Contact (QR)
+                                </Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[425px]">
+                                <DialogHeader>
+                                    <DialogTitle>Scan to Save Contact</DialogTitle>
+                                    <DialogDescription>
+                                        Open your phone's camera and point it at the QR code below to save {member.name}'s contact information.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className="flex justify-center p-4">
+                                    <Image src={qrCodeDataUrl} alt={`QR Code for ${member.name}`} width={256} height={256} />
+                                </div>
+                            </DialogContent>
+                        </Dialog>
+                    )}
+
                 </CardContent>
             </Card>
         </div>
