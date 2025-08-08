@@ -212,3 +212,5 @@ export const blogPosts: BlogPost[] = [
     content: 'Roof pitch refers to the steepness of a roof, expressed as a ratio of the roof\'s vertical rise to its horizontal span. For example, a 4/12 pitch means the roof rises 4 inches for every 12 inches of horizontal run. The pitch is a critical factor in determining which roofing materials can be used. Lower-pitched roofs require materials more resistant to standing water, while very steep roofs present installation and maintenance challenges. Understanding your roof\'s pitch is key to making informed decisions about its care.'
   }
 ];
+
+    
