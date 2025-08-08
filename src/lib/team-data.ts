@@ -20,7 +20,7 @@ export const teamMembers: TeamMember[] = [
     { slug: 'hunter', name: 'Hunter', role: 'Sales Inspector', phone: '256-221-0548', email: 'hunter@RiverCityRoofingSolutions.com', altEmail: 'hunter@rcrsal.com' },
     { slug: 'rick', name: 'Rick', role: 'Sales Inspector', phone: '256-701-7376', email: 'rick@RiverCityRoofingSolutions.com', altEmail: 'rick@rcrsal.com' },
     { slug: 'rudy', name: 'Rudy', role: 'Sales Inspector', phone: '256-654-3631', email: 'rudy@RiverCityRoofingSolutions.com', altEmail: 'rudy@rcrsal.com' },
-    { slug: 'aaron', name: 'Aaron', role: 'Sales Inspector', phone: '256-656-7856', email: 'aaron@RiverCityRoofingSolutions.com', altEmail: 'aaron@rcrsal.com' },
+    { slug: 'aaron-boykin', name: 'Aaron Boykin', role: 'Sales Inspector', phone: '256-656-7856', email: 'aaron@RiverCityRoofingSolutions.com', altEmail: 'aaron@rcrsal.com' },
     { slug: 'brendon', name: 'Brendon', role: 'Sales Inspector', phone: '256-616-6174', email: 'brendon@RiverCityRoofingSolutions.com', altEmail: 'brendon@rcrsal.com' },
     { slug: 'greg', name: 'Greg', role: 'Sales Inspector', phone: '256-221-1809', email: 'greg@RiverCityRoofingSolutions.com', altEmail: 'greg@rcrsal.com' }
 ];
