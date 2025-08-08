@@ -13,7 +13,7 @@ const certifications = [
     { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
     { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
-    { name: "Google Guaranteed", href: "https://www.google.com/localservices/", image: "https://placehold.co/150x80.png", data_ai_hint: "Google logo" },
+    { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", image: "https://placehold.co/150x80.png", data_ai_hint: "Google logo" },
 ];
 
 
