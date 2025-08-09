@@ -52,7 +52,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
-  const generalReviews = reviews.filter(r => !r.teamMemberSlugs || r.teamMemberSlugs.length === 0).slice(0, 6);
+  const generalReviews = reviews.filter(r => !r.teamMemberSlugs || r.teamMemberSlugs.length === 0);
 
 
   useEffect(() => {
