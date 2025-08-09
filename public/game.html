@@ -1,0 +1,276 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shingle Shuffle</title>
+  <style>
+    html, body { margin:0; padding:0; background:#0f172a; height:100%; }
+    #game { width:100vw; height:100vh; touch-action:none; }
+    .hud {
+      position: fixed; top: 8px; left: 8px; right: 8px; display:flex; gap:8px; 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; 
+      color:#e5e7eb; z-index: 10; justify-content: space-between; align-items:center;
+    }
+    .pill { background: rgba(15,23,42,.7); border: 1px solid #334155; padding:6px 10px; border-radius:999px; }
+    .btn { background:#10b981; color:#0b1020; padding:8px 16px; border-radius:12px; border:none; font-weight:700; }
+    .overlay {
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index: 20;
+    }
+    .card {
+      background: rgba(15,23,42,.9); border:1px solid #334155; color:#e5e7eb; border-radius:16px; padding:18px; max-width: 520px; margin: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      text-align:center;
+    }
+    .kbd { background:#334155; padding:2px 6px; border-radius:6px; }
+    .hidden { display:none; }
+    .footer {
+      position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; color:#94a3b8; font-size:12px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.js"></script>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill">Score: <b id="score">0</b></div>
+    <div class="pill">Time: <b id="time">45</b>s</div>
+    <div class="pill">Level: <b id="level">1</b></div>
+    <button id="startBtn" class="btn">Start</button>
+  </div>
+  <div id="game"></div>
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <h1 style="margin:0 0 6px 0; font-size:26px;">Shingle Shuffle</h1>
+      <p style="margin:0 0 10px 0; color:#cbd5e1;">Collect shingles (carry up to 3) and deliver to the green Drop Zone. Grab nails for bonus points. Avoid red hazards. 45 seconds on the clock.</p>
+      <p style="margin:0 12px 14px 12px; color:#94a3b8;">
+        Controls: <span class="kbd">WASD</span>/<span class="kbd">Arrows</span> or tap/drag on mobile.
+      </p>
+      <button id="playBtn" class="btn">Play</button>
+    </div>
+  </div>
+  <div class="footer">King of the Roof 👑</div>
+<script>
+(() => {
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const levelEl = document.getElementById('level');
+  const overlay = document.getElementById('overlay');
+  const startBtn = document.getElementById('startBtn');
+  const playBtn = document.getElementById('playBtn');
+
+  class MainScene extends Phaser.Scene {
+    constructor() {
+      super('MainScene');
+      this.resetAll();
+    }
+    resetAll() {
+      this.score = 0;
+      this.level = 1;
+      this.timeLeft = 45;
+      this.gameOver = false;
+      this.carrying = 0;
+      this.maxCarry = 3;
+    }
+    init(cb) {
+      this.cb = cb || {};
+    }
+    preload() {}
+    create() {
+      const W = this.scale.width;
+      const H = this.scale.height;
+
+      // Roof bounds
+      this.add.rectangle(W/2, H/2, W*0.92, H*0.84, 0x6b7280, 0.95).setStrokeStyle(8, 0x374151);
+      this.add.line(W/2, H/2, -W*0.42, 0, W*0.42, 0, 0x334155, 1).setLineWidth(6,6);
+
+      // World bounds to match roof
+      this.worldRect = new Phaser.Geom.Rectangle(W*0.04, H*0.08, W*0.92, H*0.84);
+      this.physics.world.setBounds(this.worldRect.x, this.worldRect.y, this.worldRect.width, this.worldRect.height);
+
+      // Drop zone
+      this.dropZone = this.add.rectangle(W*0.5, H*0.18, 150, 70, 0x10b981, 0.25).setStrokeStyle(4, 0x10b981);
+      this.add.text(this.dropZone.x - 48, this.dropZone.y - 8, 'DROP ZONE', { color:'#10b981', fontSize: '14px', fontFamily: 'monospace' });
+
+      // Player
+      this.player = this.add.rectangle(W/2, H*0.78, 30, 30, 0x3b82f6).setStrokeStyle(3, 0x1d4ed8);
+      this.physics.add.existing(this.player);
+      this.player.body.setCollideWorldBounds(true);
+
+      // Inputs
+      this.cursors = this.input.keyboard.createCursorKeys();
+      this.keys = this.input.keyboard.addKeys({W: 'W', A: 'A', S: 'S', D: 'D'});
+      this.pointer = this.input.activePointer;
+
+      // Groups
+      this.shingles = this.physics.add.group();
+      this.nails = this.physics.add.group();
+      this.hazards = this.physics.add.group();
+
+      this.physics.add.overlap(this.player, this.shingles, this.collectShingle, null, this);
+      this.physics.add.overlap(this.player, this.nails, this.collectNail, null, this);
+      this.physics.add.overlap(this.player, this.hazards, this.hitHazard, null, this);
+
+      // Particles
+      this.particles = this.add.particles(0,0,'spark');
+      this.particles.stop();
+
+      // HUD
+      scoreEl.textContent = this.score;
+      timeEl.textContent = this.timeLeft;
+      levelEl.textContent = this.level;
+
+      // Spawns
+      this.spawnWave();
+
+      // Timer
+      this.timerEvent = this.time.addEvent({ delay: 1000, loop:true, callback: this.tick, callbackScope: this });
+
+      // Delivery check
+      this.time.addEvent({ delay: 150, loop:true, callback: () => {
+        if (this.gameOver) return;
+        if (Phaser.Geom.Rectangle.Contains(this.dropZone.getBounds(), this.player.x, this.player.y) && this.carrying>0) {
+          const delivered = this.carrying;
+          this.carrying = 0;
+          this.addScore(delivered*10);
+          this.flash(this.dropZone, 0x10b981);
+        }
+      }});
+
+      // Level increase
+      this.time.addEvent({ delay: 15000, loop:true, callback: () => {
+        if (this.gameOver) return;
+        this.level += 1; levelEl.textContent = this.level;
+        this.spawnWave();
+      }});
+
+      // Wind
+      this.wind = {x:0, y:0};
+      this.time.addEvent({ delay: 4000, loop:true, callback: () => {
+        this.wind.x = Phaser.Math.Between(-30,30);
+        this.wind.y = Phaser.Math.Between(-10,10);
+        this.tweens.add({ targets:this.wind, x:0, y:0, duration:700, ease:'Sine.inOut' });
+      }});
+    }
+    spawnWave() {
+      const W = this.scale.width, H = this.scale.height;
+
+      for (let i=0;i<5+this.level;i++) {
+        const x = Phaser.Math.Between(W*0.08, W*0.92);
+        const y = Phaser.Math.Between(H*0.18, H*0.88);
+        const r = this.add.rectangle(x,y,18,12,0xf59e0b).setStrokeStyle(2,0xb45309);
+        this.physics.add.existing(r); r.body.setImmovable(true);
+        this.shingles.add(r);
+      }
+      for (let i=0;i<2+Math.floor(this.level/2);i++) {
+        const x = Phaser.Math.Between(W*0.08, W*0.92);
+        const y = Phaser.Math.Between(H*0.18, H*0.88);
+        const c = this.add.circle(x,y,6,0x94a3b8).setStrokeStyle(2,0x475569);
+        this.physics.add.existing(c); c.body.setImmovable(true);
+        this.nails.add(c);
+      }
+      for (let i=0;i<2+this.level;i++) {
+        const x = Phaser.Math.Between(W*0.08, W*0.92);
+        const y = Phaser.Math.Between(H*0.18, H*0.88);
+        const h = this.add.triangle(x,y,0,24,12,0,24,24,0xef4444).setStrokeStyle(2,0x991b1b);
+        this.physics.add.existing(h);
+        const b=h.body; b.setCollideWorldBounds(true); b.setBounce(1,1);
+        const speed = 70 + this.level*10;
+        b.setVelocity(Phaser.Math.Between(-speed,speed), Phaser.Math.Between(-speed,speed));
+        this.hazards.add(h);
+      }
+    }
+    tick() {
+      if (this.gameOver) return;
+      this.timeLeft -= 1; timeEl.textContent = this.timeLeft;
+      if (this.timeLeft <= 0) this.endGame();
+    }
+    addScore(pts) {
+      this.score += pts; scoreEl.textContent = this.score;
+      // quick flash by spawning tiny particles via geometry (simple placeholder)
+    }
+    collectShingle(player, shingle) {
+      if (this.carrying >= this.maxCarry) return;
+      shingle.destroy(); this.carrying += 1; this.flash(player, 0x3b82f6);
+    }
+    collectNail(player, nail) {
+      nail.destroy(); this.addScore(5);
+    }
+    hitHazard(player, hazard) {
+      const body = player.body;
+      const dx = player.x - hazard.x, dy = player.y - hazard.y;
+      const v = new Phaser.Math.Vector2(dx,dy).normalize().scale(180);
+      body.setVelocity(v.x + this.wind.x, v.y + this.wind.y);
+      if (this.carrying>0) { // drop one
+        this.carrying -= 1;
+        const dropped = this.add.rectangle(player.x+Phaser.Math.Between(-10,10), player.y+Phaser.Math.Between(-10,10), 18,12,0xf59e0b).setStrokeStyle(2,0xb45309);
+        this.physics.add.existing(dropped); dropped.body.setImmovable(true);
+        this.shingles.add(dropped);
+      }
+      this.addScore(-5); this.flash(hazard, 0xef4444);
+    }
+    flash(target, tint) {
+      this.tweens.add({
+        targets: target, duration: 80, repeat: 1, yoyo: true, scale: 1.15,
+        onStart: () => { if (target.setFillStyle) target.setFillStyle(tint); },
+        onComplete: () => {
+          if (target === this.dropZone) target.setFillStyle(0x10b981, 0.25);
+          else if (target === this.player) target.setFillStyle(0x3b82f6);
+        }
+      });
+    }
+    endGame() {
+      this.gameOver = true; this.physics.pause();
+      overlay.querySelector('.card').innerHTML = `
+        <h1 style="margin:0 0 6px 0; font-size:26px;">Time!</h1>
+        <p style="margin:0 0 10px 0; color:#cbd5e1;">Final Score: <b>${this.score}</b> · Level: <b>${this.level}</b></p>
+        <button id="againBtn" class="btn">Play Again</button>
+      `;
+      overlay.classList.remove('hidden');
+      overlay.querySelector('#againBtn').onclick = () => { this.scene.restart(); overlay.classList.add('hidden'); };
+    }
+    update() {
+      if (this.gameOver) return;
+      const body = this.player.body;
+      const speed = 165 + this.level*6;
+      let vx=0, vy=0;
+      if (this.cursors.left.isDown || this.keys.A.isDown) vx = -speed;
+      else if (this.cursors.right.isDown || this.keys.D.isDown) vx = speed;
+      if (this.cursors.up.isDown || this.keys.W.isDown) vy = -speed;
+      else if (this.cursors.down.isDown || this.keys.S.isDown) vy = speed;
+      if (this.input.activePointer.isDown) {
+        const p = this.input.activePointer;
+        const ang = Phaser.Math.Angle.Between(this.player.x, this.player.y, p.x, p.y);
+        vx = Math.cos(ang)*speed; vy = Math.sin(ang)*speed;
+      }
+      body.setVelocity(vx + this.wind.x, vy + this.wind.y);
+      body.setDrag(400,400);
+    }
+  }
+
+  const config = {
+    type: Phaser.AUTO,
+    backgroundColor: '#0f172a',
+    scale: { mode: Phaser.Scale.RESIZE, parent: 'game' },
+    physics: { default: 'arcade', arcade: { gravity: { y:0 }, debug:false } },
+    scene: [MainScene]
+  };
+  const game = new Phaser.Game(config);
+
+  function startGame() {
+    overlay.classList.add('hidden');
+    const scene = game.scene.keys['MainScene'];
+    if (scene) {
+      scene.resetAll();
+      game.scene.start('MainScene');
+    }
+  }
+  startBtn.onclick = startGame;
+  playBtn.onclick = startGame;
+})();
+</script>
+</body>
+</html>
+
+    

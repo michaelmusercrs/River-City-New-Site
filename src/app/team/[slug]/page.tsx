@@ -96,11 +96,25 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
 
   const getAiHint = () => {
     if (isSara) return "professional portrait headshot woman smiling";
-    if (isBrendon) return "black truck";
-    if (isHunter) return "tan silverado truck";
+    if (isBrendon) return "professional portrait headshot";
+    if (isHunter) return "professional portrait headshot";
     if (isTia) return "professional portrait woman smiling";
     return "professional portrait headshot";
   };
+
+  const BrendonTruckGame = () => (
+    <div className="mt-6">
+      <Link href="/game.html" target="_blank" title="Play a Game!">
+        <AiImage
+          data-ai-hint="black dually truck"
+          alt="Brendon's black Dodge Ram"
+          width={400}
+          height={250}
+          className="rounded-lg shadow-lg object-cover w-full h-full cursor-pointer hover:scale-105 transition-transform"
+        />
+      </Link>
+    </div>
+  );
 
   return (
     <div>
@@ -129,7 +143,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                       <div className="mt-6 space-y-4 text-left w-full">
                            <div className="flex items-center gap-4">
                               <Mail className="h-5 w-5 text-muted-foreground" />
-                              <a href={`mailto:${member.email}`} className="text-foreground hover:text-primary transition-colors">
+                              <a href={`mailto:${member.altEmail}`} className="text-foreground hover:text-primary transition-colors">
                                   {member.altEmail}
                               </a>
                           </div>
@@ -197,6 +211,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                     <p>
                       Don't be surprised when he pulls up to your property in his signature black Dodge Ram 2500 Cummins dually – a truck as reliable and hard-working as he is.
                     </p>
+                     <BrendonTruckGame />
                   </>
                 ) : isHunter ? (
                   <>
@@ -304,3 +319,5 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
     </div>
   );
 }
+
+    
