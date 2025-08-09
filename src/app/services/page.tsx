@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Wrench, Home, Layers, ShieldCheck, Wind } from 'lucide-react';
+import { Wrench, Home, Layers, ShieldCheck, Wind, CheckCircle } from 'lucide-react';
 import AiImage from '@/components/AiImage';
 
 const services = [
@@ -25,13 +25,6 @@ const services = [
     image: 'https://placehold.co/600x400.png',
     data_ai_hint: 'storm damaged roof',
     description: 'After a storm hits, quick and reliable repair is crucial. Our rapid-response team specializes in identifying and repairing storm, wind, and hail damage. We provide thorough inspections, work with all insurance carriers to document damage for claims, and perform expert repairs to restore the integrity of your roof.',
-  },
-  {
-    title: 'Gutter Installation & Protection',
-    icon: ShieldCheck,
-    image: 'https://placehold.co/600x400.png',
-    data_ai_hint: 'house rain gutter with leaf guard',
-    description: 'A functional gutter system is essential. We install seamless gutter systems tailored to your home and offer premium LeafX gutter protection to keep them free-flowing and effective year-round, preventing clogs and water damage.',
   },
   {
     title: 'Chimney Services',
@@ -78,6 +71,52 @@ export default function ServicesPage() {
             </div>
           </div>
         ))}
+
+         {/* LeafX Gutter Section */}
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-1 md:order-2 relative w-full h-64 md:h-auto md:aspect-video">
+                <AiImage
+                data-ai-hint="house rain gutter with leaf guard"
+                alt="LeafX Gutter Protection"
+                width={600}
+                height={400}
+                className="rounded-lg shadow-xl object-cover w-full h-full"
+                />
+            </div>
+            <div className="order-2 md:order-1">
+                <ShieldCheck className="h-10 w-10 text-primary mb-4" />
+                <h2 className="font-headline text-3xl font-bold mb-4">LeafX® Gutter Protection — Certified Installer</h2>
+                <div className="text-muted-foreground text-lg mb-6 space-y-4">
+                  <p>
+                    Built for a lifetime of performance, LeafX® features a strong .024-gauge aluminum design that handles extreme rainfall and keeps gutters clog-free—guaranteed.
+                  </p>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                      <span>
+                        <strong>Seamless Integration:</strong> Panels slide under shingles and attach to the gutter lip. No nailing into your roof or fascia is required.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                      <span>
+                        <strong>Clog-Free Promise:</strong> Comes with a Lifetime Clog-Free Guarantee. If your gutters ever clog, we'll clean them free of charge.
+                      </span>
+                    </li>
+                     <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                      <span>
+                        <strong>Eco-Friendly Installation:</strong> Most installations are done in 1-2 days over existing gutters. Made from 98% recycled aluminum with sustainable production.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+                <Button asChild>
+                    <Link href="/contact">Get a Quote for LeafX</Link>
+                </Button>
+            </div>
+        </div>
+
       </section>
     </div>
   );
