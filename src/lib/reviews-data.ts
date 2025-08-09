@@ -10,51 +10,51 @@ export const reviews: Review[] = [
   // Brendon Muse Reviews
   {
     id: 1,
-    author: 'Cynthia Marte',
-    content: 'Working with Brendon on my total roof replacement was a breeze. He worked with my State Farm agent to get it 100% covered, and I didn\'t pay a cent over my deductible. My new roof looks beautiful!',
+    author: 'Jimmy S',
+    content: 'River City Roofing especially Brendon Muse took great care of our Lake House. From setting up the roofers to picking up leftover materials.',
     teamMemberSlugs: ['brendon'],
   },
   {
     id: 2,
-    author: 'Tom Hill',
-    content: 'Brendon Muse came out the day and time that was agreed to and did an excellent job on my shingle repair job. I highly recommend River City!',
+    author: 'J.D. S.',
+    content: 'Excellent service… helped handle insurance claims… Kudos to Brendan and his entire Team. I highly recommend River City Roofing!',
     teamMemberSlugs: ['brendon'],
   },
-    {
+   {
     id: 3,
-    author: 'linda prince',
-    content: 'I was very satisfied with the service provided. The color selection came out exactly as I expected. During the installation River City did an excellent job at protecting my property, plants, and garden. Afterwards the clean up was great. Thank you Brendon Muse!',
+    author: 'Cynthia Marte',
+    content: 'Working with Brendon on my total roof replacement was a breeze. He worked with my State Farm agent to get it 100% covered, and I didn\'t pay a cent over my deductible. My new roof looks beautiful!',
     teamMemberSlugs: ['brendon'],
   },
 
   // Rudy (Adam Rudell) Reviews
   {
     id: 4,
-    author: 'Sam Mangham',
-    content: 'Fantastic team did a great job on my roof. Worked with Rudy, who was exceptionally communicative and personally followed up on the job at each step. Helping deal with insurance was also a big plus!',
+    author: 'Helen C.',
+    content: 'Adam \'Rudy\' Rudell contacted me… was honest… made me feel like I was in good hands… crew was respectful… spectacular job… cleanup…',
     teamMemberSlugs: ['rudy'],
   },
   {
     id: 5,
-    author: 'Carol Norris',
-    content: 'Adam Rudell (Rudy) represented the company very well for a new roof on my mom’s home. He was very professional and knew his business. The roofing crew worked hard and were diligent about cleaning up.',
+    author: 'Justin W',
+    content: 'I highly recommend River City Roofing. Adam Rudell was very detailed. He will walk you around… show you photos… blows all competition out of the water.',
     teamMemberSlugs: ['rudy'],
   },
   {
     id: 6,
-    author: 'Nam Dang',
-    content: 'Rudy with River City Roof was awesome to work with. Super professional, responsive, and got the job done fast. The roof looks great and the whole process was smooth from start to finish.',
+    author: 'Sam Mangham',
+    content: 'Fantastic team did a great job on my roof. Worked with Rudy, who was exceptionally communicative and personally followed up on the job at each step.',
     teamMemberSlugs: ['rudy'],
   },
 
   // Aaron Lussi Reviews
   {
     id: 7,
-    author: 'Alison Crosby',
-    content: 'I am so glad we chose River City Roofing to replace our roof. Our contact person was Aaron Lussi. He was always professional, prompt, helpful and honest. Aaron is a delight to work with.',
+    author: 'Alison C.',
+    content: '...contact person Aaron Lussi. They were prompt, hard working and honest... Beautiful work and completed with a thorough clean up…',
     teamMemberSlugs: ['aaron'],
   },
-  {
+   {
     id: 8,
     author: 'WZL',
     content: 'Extremely happy with our choice to go with RCR for our roof replacement. From the initial inspection & estimate, Aaron L. was the most professional & helpful contractor I have ever dealt with.',
@@ -67,23 +67,24 @@ export const reviews: Review[] = [
     teamMemberSlugs: ['aaron'],
   },
 
+
   // Rick Geahr Reviews
   {
     id: 10,
-    author: 'Sandy Fields',
-    content: 'Rick Geahr did a wonderful job for me. He worked with my insurance personally and made sure they saw the damage to my roof. He got the job, got it done in a day and a half and everything worked out just as it should have.',
+    author: 'stacie f.',
+    content: 'Rick worked tirelessly to help get our roof replaced through our insurance company. Probably wouldn’t have happened without his help…',
     teamMemberSlugs: ['rick'],
   },
   {
     id: 11,
-    author: 'Nickie Fry',
-    content: 'I can\'t say enough about how happy we are. Richard Geahr was our sales representative. He was extremely professional, understanding, patient, and respectful.',
+    author: 'Sandy Fields',
+    content: 'Rick Geahr did a wonderful job for me. He worked with my insurance personally and made sure they saw the damage to my roof. He got the job, got it done in a day and a half and everything worked out just as it should have.',
     teamMemberSlugs: ['rick'],
   },
    {
     id: 12,
-    author: 'Stephen Lee',
-    content: 'Rick Geahr was great to work with. He helped us deal with the insurance company and get the coverage sorted out and was very responsive with all of our questions and concerns.',
+    author: 'Nickie Fry',
+    content: 'I can\'t say enough about how happy we are. Richard Geahr was our sales representative. He was extremely professional, understanding, patient, and respectful.',
     teamMemberSlugs: ['rick'],
   },
 
@@ -128,32 +129,22 @@ export const reviews: Review[] = [
   // General Reviews
   {
     id: 18,
-    author: 'Kristin Eaton',
-    content: 'I couldn’t be more satisfied with the results of River City Roofing Solutions. From the very beginning, their team was professional, responsive, and knowledgeable. The initial consultation was thorough.',
+    author: 'Austin T',
+    content: 'I’m going to tell you something!... this guy right here will bust his rump for you... helped me through a battle with an insurance agency… didn’t charge me one tiny coin for his efforts…',
   },
   {
     id: 19,
     author: 'Hongfei Cheng',
-    content: 'Excellent job. The team was professional, knowledgeable, and completed the work in a timely manner. They did a great job cleaning up after the project was complete. I would highly recommend them to anyone.',
+    content: '...they did an excellent job. The team was professional, knowledgeable, and completed the work in a timely manner. I am extremely satisfied...',
   },
   {
     id: 20,
-    author: 'James Boudreaux',
-    content: 'RCRS is a veteran owned and operated small business that provided me with outstanding service and went above and beyond.',
+    author: 'Dark Bear',
+    content: '...experience was okay, with decent pricing and good customer service… quality of work could have been better.',
   },
   {
     id: 21,
-    author: 'Karen McTaggart',
-    content: 'The initial drone inspection to installation and cleanup was a breeze. Very professional and knowledgeable.',
-  },
-  {
-    id: 22,
-    author: 'Aleah Hyman-Faulkner',
-    content: 'As a person of color, he treated my husband and I like he valued our business. He took time to explain our contract and made himself accessible for any questions that came up.',
-  },
-  {
-    id: 23,
-    author: 'J.D. Stephens',
-    content: 'Excellent service. River City came recommended, and they did not disappoint, when replacing our roof, after a recent hailstorm. This company has trained their personnel very well.',
+    author: 'Ashley G.',
+    content: 'We cannot express how much we DO NOT recommend… had our entire roof replaced… leak and buckling issues… nobody showed up... do not stand by their work.',
   },
 ];
