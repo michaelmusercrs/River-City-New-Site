@@ -11,6 +11,11 @@ import AiImage from '@/components/AiImage';
 import LoadingScreen from '@/components/LoadingScreen';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay";
+import { reviews } from '@/lib/reviews-data';
+import { ReviewCard } from '@/components/ReviewCard';
+
 
 const services = [
   {
@@ -35,24 +40,6 @@ const services = [
   }
 ];
 
-const testimonials = [
-  {
-    name: 'Sarah L.',
-    avatar: 'SL',
-    review: 'River City Roofing was a dream to work with. Professional, on-time, and my new roof looks incredible. Highly recommend!',
-  },
-  {
-    name: 'Mike R.',
-    avatar: 'MR',
-    review: 'They fixed a persistent leak that two other companies couldn\'t. Their team is knowledgeable and efficient. A+ service.',
-  },
-    {
-    name: 'Jessica P.',
-    avatar: 'JP',
-    review: 'The entire process from quote to cleanup was seamless. The crew was respectful of my property and the results speak for themselves.',
-  },
-];
-
 const rotatingPhrases = [
     "We Keep You Covered.",
     "Family Owned. Family Treatment.",
@@ -65,6 +52,8 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
+  const generalReviews = reviews.filter(r => !r.teamMemberSlugs || r.teamMemberSlugs.length === 0).slice(0, 6);
+
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2000); // Simulate loading time
@@ -167,26 +156,31 @@ export default function Home() {
       <section id="reviews" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial) => (
-              <Card key={testimonial.name} className="flex flex-col bg-card">
-                <CardContent className="pt-6 flex-grow">
-                  <div className="flex text-primary mb-2">
-                    {[...Array(5)].map((_, i) => <Star key={i} fill="currentColor" className="h-5 w-5" />)}
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            plugins={[
+                Autoplay({
+                  delay: 4000,
+                  stopOnInteraction: true,
+                }),
+              ]}
+            className="w-full"
+          >
+            <CarouselContent>
+              {generalReviews.map((review) => (
+                <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <ReviewCard review={review} />
                   </div>
-                  <p className="text-muted-foreground italic">"{testimonial.review}"</p>
-                </CardContent>
-                <CardHeader className="flex-row items-center gap-4 pt-4">
-                  <Avatar>
-                    <AvatarFallback>{testimonial.avatar}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-bold">{testimonial.name}</p>
-                  </div>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
         </div>
       </section>
 
