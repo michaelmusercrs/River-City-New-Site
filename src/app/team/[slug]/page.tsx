@@ -1,7 +1,7 @@
 
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft, QrCode } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode, Warehouse } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
@@ -36,7 +36,7 @@ function getProfileImage(slug: string): string | null {
 
 async function generateVCard(name: string, role: string, phone: string, email: string) {
     const nameParts = name.split(' ');
-    const firstName = nameParts[0];
+    const firstName = nameParts[0] || '';
     const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
     
     const vCard = `BEGIN:VCARD
@@ -73,7 +73,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function TeamMemberPage({ params }: { params: { slug: string } }) {
+export default async function TeamMemberPage({ params }: { params: { slug:string } }) {
   const member = getTeamMemberBySlug(params.slug);
 
   if (!member) {
@@ -94,6 +94,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   const isAaron = member.slug === 'aaron';
   const isJohn = member.slug === 'john';
   const isRudy = member.slug === 'rudy';
+  const isRick = member.slug === 'rick';
 
 
   const getAiHint = () => {
@@ -114,6 +115,22 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
           height={250}
           className="rounded-lg shadow-lg object-cover w-full h-full cursor-pointer hover:scale-105 transition-transform"
         />
+      </Link>
+    </div>
+  );
+
+  const RickSupplyGame = () => (
+    <div className="mt-6">
+      <Link href="/rick-game.html" target="_blank" title="Play Roofing Supply Empire!">
+        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
+            <CardHeader className="flex-row items-center gap-4">
+                <Warehouse className="h-10 w-10 text-primary" />
+                <div>
+                    <h3 className="font-headline text-xl font-bold">Supply Chain Guru</h3>
+                    <p className="text-muted-foreground text-sm">Think you can manage the inventory? Click to play!</p>
+                </div>
+            </CardHeader>
+        </Card>
       </Link>
     </div>
   );
@@ -287,6 +304,16 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
                       At home, he's a devoted cat dad to Trinket. We're thrilled to have Adam's diverse background and commitment to excellence as part of the River City Roofing Solutions family.
                     </p>
                   </>
+                ) : isRick ? (
+                  <>
+                     <p>
+                      As a dedicated {member.role} at River City Roofing Solutions, Rick brings a wealth of experience and a passion for excellence to every project. He's known for working tirelessly to help customers navigate the insurance claims process to ensure they get the coverage they deserve.
+                    </p>
+                    <p>
+                       With his keen eye for detail and commitment to quality, Rick plays a vital role in upholding our company's standards for integrity. He's not just a sales inspector; he's a supply chain guru, ensuring our projects have the right materials at the right time.
+                    </p>
+                    <RickSupplyGame />
+                  </>
                 ) : (
                   <>
                     <p>
@@ -321,5 +348,3 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
     </div>
   );
 }
-
-    
