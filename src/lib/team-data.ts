@@ -19,12 +19,12 @@ export const teamMembers: TeamMember[] = [
     { slug: 'tae', name: 'Tae', role: 'Production', phone: '256-200-3467', email: 'tae@RiverCityRoofingSolutions.com', altEmail: 'tae@rcrsal.com' },
     { slug: 'hunter', name: 'Hunter', role: 'Sales Inspector', phone: '256-221-0548', email: 'hunter@RiverCityRoofingSolutions.com', altEmail: 'hunter@rcrsal.com' },
     { slug: 'rick', name: 'Rick', role: 'Sales Inspector', phone: '256-701-7376', email: 'rick@RiverCityRoofingSolutions.com', altEmail: 'rick@rcrsal.com' },
-    { slug: 'rudy', name: 'Rudy', role: 'Sales Inspector', phone: '256-555-0102', email: 'adam@RiverCityRoofingSolutions.com', altEmail: 'adam@rcrsal.com' },
+    { slug: 'rudy', name: 'Rudy', role: 'Sales Inspector', phone: '256-555-0102', email: 'adam@rcrsal.com', altEmail: 'adam@rcrsal.com' },
     { slug: 'aaron', name: 'Aaron', role: 'Sales Inspector', phone: '256-656-7856', email: 'aaron@RiverCityRoofingSolutions.com', altEmail: 'aaron@rcrsal.com' },
     { slug: 'aaron-b', name: 'Aaron B', role: 'Sales Inspector', phone: '256-555-0101', email: 'aaron.b@RiverCityRoofingSolutions.com', altEmail: 'aaron.b@rcrsal.com' },
-    { slug: 'brendon', name: 'Brendon', role: 'Sales Inspector', phone: '256-616-6174', email: 'brendon@RiverCityRoofingSolutions.com', altEmail: 'brendon@rcrsal.com' },
+    { slug: 'brendon', name: 'Brendon', role: 'Sales Inspector', phone: '256-616-6174', email: 'brendon@rcrsal.com', altEmail: 'brendon@rcrsal.com' },
     { slug: 'greg', name: 'Greg', role: 'Sales Inspector', phone: '256-221-1809', email: 'greg@RiverCityRoofingSolutions.com', altEmail: 'greg@rcrsal.com' },
-    { slug: 'travis', name: 'Travis', role: 'Sales Inspector', phone: '256-555-0103', email: 'travis@RiverCityRoofingSolutions.com', altEmail: 'travis@rcrsal.com' }
+    { slug: 'travis', name: 'Travis', role: 'Sales Inspector', phone: '256-555-0103', email: 'travis@rcrsal.com', altEmail: 'travis@rcrsal.com' }
 ];
 
 export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector'];
