@@ -26,6 +26,18 @@ export const reviews: Review[] = [
     content: 'Working with Brendan on my total roof replacement was a breeze… got it 100% covered…',
     teamMemberSlugs: ['brendon'],
   },
+  {
+    id: 107,
+    author: 'Tom Hill',
+    content: 'Came out the day and time agreed… excellent job on my shingle repair…',
+    teamMemberSlugs: ['brendon'],
+  },
+  {
+    id: 108,
+    author: 'Linda Prince',
+    content: 'Very satisfied with the service… color selection came out exactly as I expected…',
+    teamMemberSlugs: ['brendon'],
+  },
 
   // Rudy (Adam Rudell) Reviews
   {
@@ -44,6 +56,18 @@ export const reviews: Review[] = [
     id: 102,
     author: 'Sam Mangham',
     content: 'Fantastic team… Rudy was exceptionally communicative and followed up…',
+    teamMemberSlugs: ['rudy'],
+  },
+    {
+    id: 109,
+    author: 'Carol Norris',
+    content: 'Represented the company very well… very professional and knew his business…',
+    teamMemberSlugs: ['rudy'],
+  },
+  {
+    id: 110,
+    author: 'Nam Dang',
+    content: 'Rudy was awesome to work with… super professional, responsive, and fast…',
     teamMemberSlugs: ['rudy'],
   },
 
@@ -87,6 +111,12 @@ export const reviews: Review[] = [
     content: 'Couldn’t be happier… Rick was outstanding…',
     teamMemberSlugs: ['rick'],
   },
+  {
+    id: 111,
+    author: 'Stephen Lee',
+    content: 'Helped deal with the insurance company… coverage sorted out quickly…',
+    teamMemberSlugs: ['rick'],
+  },
 
   // General Reviews
   {
@@ -98,10 +128,5 @@ export const reviews: Review[] = [
     id: 9,
     author: 'Hongfei Cheng',
     content: '...they did an excellent job. The team was professional, knowledgeable, and completed the work in a timely manner. I am extremely satisfied...',
-  },
-  {
-    id: 8,
-    author: 'Ashley G.',
-    content: 'We cannot express how much we DO NOT recommend… had our entire roof replaced… leak and buckling issues… nobody showed up... do not stand by their work.',
   },
 ];
