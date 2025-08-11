@@ -35,7 +35,9 @@ function getProfileImage(slug: string): string | null {
 }
 
 async function generateVCard(name: string, role: string, phone: string, email: string) {
-    const [firstName, lastName] = name.split(' ');
+    const nameParts = name.split(' ');
+    const firstName = nameParts[0];
+    const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
     
     const vCard = `BEGIN:VCARD
 VERSION:4.0
@@ -79,7 +81,7 @@ export default async function TeamMemberPage({ params }: { params: { slug: strin
   }
   
   const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.role, member.phone, member.email);
+  const vCardData = await generateVCard(member.name, member.role, member.phone, member.altEmail);
   const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
 
