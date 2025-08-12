@@ -1,7 +1,8 @@
 
+
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft, QrCode, Warehouse } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
@@ -21,6 +22,7 @@ import {
 } from "@/components/ui/dialog"
 import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
+import { Badge } from '@/components/ui/badge';
 
 
 function getProfileImage(slug: string): string | null {
@@ -37,7 +39,7 @@ function getProfileImage(slug: string): string | null {
 async function generateVCard(name: string, role: string, phone: string, email: string) {
     const nameParts = name.split(' ');
     const firstName = nameParts[0] || '';
-    const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
     
     const vCard = `BEGIN:VCARD
 VERSION:4.0
@@ -81,7 +83,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   }
   
   const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.role, member.phone, member.altEmail);
+  const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail);
   const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
 
@@ -157,7 +159,13 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
                       <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
-                      <p className="text-primary font-semibold text-xl mt-1">{member.role}</p>
+                      <p className="text-primary font-semibold text-xl mt-1">{member.position}</p>
+                       {member.category === 'Regional Partner' && member.region && (
+                             <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3">
+                                <Globe className="h-4 w-4" />
+                                {member.region} Partner (Launching {member.launchDate})
+                            </Badge>
+                        )}
                       
                       <div className="mt-6 space-y-4 text-left w-full">
                            <div className="flex items-center gap-4">
@@ -209,7 +217,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                 {isSara ? (
                   <>
                     <p>
-                      As the dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
+                      As the dedicated {member.position} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
                     </p>
                     <p>
                       When not focused on delivering top-tier roofing solutions, {member.name.split(' ')[0]} enjoys watching Alabama football and Braves baseball. She is also the proud owner of the office mascot,{' '}
@@ -307,7 +315,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                 ) : isRick ? (
                   <>
                      <p>
-                      As a dedicated {member.role} at River City Roofing Solutions, Rick brings a wealth of experience and a passion for excellence to every project. He's known for working tirelessly to help customers navigate the insurance claims process to ensure they get the coverage they deserve.
+                      As a dedicated {member.position} at River City Roofing Solutions, Rick brings a wealth of experience and a passion for excellence to every project. He's known for working tirelessly to help customers navigate the insurance claims process to ensure they get the coverage they deserve.
                     </p>
                     <p>
                        With his keen eye for detail and commitment to quality, Rick plays a vital role in upholding our company's standards for integrity. He's not just a sales inspector; he's a supply chain guru, ensuring our projects have the right materials at the right time.
@@ -317,7 +325,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                 ) : (
                   <>
                     <p>
-                      As a dedicated {member.role} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
+                      As a dedicated {member.position} at River City Roofing Solutions, {member.name} brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, {member.name.split(' ')[0]} plays a vital role in upholding our company's standards for quality and integrity.
                     </p>
                     <p>
                       [Placeholder for more detailed bio: Discuss {member.name}'s background, specific expertise, years in the industry, and personal approach to their work. You could mention a key achievement or what they enjoy most about working with clients.]

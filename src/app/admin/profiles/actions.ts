@@ -9,55 +9,74 @@ import { teamMembers, TeamMember } from '@/lib/team-data';
 export async function updateTeamMember(formData: FormData) {
   const slug = formData.get('slug') as string;
   const name = formData.get('name') as string;
-  const role = formData.get('role') as string;
+  const category = formData.get('category') as TeamMember['category'];
+  const position = formData.get('position') as string;
   const altEmail = formData.get('altEmail') as string;
   const phone = formData.get('phone') as string;
+  const displayOrder = formData.get('displayOrder') as string;
+  const region = formData.get('region') as string | undefined;
+  const launchDate = formData.get('launchDate') as string | undefined;
 
-  if (!slug || !name || !role || !altEmail || !phone) {
+  if (!slug || !name || !category || !position || !altEmail || !phone || !displayOrder) {
     return { success: false, message: 'All fields are required.' };
   }
 
   try {
     const filePath = path.join(process.cwd(), 'src', 'lib', 'team-data.ts');
     
-    // Find the index of the member to update
     const memberIndex = teamMembers.findIndex(m => m.slug === slug);
     if (memberIndex === -1) {
       return { success: false, message: 'Team member not found.' };
     }
 
-    // Create a new array with the updated member
     const updatedTeamMembers = [...teamMembers];
-    updatedTeamMembers[memberIndex] = {
+    const updatedMember: TeamMember = {
       ...updatedTeamMembers[memberIndex],
       name,
-      role,
+      category,
+      position,
       altEmail,
       phone,
-      // email is not on the form, keep it consistent with altEmail for now
-      email: altEmail 
+      displayOrder: parseInt(displayOrder, 10),
+      email: altEmail, // Keep email in sync with altEmail
+      region: category === 'Regional Partner' ? region : undefined,
+      launchDate: category === 'Regional Partner' ? launchDate : undefined,
     };
+    updatedTeamMembers[memberIndex] = updatedMember;
 
-    // This is a simplified way to write back to the file.
-    // In a real application, this would be a database call.
-    // WARNING: This approach is not safe for concurrent writes.
     const fileContent = `
 export interface TeamMember {
   slug: string;
   name: string;
-  role: string;
+  category: 'Leadership' | 'Regional Partner' | 'Office' | 'Production';
+  position: string;
   phone: string;
   email: string;
   altEmail: string;
+  displayOrder: number;
+  region?: string;
+  launchDate?: string;
 }
+
+export const teamCategories = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+
+export const teamPositions: Record<typeof teamCategories[number], string[]> = {
+    Leadership: ['Owner'],
+    'Regional Partner': ['Founding Partner'],
+    Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service'],
+    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist']
+};
+
 
 export const teamMembers: TeamMember[] = ${JSON.stringify(updatedTeamMembers, null, 2)};
 
-export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector'];
 
 export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
   return teamMembers.find((member) => member.slug === slug);
 }
+
+// Legacy role mapping for backward compatibility if needed elsewhere
+export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector', 'Quality Control', 'Regional Partner'];
     `.trim();
 
     await fs.writeFile(filePath, fileContent, 'utf-8');

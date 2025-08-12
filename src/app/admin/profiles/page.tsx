@@ -1,15 +1,17 @@
 
+
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { teamMembers } from '@/lib/team-data';
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import fs from 'fs';
 import path from 'path';
 import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
 
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
@@ -29,6 +31,8 @@ export default function ManageProfilesPage() {
   if (!session || session.value !== 'true') {
     redirect('/admin/login');
   }
+  
+  const sortedMembers = [...teamMembers].sort((a,b) => a.displayOrder - b.displayOrder);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -37,7 +41,7 @@ export default function ManageProfilesPage() {
           Manage Team Profiles
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Edit information for your team members.
+          Edit information for your team members. You can also drag and drop to reorder.
         </p>
       </section>
 
@@ -47,30 +51,30 @@ export default function ManageProfilesPage() {
             <table className="w-full text-left">
               <thead className="bg-muted">
                 <tr>
+                  <th className="p-4 font-semibold">Order</th>
                   <th className="p-4 font-semibold">Name</th>
-                  <th className="p-4 font-semibold">Role</th>
-                  <th className="p-4 font-semibold">Email</th>
-                  <th className="p-4 font-semibold">Phone</th>
+                  <th className="p-4 font-semibold">Category</th>
+                  <th className="p-4 font-semibold">Position</th>
                   <th className="p-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {teamMembers.map((member) => {
+                {sortedMembers.map((member) => {
                   const profileImage = getProfileImage(member.slug);
                   return (
                     <tr key={member.slug} className="border-b last:border-0">
+                      <td className="p-4 text-center text-muted-foreground font-bold">{member.displayOrder}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-4">
                           <Avatar>
-                            {profileImage && <Image src={profileImage} alt={member.name} width={40} height={40} className="object-cover" />}
+                            {profileImage && <Image src={profileImage} alt={member.name} width={40} height={40} className="object-cover rounded-full" />}
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <span>{member.name}</span>
                         </div>
                       </td>
-                      <td className="p-4">{member.role}</td>
-                      <td className="p-4 text-muted-foreground">{member.altEmail}</td>
-                      <td className="p-4 text-muted-foreground">{member.phone}</td>
+                      <td className="p-4"><Badge variant="outline">{member.category}</Badge></td>
+                      <td className="p-4 text-muted-foreground">{member.position}</td>
                       <td className="p-4 text-right">
                         <Button asChild variant="outline" size="sm">
                           <Link href={`/admin/profiles/edit/${member.slug}`}>

@@ -2,11 +2,13 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import AiImage from '@/components/AiImage';
-import { teamMembers, teamRoles } from '@/lib/team-data';
+import { teamMembers, teamCategories } from '@/lib/team-data';
 import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
 import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
+import { Globe } from 'lucide-react';
 
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
@@ -20,10 +22,11 @@ function getProfileImage(slug: string): string | null {
 }
 
 export default function TeamPage() {
-  // Pre-fetch all profile images at once
   const memberImages = new Map(
     teamMembers.map(member => [member.slug, getProfileImage(member.slug)])
   );
+
+  const sortedMembers = [...teamMembers].sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -36,15 +39,15 @@ export default function TeamPage() {
         </p>
       </section>
 
-      {teamRoles.map((role) => {
-        const membersInRole = teamMembers.filter((member) => member.role === role);
-        if (membersInRole.length === 0) return null;
+      {teamCategories.map((category) => {
+        const membersInCategory = sortedMembers.filter((member) => member.category === category);
+        if (membersInCategory.length === 0) return null;
         
         return (
-          <section key={role} className="mb-16">
-            <h2 className="font-headline text-3xl font-bold mb-8 text-center md:text-left border-b pb-4">{role}</h2>
+          <section key={category} className="mb-16">
+            <h2 className="font-headline text-3xl font-bold mb-8 text-center md:text-left border-b pb-4">{category}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-              {membersInRole.map((member) => {
+              {membersInCategory.map((member) => {
                   const profileImage = memberImages.get(member.slug);
                   return (
                     <Link key={member.slug} href={`/team/${member.slug}`} className="group">
@@ -59,7 +62,13 @@ export default function TeamPage() {
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <h3 className="font-headline text-2xl font-bold group-hover:text-primary transition-colors">{member.name}</h3>
-                          <p className="text-primary font-semibold mb-2">{member.role}</p>
+                          <p className="text-primary font-semibold mb-2">{member.position}</p>
+                          {member.category === 'Regional Partner' && member.region && (
+                             <Badge variant="secondary" className="mt-2 flex items-center gap-2">
+                                <Globe className="h-3 w-3" />
+                                {member.region} - {member.launchDate}
+                            </Badge>
+                          )}
                         </CardContent>
                       </Card>
                     </Link>
