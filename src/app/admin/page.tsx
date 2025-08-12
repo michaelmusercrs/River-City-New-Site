@@ -38,28 +38,32 @@ export default function AdminDashboardPage() {
             </CardContent>
           </Card>
         </Link>
-        <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <Users className="h-8 w-8 text-primary" />
-              <CardTitle>Manage Profiles</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Edit team member information and bios.</p>
-          </CardContent>
-        </Card>
-        <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <FileText className="h-8 w-8 text-primary" />
-              <CardTitle>Blog Posts</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Create and manage your blog articles.</p>
-          </CardContent>
-        </Card>
+        <Link href="/admin/profiles">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <Users className="h-8 w-8 text-primary" />
+                <CardTitle>Manage Profiles</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Edit team member information and bios.</p>
+            </CardContent>
+            </Card>
+        </Link>
+        <Link href="/admin/blog">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <FileText className="h-8 w-8 text-primary" />
+                <CardTitle>Blog Posts</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Create and manage your blog articles.</p>
+            </CardContent>
+            </Card>
+        </Link>
       </div>
     </div>
   );
