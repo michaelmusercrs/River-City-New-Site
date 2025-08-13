@@ -4,12 +4,13 @@ import { Button } from '@/components/ui/button';
 import { logout } from './login/actions';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
+import { headers } from 'next/headers';
+
 
 async function AdminHeader() {
     const handleLogout = async () => {
         'use server';
         await logout();
-        redirect('/admin/login');
     }
 
     return (
@@ -27,20 +28,20 @@ async function AdminHeader() {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const cookieStore = cookies();
-  const isLoggedIn = cookieStore.has('session');
+  const headersList = headers();
+  // Get the pathname from the x-invoke-path header, which is set by Next.js
+  const pathname = headersList.get('x-invoke-path') || '';
+  
+  const isLoginPage = pathname === '/admin/login';
 
-  // The middleware handles redirects, but we can conditionally render the layout
-  // to avoid showing the header on the login page itself.
-  if (isLoggedIn) {
-      return (
-        <div>
-          <AdminHeader />
-          <main>{children}</main>
-        </div>
-      )
+  if (isLoginPage) {
+    return <>{children}</>
   }
 
-  // For the login page
-  return <>{children}</>;
+  return (
+    <div>
+      <AdminHeader />
+      <main>{children}</main>
+    </div>
+  )
 }

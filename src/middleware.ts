@@ -6,13 +6,15 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get('session')?.value
   const { pathname } = request.nextUrl
 
+  const isPublicPath = pathname === '/admin/login';
+
   // If trying to access a protected admin route without a session
-  if (!session && pathname.startsWith('/admin') && pathname !== '/admin/login') {
+  if (!session && !isPublicPath) {
     return NextResponse.redirect(new URL('/admin/login', request.url))
   }
 
   // If logged in, redirect away from the login page to the admin dashboard
-  if (session && pathname === '/admin/login') {
+  if (session && isPublicPath) {
     return NextResponse.redirect(new URL('/admin', request.url))
   }
 
@@ -20,6 +22,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Match all admin routes except for static assets
+  // Match all admin routes except for API routes and static assets
   matcher: ['/admin/:path*'],
 }
