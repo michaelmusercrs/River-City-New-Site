@@ -1,5 +1,6 @@
 
 
+
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
 import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award, Gamepad2 } from 'lucide-react';
@@ -118,7 +119,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
 
   const BrendonTruckGame = () => (
     <div className="mt-6">
-      <Link href="/game.html" target="_blank" title="Play a Game!">
+      <Link href="/game/brendon-game" target="_blank" title="Play a Game!">
         <AiImage
           data-ai-hint="black dually truck"
           alt="Brendon's black Dodge Ram"
@@ -132,7 +133,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
 
   const RickSupplyGame = () => (
     <div className="mt-6">
-      <Link href="/rick-game.html" target="_blank" title="Play Roofing Supply Empire!">
+      <Link href="/game/rick-game" target="_blank" title="Play Roofing Supply Empire!">
         <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
             <CardHeader className="flex-row items-center gap-4">
                 <Warehouse className="h-10 w-10 text-primary" />
@@ -148,7 +149,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
 
   const GregShingleGame = () => (
     <div className="mt-6">
-      <Link href="/greg-game.html" target="_blank" title="Play Shingle Slayer!">
+      <Link href="/game/greg-game" target="_blank" title="Play Shingle Slayer!">
         <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
           <CardHeader className="flex-row items-center gap-4">
             <Gamepad2 className="h-10 w-10 text-primary" />
@@ -164,7 +165,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
 
   const HunterRoofSweepGame = () => (
     <div className="mt-6">
-      <Link href="/hunter-game.html" target="_blank" title="Play Roof Sweep!">
+      <Link href="/game/hunter-game" target="_blank" title="Play Roof Sweep!">
         <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
           <CardHeader className="flex-row items-center gap-4">
             <Gamepad2 className="h-10 w-10 text-primary" />
@@ -202,7 +203,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
                       <p className="text-primary font-semibold text-xl mt-1">{member.position}</p>
                        {isChris ? (
-                            <Link href="/chris-game.html" target="_blank" title="Play Franchise Empire!">
+                            <Link href="/game/chris-game" target="_blank" title="Play Franchise Empire!">
                                 <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3 hover:bg-primary/20 transition-colors cursor-pointer">
                                     <Award className="h-4 w-4" />
                                     {member.category}
@@ -346,7 +347,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       John's favorite part of the job is interacting with everyone involved, from our skilled crew to our valued customers, ensuring clear communication and a positive experience for all. His shingle of choice is the IKO Dynasty in Glacier—a testament to his eye for quality.
                     </p>
                     <p>
-                      A former Auburn Tiger, John is as comfortable in the great outdoors as he is managing a project. When he's not in the woods or on a roof, you might find him enjoying a good game of cards. We're incredibly lucky to have John's leadership and positive energy on the River City team.
+                      A former Auburn Tiger, John is as comfortable in the great outdoors as he is on a roof. When he's not in the woods or on a roof, you might find him enjoying a good game of cards. We're incredibly lucky to have John's leadership and positive energy on the River City team.
                     </p>
                   </>
                 ) : isRudy ? (
