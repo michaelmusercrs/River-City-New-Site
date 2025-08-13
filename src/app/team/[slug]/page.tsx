@@ -23,6 +23,7 @@ import {
 import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
 import { Badge } from '@/components/ui/badge';
+import { headers } from 'next/headers';
 
 
 function getProfileImage(slug: string): string | null {
@@ -36,7 +37,7 @@ function getProfileImage(slug: string): string | null {
   return null;
 }
 
-async function generateVCard(name: string, role: string, phone: string, email: string) {
+async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
     const nameParts = name.split(' ');
     const firstName = nameParts[0] || '';
     const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
@@ -49,6 +50,7 @@ ORG:River City Roofing Solutions
 TITLE:${role}
 TEL;TYPE=work,voice;VALUE=uri:tel:${phone}
 EMAIL:${email}
+URL:${profileUrl}
 END:VCARD`;
 
     return vCard;
@@ -82,8 +84,13 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
     notFound();
   }
   
+  const headersList = headers();
+  const host = headersList.get('host') || 'localhost:3000';
+  const protocol = host.startsWith('localhost') ? 'http' : 'https';
+  const profileUrl = `${protocol}://${host}/team/${member.slug}`;
+
   const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail);
+  const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail, profileUrl);
   const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
 
