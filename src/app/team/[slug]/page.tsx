@@ -162,6 +162,22 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
     </div>
   );
 
+  const HunterRoofSweepGame = () => (
+    <div className="mt-6">
+      <Link href="/hunter-game.html" target="_blank" title="Play Roof Sweep!">
+        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
+          <CardHeader className="flex-row items-center gap-4">
+            <Gamepad2 className="h-10 w-10 text-primary" />
+            <div>
+              <h3 className="font-headline text-xl font-bold">Roof Sweep</h3>
+              <p className="text-muted-foreground text-sm">Think you can clear the roof? Click to play!</p>
+            </div>
+          </CardHeader>
+        </Card>
+      </Link>
+    </div>
+  );
+
   return (
     <div>
       <div className="container mx-auto px-4 py-16">
@@ -283,6 +299,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                     <p>
                       Outside of work, Hunter is a devoted family man, happily married to Mary Rivers. Together, they are raising their wonderful child and their beloved dog, Bandit. He cherishes his off-time, enjoying well-deserved moments with his family. When you schedule an inspection, you can expect Hunter to arrive at your property in his tan Chevy Silverado Z71, ready to provide the expert, friendly service he's known for.
                     </p>
+                    <HunterRoofSweepGame />
                   </>
                 ) : isTia ? (
                   <>

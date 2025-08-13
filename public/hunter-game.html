@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roof Sweep - Roofing Minesweeper</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #4a6741);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .game-header {
+            text-align: center;
+        }
+
+        .game-header h1 {
+            margin: 0;
+            color: #e74c3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5em;
+        }
+
+        .game-header p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .counter {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #f39c12;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .new-game-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .new-game-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .game-board {
+            display: grid;
+            gap: 2px;
+            background: #34495e;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            background: #95a5a6;
+            border: 3px outset #bdc3c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .cell:hover:not(.revealed):not(.flagged) {
+            background: #a8b8b9;
+            transform: scale(1.05);
+        }
+
+        .cell.revealed {
+            background: #ecf0f1;
+            border: 2px inset #bdc3c7;
+            cursor: default;
+            color: #2c3e50;
+        }
+
+        .cell.flagged {
+            background: #f39c12;
+            border: 3px outset #e67e22;
+        }
+
+        .cell.leak {
+            background: #e74c3c !important;
+            color: white;
+            font-size: 18px;
+            animation: pulse 1s infinite;
+        }
+
+        .cell.number-1 { color: #3498db; }
+        .cell.number-2 { color: #27ae60; }
+        .cell.number-3 { color: #e74c3c; }
+        .cell.number-4 { color: #8e44ad; }
+        .cell.number-5 { color: #f39c12; }
+        .cell.number-6 { color: #e91e63; }
+        .cell.number-7 { color: #795548; }
+        .cell.number-8 { color: #607d8b; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .game-status {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .win { color: #27ae60; }
+        .lose { color: #e74c3c; }
+
+        .info-section {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .legend, .high-scores {
+            margin-top: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .legend h3, .high-scores h3 {
+            margin-top: 0;
+            color: #f39c12;
+        }
+
+        .legend p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        #highScoreList {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        #highScoreList li {
+            padding: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        #highScoreList li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .cell {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+            
+            .game-header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🏠 ROOF SWEEP 🔨</h1>
+            <p>Find all the roofing materials while avoiding dangerous roof leaks!</p>
+        </div>
+
+        <div class="game-controls">
+            <div class="control-group">
+                <span>💧 Leaks Left</span>
+                <span class="counter" id="leakCounter">10</span>
+            </div>
+            
+            <button class="new-game-btn" onclick="initGame()">New Roof Job</button>
+            
+            <div class="control-group">
+                <span>⏱️ Time</span>
+                <span class="counter" id="timer">000</span>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <div class="game-status" id="gameStatus"></div>
+
+        <div class="info-section">
+            <div class="legend">
+                <h3>Roofing Guide:</h3>
+                <p><strong>Left Click:</strong> Inspect area • <strong>Right Click:</strong> Mark potential leak with 🚩</p>
+                <p><strong>Numbers:</strong> Count of nearby leaks • <strong>💧:</strong> Dangerous roof leak - avoid!</p>
+                <p><strong>Goal:</strong> Inspect all safe areas without hitting any leaks!</p>
+            </div>
+            <div class="high-scores">
+                <h3>🏆 High Scores (Fastest Wins) 🏆</h3>
+                <ol id="highScoreList">
+                    <!-- Scores will be populated by JS -->
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BOARD_SIZE = 10;
+        const LEAK_COUNT = 10;
+        
+        let board = [];
+        let gameState = 'playing'; // playing, won, lost
+        let revealedCount = 0;
+        let flaggedCount = 0;
+        let startTime = null;
+        let timerInterval = null;
+
+        const roofingTerms = [
+            '🔨', '🪜', '📐', '⚒️', '🔧', '📏', '🧰', '🎯',
+            '⭐', '🏆', '💎', '🎪', '🌟', '🔷', '🔶', '🏅'
+        ];
+
+        function initGame() {
+            gameState = 'playing';
+            revealedCount = 0;
+            flaggedCount = 0;
+            startTime = null;
+            
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            document.getElementById('timer').textContent = '000';
+            document.getElementById('gameStatus').textContent = '';
+            document.getElementById('leakCounter').textContent = LEAK_COUNT;
+
+            board = Array.from({ length: BOARD_SIZE }, () => 
+                Array.from({ length: BOARD_SIZE }, () => ({
+                    isLeak: false,
+                    isRevealed: false,
+                    isFlagged: false,
+                    neighborLeaks: 0,
+                    content: roofingTerms[Math.floor(Math.random() * roofingTerms.length)]
+                }))
+            );
+
+            let leaksPlaced = 0;
+            while (leaksPlaced < LEAK_COUNT) {
+                const row = Math.floor(Math.random() * BOARD_SIZE);
+                const col = Math.floor(Math.random() * BOARD_SIZE);
+                
+                if (!board[row][col].isLeak) {
+                    board[row][col].isLeak = true;
+                    leaksPlaced++;
+                }
+            }
+
+            for (let i = 0; i < BOARD_SIZE; i++) {
+                for (let j = 0; j < BOARD_SIZE; j++) {
+                    if (!board[i][j].isLeak) {
+                        board[i][j].neighborLeaks = countNeighborLeaks(i, j);
+                    }
+                }
+            }
+
+            renderBoard();
+            loadHighScores();
+        }
+
+        function countNeighborLeaks(row, col) {
+            let count = 0;
+            for (let i = row - 1; i <= row + 1; i++) {
+                for (let j = col - 1; j <= col + 1; j++) {
+                    if (i >= 0 && i < BOARD_SIZE && j >= 0 && j < BOARD_SIZE) {
+                        if (board[i][j].isLeak) count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        function renderBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.style.gridTemplateColumns = `repeat(${BOARD_SIZE}, 1fr)`;
+            gameBoard.innerHTML = '';
+
+            board.forEach((row, i) => {
+                row.forEach((cellData, j) => {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+
+                    if (cellData.isFlagged) {
+                        cell.classList.add('flagged');
+                        cell.textContent = '🚩';
+                    } else if (cellData.isRevealed) {
+                        cell.classList.add('revealed');
+                        if (cellData.isLeak) {
+                            cell.classList.add('leak');
+                            cell.textContent = '💧';
+                        } else if (cellData.neighborLeaks > 0) {
+                            cell.classList.add(`number-${cellData.neighborLeaks}`);
+                            cell.textContent = cellData.neighborLeaks;
+                        } else {
+                            cell.textContent = cellData.content;
+                        }
+                    }
+
+                    cell.addEventListener('click', handleCellClick);
+                    cell.addEventListener('contextmenu', handleRightClick);
+                    gameBoard.appendChild(cell);
+                });
+            });
+        }
+
+        function handleCellClick(e) {
+            if (gameState !== 'playing') return;
+            
+            const row = parseInt(e.target.dataset.row);
+            const col = parseInt(e.target.dataset.col);
+            const cellData = board[row][col];
+
+            if (cellData.isFlagged || cellData.isRevealed) return;
+
+            if (!startTime) {
+                startTime = Date.now();
+                startTimer();
+            }
+
+            if (cellData.isLeak) {
+                endGame(false);
+            } else {
+                revealCell(row, col);
+                checkWin();
+            }
+        }
+
+        function handleRightClick(e) {
+            e.preventDefault();
+            if (gameState !== 'playing') return;
+
+            const row = parseInt(e.target.dataset.row);
+            const col = parseInt(e.target.dataset.col);
+            const cellData = board[row][col];
+
+            if (cellData.isRevealed) return;
+
+            cellData.isFlagged = !cellData.isFlagged;
+            flaggedCount = cellData.isFlagged ? flaggedCount + 1 : flaggedCount - 1;
+            
+            document.getElementById('leakCounter').textContent = LEAK_COUNT - flaggedCount;
+            renderBoard();
+        }
+
+        function revealCell(row, col) {
+            const cellData = board[row][col];
+            if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE || cellData.isRevealed || cellData.isFlagged) {
+                return;
+            }
+            
+            cellData.isRevealed = true;
+            revealedCount++;
+
+            if (cellData.neighborLeaks === 0 && !cellData.isLeak) {
+                for (let i = row - 1; i <= row + 1; i++) {
+                    for (let j = col - 1; j <= col + 1; j++) {
+                        if (i !== row || j !== col) {
+                            revealCell(i, j);
+                        }
+                    }
+                }
+            }
+            renderBoard();
+        }
+
+        function revealAllLeaks() {
+            board.forEach(row => row.forEach(cell => {
+                if (cell.isLeak) cell.isRevealed = true;
+            }));
+            renderBoard();
+        }
+
+        function checkWin() {
+            const totalSafeCells = BOARD_SIZE * BOARD_SIZE - LEAK_COUNT;
+            if (revealedCount === totalSafeCells) {
+                endGame(true);
+            }
+        }
+        
+        function endGame(isWin) {
+            if (timerInterval) clearInterval(timerInterval);
+            const timeTaken = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+            
+            if (isWin) {
+                gameState = 'won';
+                document.getElementById('gameStatus').textContent = '🎉 EXCELLENT WORK! Roof inspection complete! 🎉';
+                document.getElementById('gameStatus').className = 'game-status win';
+                setTimeout(() => {
+                    const name = prompt('You won! Enter your name for the leaderboard:', 'Roofer');
+                    if (name) {
+                        saveScore(name, timeTaken);
+                    }
+                }, 100);
+            } else {
+                revealAllLeaks();
+                gameState = 'lost';
+                document.getElementById('gameStatus').textContent = '💧 OH NO! You hit a roof leak! Job failed! 💧';
+                document.getElementById('gameStatus').className = 'game-status lose';
+            }
+        }
+
+        function saveScore(name, time) {
+            const scores = JSON.parse(localStorage.getItem('roofSweepHighScores') || '[]');
+            const newScore = { name, time };
+            scores.push(newScore);
+            scores.sort((a, b) => a.time - b.time); // Sort by time, ascending
+            const topScores = scores.slice(0, 10);
+            localStorage.setItem('roofSweepHighScores', JSON.stringify(topScores));
+            loadHighScores();
+        }
+
+        function loadHighScores() {
+            const scores = JSON.parse(localStorage.getItem('roofSweepHighScores') || '[]');
+            const list = document.getElementById('highScoreList');
+            list.innerHTML = '';
+            if (scores.length === 0) {
+                list.innerHTML = '<li>No scores yet! Be the first!</li>';
+            } else {
+                scores.forEach((score, index) => {
+                    const li = document.createElement('li');
+                    li.textContent = `${index + 1}. ${score.name} - ${score.time}s`;
+                    list.appendChild(li);
+                });
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                document.getElementById('timer').textContent = elapsed.toString().padStart(3, '0');
+            }, 1000);
+        }
+
+        // Initialize the game
+        initGame();
+    </script>
+</body>
+</html>
