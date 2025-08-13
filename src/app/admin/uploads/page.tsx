@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -28,6 +28,7 @@ export default function FileUploadPage() {
   const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [uploadResults, setUploadResults] = useState<UploadResult[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
 
   // QR Generator State
   const [isQrScriptLoaded, setQrScriptLoaded] = useState(false);
@@ -37,13 +38,6 @@ export default function FileUploadPage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [selectedProfile, setSelectedProfile] = useState('');
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    if (isQrScriptLoaded) {
-      generateQR();
-    }
-  }, [isQrScriptLoaded]);
-
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
@@ -67,13 +61,11 @@ export default function FileUploadPage() {
     setUploadResults([]);
     const results: UploadResult[] = [];
     
-    // Get the prompt from the form
     const formEl = event.currentTarget;
     const form = new FormData(formEl);
     const prompt = form.get('prompt') as string;
   
     for (const file of files) {
-        // Create a new FormData for each file to pass to the action
         const fileFormData = new FormData();
         fileFormData.append('file', file);
         if (prompt) {
@@ -96,16 +88,13 @@ export default function FileUploadPage() {
         description: `${results.filter(r => r.success).length} of ${files.length} files uploaded successfully.`,
     });
     
-    // Reset file input
-    const fileInput = formEl.elements.namedItem('file') as HTMLInputElement;
-    if (fileInput) {
-        fileInput.value = '';
+    if (formRef.current) {
+        formRef.current.reset();
     }
     setFiles([]);
   };
 
   // --- QR Generator Functions ---
-
   const generateQR = () => {
     if (!isQrScriptLoaded || !window.QRious) return;
     if (!qrText.trim()) {
@@ -113,8 +102,9 @@ export default function FileUploadPage() {
         return;
     }
     setIsGenerating(true);
+    
     const qrContainer = document.getElementById('qrcode');
-    if(qrContainer) qrContainer.innerHTML = '';
+    if (qrContainer) qrContainer.innerHTML = '';
     
     try {
         const qr = new window.QRious({
@@ -160,16 +150,20 @@ export default function FileUploadPage() {
       const member = teamMembers.find(m => m.slug === selectedProfile);
       const filename = `${selectedProfile}-qrcode.png`;
       const qrFile = new File([blob], filename, { type: 'image/png' });
-      const prompt = `This is a QR code for team member: ${member?.name || selectedProfile}`;
+      const promptText = `This is a QR code for team member: ${member?.name || selectedProfile}`;
       
       const formData = new FormData();
       formData.append('file', qrFile);
-      formData.append('prompt', prompt);
+      formData.append('prompt', promptText);
 
       try {
         const result = await uploadFile(formData);
         setUploadResults([{ ...result, fileName: filename }]);
-        toast({ title: 'Upload Complete!', description: result.message });
+        if (result.success) {
+            toast({ title: 'Upload Complete!', description: result.message });
+        } else {
+             toast({ variant: 'destructive', title: 'Upload Failed', description: result.message });
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : 'An unknown error occurred.';
         setUploadResults([{ fileName: filename, success: false, message }]);
@@ -184,7 +178,10 @@ export default function FileUploadPage() {
     <>
       <Script
         src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"
-        onLoad={() => setQrScriptLoaded(true)}
+        onLoad={() => {
+            setQrScriptLoaded(true);
+            generateQR();
+        }}
       />
       <div className="container mx-auto py-12">
         <Tabs defaultValue="file-upload" className="w-full max-w-2xl mx-auto">
@@ -204,14 +201,13 @@ export default function FileUploadPage() {
                 <CardDescription>Upload images and our AI will automatically classify and place them. Use the prompt for context (e.g., "main company logo").</CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
                     <Label htmlFor="file">Files</Label>
                     <Input
                       id="file"
                       name="file"
                       type="file"
-                      required
                       multiple
                       onChange={handleFileChange}
                       accept="image/png, image/jpeg, image/gif, image/webp"
@@ -230,7 +226,7 @@ export default function FileUploadPage() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-2 text-muted-foreground">
                           <Loader2 className="h-5 w-5 animate-spin" />
-                          <span>Uploading files...</span>
+                          <span>Uploading files... This may take a moment.</span>
                       </div>
                       <Progress value={100} />
                     </div>
