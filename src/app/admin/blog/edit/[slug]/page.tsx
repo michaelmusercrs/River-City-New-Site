@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { blogPosts, BlogPost } from '@/lib/blog-data';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -16,10 +16,12 @@ function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
 
-export default function EditBlogPostForm({ params }: { params: { slug: string } }) {
+export default function EditBlogPostForm() {
   const router = useRouter();
+  const params = useParams();
+  const slug = params.slug as string;
   const { toast } = useToast();
-  const initialPost = getPostBySlug(params.slug);
+  const initialPost = getPostBySlug(slug);
 
   const [post, setPost] = useState<BlogPost | undefined>(initialPost);
   const [loading, setLoading] = useState(false);

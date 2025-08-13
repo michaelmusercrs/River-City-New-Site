@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { getTeamMemberBySlug, TeamMember, teamCategories, teamPositions } from '@/lib/team-data';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -12,10 +12,12 @@ import { useToast } from '@/hooks/use-toast';
 import { updateTeamMember } from '../../actions';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-export default function EditProfileForm({ params }: { params: { slug: string } }) {
+export default function EditProfileForm() {
   const router = useRouter();
+  const params = useParams();
+  const slug = params.slug as string;
   const { toast } = useToast();
-  const initialMember = getTeamMemberBySlug(params.slug);
+  const initialMember = getTeamMemberBySlug(slug);
 
   const [member, setMember] = useState<TeamMember | undefined>(initialMember);
   const [loading, setLoading] = useState(false);
@@ -110,7 +112,7 @@ export default function EditProfileForm({ params }: { params: { slug: string } }
                  <div className="space-y-2">
                     <Label htmlFor="category">Category</Label>
                     <Select name="category" value={member.category} onValueChange={(v) => handleSelectChange('category', v)} required>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectTrigger><SelectValue /></SelectValue>
                         <SelectContent>
                             {teamCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                         </SelectContent>
@@ -119,7 +121,7 @@ export default function EditProfileForm({ params }: { params: { slug: string } }
                  <div className="space-y-2">
                     <Label htmlFor="position">Position</Label>
                     <Select name="position" value={member.position} onValueChange={(v) => handleSelectChange('position', v)} required>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectTrigger><SelectValue /></SelectValue>
                         <SelectContent>
                              {availablePositions.map(pos => <SelectItem key={pos} value={pos}>{pos}</SelectItem>)}
                         </SelectContent>
