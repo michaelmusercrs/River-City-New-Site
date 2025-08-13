@@ -32,6 +32,12 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             backdrop-filter: blur(10px);
         }
+        
+        .header h1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
         .stats-grid {
             display: grid;
@@ -185,6 +191,22 @@
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
         }
 
+        .overlay {
+            position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.6); z-index: 2000;
+        }
+        .modal {
+            background: white; padding: 25px; border-radius: 15px; text-align: center;
+        }
+        .modal input {
+            display: block; width: 80%; margin: 12px auto; background: #e2e8f0; border: 1px solid #cbd5e1;
+            color: #333; padding: 8px; border-radius: 8px; text-align: center; font-size: 16px;
+        }
+        .modal ol { text-align: left; max-width: 90%; margin: 12px auto; }
+        .modal ol li { padding: 4px; border-radius: 4px; }
+        .modal ol li:nth-child(odd) { background-color: #f1f5f9; }
+
+
         @keyframes slideIn {
             from {
                 transform: translateX(100%);
@@ -224,7 +246,10 @@
 <body>
     <div class="game-container">
         <div class="header">
-            <h1>🏠 Roofing Supply Empire</h1>
+            <h1>
+                <span>🏠 Roofing Supply Empire</span>
+                <button class="btn" style="font-size: 14px;" onclick="showHighScores()">🏆 High Scores</button>
+            </h1>
             <p>Build your roofing supply business from the ground up!</p>
             <div class="stats-grid">
                 <div class="stat-card">
@@ -261,11 +286,16 @@
 
         <div class="panel">
             <h2>🛒 Supply Shop</h2>
+            <button class="btn btn-success" onclick="showSubmitScoreModal()">Submit High Score</button>
             <div id="shop" class="shop-grid"></div>
         </div>
     </div>
+    <div id="modal-container"></div>
+
 
     <script>
+        const HIGH_SCORE_KEY = 'roofingEmpireHighScores';
+
         // Game state
         let gameState = {
             cash: 10000,
@@ -297,6 +327,71 @@
             '3 Inch Pipe Boots': { price: 28, cost: 19, weight: 'Light' },
             'Ridge Vent': { price: 65, cost: 42, weight: 'Medium' }
         };
+
+        function getHighScores() {
+            try {
+                const scores = localStorage.getItem(HIGH_SCORE_KEY);
+                return scores ? JSON.parse(scores) : [];
+            } catch(e) { console.error("Could not get scores", e); return []; }
+        }
+
+        function saveHighScore(score, name) {
+            if (!name) return;
+            try {
+                const scores = getHighScores();
+                scores.push({ name, score });
+                scores.sort((a,b) => b.score - a.score);
+                localStorage.setItem(HIGH_SCORE_KEY, JSON.stringify(scores.slice(0, 10)));
+                showNotification('High score saved!', 'success');
+            } catch (e) { console.error("Could not save score", e); }
+        }
+
+        function createModal(content) {
+            const modalContainer = document.getElementById('modal-container');
+            modalContainer.innerHTML = `<div class="overlay"><div class="modal">${content}</div></div>`;
+            modalContainer.querySelector('.overlay').onclick = (e) => {
+                if (e.target === e.currentTarget) {
+                    modalContainer.innerHTML = '';
+                }
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').innerHTML = '';
+        }
+
+        function showHighScores() {
+            const scores = getHighScores();
+            let list = '<ol>';
+            scores.forEach(s => {
+                list += `<li>${s.name}: <b>$${s.score.toLocaleString()}</b></li>`;
+            });
+            list += '</ol>';
+            if (scores.length === 0) {
+                list = '<p>No scores yet. Be the first!</p>';
+            }
+            createModal(`
+                <h2>🏆 High Scores</h2>
+                ${list}
+                <button class="btn" onclick="closeModal()">Close</button>
+            `);
+        }
+        
+        function showSubmitScoreModal() {
+            createModal(`
+                <h2>Submit High Score</h2>
+                <p>Your current score is <b>$${gameState.cash.toLocaleString()}</b>.</p>
+                <input type="text" id="nameInput" placeholder="SUPPLY GURU" maxlength="12">
+                <button class="btn btn-success" id="submitBtn">Submit</button>
+                <button class="btn" onclick="closeModal()">Cancel</button>
+            `);
+            document.getElementById('submitBtn').onclick = () => {
+                const name = document.getElementById('nameInput').value;
+                saveHighScore(gameState.cash, name || 'GURU');
+                closeModal();
+                showHighScores();
+            };
+        }
 
         function updateUI() {
             document.getElementById('cash').textContent = `$${gameState.cash.toLocaleString()}`;
@@ -378,19 +473,19 @@
                 
                 shopItem.innerHTML = `
                     <h3>${product}</h3>
-                    <p>Cost: ${data.cost}</p>
-                    <p>Sell Price: ${data.price}</p>
-                    <p>Profit: ${data.price - data.cost}</p>
+                    <p>Cost: $${data.cost}</p>
+                    <p>Sell Price: $${data.price}</p>
+                    <p>Profit: $${data.price - data.cost}</p>
                     <p>Current Stock: ${gameState.inventory[product]}</p>
-                    <button class="btn ${canBuy10 ? '' : 'btn-disabled'}" 
+                    <button class="btn" 
                             onclick="buyProduct('${product}', 10)"
                             ${!canBuy10 ? 'disabled' : ''}>
-                        Buy 10 (-${(data.cost * 10).toLocaleString()})
+                        Buy 10 (-$${(data.cost * 10).toLocaleString()})
                     </button>
-                    <button class="btn ${canBuy50 ? '' : 'btn-disabled'}" 
+                    <button class="btn" 
                             onclick="buyProduct('${product}', 50)"
                             ${!canBuy50 ? 'disabled' : ''}>
-                        Buy 50 (-${(data.cost * 50).toLocaleString()})
+                        Buy 50 (-$${(data.cost * 50).toLocaleString()})
                     </button>
                 `;
                 shopDiv.appendChild(shopItem);
@@ -400,15 +495,13 @@
         function buyProduct(product, quantity) {
             const cost = products[product].cost * quantity;
             
-            console.log(`Trying to buy ${quantity}x ${product} for ${cost}. Current cash: ${gameState.cash}`);
-            
             if (gameState.cash >= cost) {
                 gameState.cash -= cost;
                 gameState.inventory[product] += quantity;
-                showNotification(`Bought ${quantity}x ${product} for ${cost}!`, 'success');
+                showNotification(`Bought ${quantity}x ${product} for $${cost.toLocaleString()}!`, 'success');
                 updateUI();
             } else {
-                showNotification(`Not enough cash! Need ${cost}, have ${gameState.cash}`, 'error');
+                showNotification(`Not enough cash! Need $${cost.toLocaleString()}, have $${gameState.cash.toLocaleString()}`, 'error');
             }
         }
 
@@ -424,7 +517,6 @@
             const items = {};
             let totalValue = 0;
 
-            // Generate random items for order
             for (let i = 0; i < itemCount; i++) {
                 const product = productList[Math.floor(Math.random() * productList.length)];
                 const quantity = Math.floor(Math.random() * 20) + 5;
@@ -432,8 +524,8 @@
                 totalValue += products[product].price * quantity;
             }
 
-            const urgent = Math.random() < 0.3; // 30% chance of urgent order
-            const payment = Math.floor(totalValue * (urgent ? 1.2 : 1.0)); // Urgent orders pay 20% more
+            const urgent = Math.random() < 0.3;
+            const payment = Math.floor(totalValue * (urgent ? 1.2 : 1.0));
             const reputationBonus = urgent ? 15 : 10;
 
             const order = {
@@ -454,7 +546,6 @@
             const orderIndex = gameState.orders.findIndex(order => order.id === orderId);
             const order = gameState.orders[orderIndex];
 
-            // Check if we have enough inventory
             for (const [product, needed] of Object.entries(order.items)) {
                 if (gameState.inventory[product] < needed) {
                     showNotification('Insufficient inventory!', 'error');
@@ -462,7 +553,6 @@
                 }
             }
 
-            // Deduct inventory and add payment
             for (const [product, needed] of Object.entries(order.items)) {
                 gameState.inventory[product] -= needed;
             }
@@ -471,27 +561,21 @@
             gameState.reputation += order.reputationBonus;
             gameState.ordersCompleted++;
 
-            // Level up system
             const newLevel = Math.floor(gameState.ordersCompleted / 10) + 1;
             if (newLevel > gameState.level) {
                 gameState.level = newLevel;
                 showNotification(`Level up! You're now level ${gameState.level}!`, 'success');
             }
 
-            // Remove completed order
             gameState.orders.splice(orderIndex, 1);
-
             showNotification(`Order completed! +$${order.payment.toLocaleString()}`, 'success');
             updateUI();
         }
 
         function rejectOrder(orderId) {
             const orderIndex = gameState.orders.findIndex(order => order.id === orderId);
-            const order = gameState.orders[orderIndex];
-            
             gameState.reputation -= 5;
             gameState.orders.splice(orderIndex, 1);
-            
             showNotification('Order rejected. Reputation -5', 'error');
             updateUI();
         }
@@ -501,22 +585,20 @@
             notification.className = `notification ${type}`;
             notification.textContent = message;
             document.body.appendChild(notification);
-
             setTimeout(() => {
                 notification.remove();
             }, 3000);
         }
 
-        // Auto-generate orders periodically
         setInterval(() => {
             if (gameState.orders.length < 5 && Math.random() < 0.3) {
                 generateOrder();
             }
-        }, 10000); // Every 10 seconds
+        }, 10000);
 
         // Initialize game
         updateUI();
-        generateOrder(); // Start with one order
+        generateOrder();
     </script>
 </body>
 </html>
