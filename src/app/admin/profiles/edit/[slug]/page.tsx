@@ -18,17 +18,12 @@ export default function EditProfileForm() {
   const slug = params.slug as string;
   const { toast } = useToast();
   
-  // Use state to hold the member data, initialized from the function.
-  // The function call is moved inside useEffect to ensure it only runs on the client.
   const [member, setMember] = useState<TeamMember | undefined>(undefined);
   const [loading, setLoading] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
-
-  // State for available positions based on selected category
   const [availablePositions, setAvailablePositions] = useState<string[]>([]);
   
   useEffect(() => {
-    // Fetch initial data on the client side
     const initialMember = getTeamMemberBySlug(slug);
     setMember(initialMember);
     setInitialLoad(false);
@@ -39,15 +34,6 @@ export default function EditProfileForm() {
           setAvailablePositions(teamPositions[member.category] || []);
       }
   }, [member?.category]);
-
-  if (initialLoad) {
-    // You can render a loading skeleton here if you want
-    return <div className="container mx-auto py-12">Loading...</div>;
-  }
-
-  if (!member) {
-    notFound();
-  }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -100,6 +86,14 @@ export default function EditProfileForm() {
     });
   }
 
+  if (initialLoad) {
+    return <div className="container mx-auto py-12">Loading...</div>;
+  }
+
+  if (!member) {
+    notFound();
+  }
+
   return (
     <div className="container mx-auto py-12">
       <Card className="w-full max-w-2xl mx-auto">
@@ -125,7 +119,7 @@ export default function EditProfileForm() {
                  <div className="space-y-2">
                     <Label htmlFor="category">Category</Label>
                     <Select name="category" value={member.category} onValueChange={(v) => handleSelectChange('category', v)} required>
-                        <SelectTrigger><SelectValue /></SelectValue>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
                             {teamCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
                         </SelectContent>
@@ -134,7 +128,7 @@ export default function EditProfileForm() {
                  <div className="space-y-2">
                     <Label htmlFor="position">Position</Label>
                     <Select name="position" value={member.position} onValueChange={(v) => handleSelectChange('position', v)} required>
-                        <SelectTrigger><SelectValue /></SelectValue>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
                              {availablePositions.map(pos => <SelectItem key={pos} value={pos}>{pos}</SelectItem>)}
                         </SelectContent>
