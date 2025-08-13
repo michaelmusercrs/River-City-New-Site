@@ -2,7 +2,7 @@
 
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
@@ -97,6 +97,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isJohn = member.slug === 'john';
   const isRudy = member.slug === 'rudy';
   const isRick = member.slug === 'rick';
+  const isChris = member.slug === 'chris-muse';
 
 
   const getAiHint = () => {
@@ -160,12 +161,19 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       </Avatar>
                       <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
                       <p className="text-primary font-semibold text-xl mt-1">{member.position}</p>
-                       {member.category === 'Regional Partner' && member.region && (
+                       {isChris ? (
+                            <Link href="/chris-game.html" target="_blank" title="Play Franchise Empire!">
+                                <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3 hover:bg-primary/20 transition-colors cursor-pointer">
+                                    <Award className="h-4 w-4" />
+                                    {member.category}
+                                </Badge>
+                            </Link>
+                       ) : member.category === 'Regional Partner' && member.region ? (
                              <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3">
                                 <Globe className="h-4 w-4" />
                                 {member.region} Partner (Launching {member.launchDate})
                             </Badge>
-                        )}
+                        ) : null}
                       
                       <div className="mt-6 space-y-4 text-left w-full">
                            <div className="flex items-center gap-4">

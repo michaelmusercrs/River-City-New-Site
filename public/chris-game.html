@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roofing Franchise Empire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .empire-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel h2 {
+            margin-bottom: 15px;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .franchise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .franchise-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .franchise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .franchise-card.profitable {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .franchise-card.struggling {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+        }
+
+        .city-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .city-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .city-card.high-demand {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .city-card.saturated {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff922b 0%, #fd7e14 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+
+        .monthly-report {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .performance-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 12px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .performance-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .performance-fill.excellent {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+        }
+
+        .performance-fill.good {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .performance-fill.poor {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+            max-width: 300px;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        #leaderboard { list-style: none; padding: 0; }
+        #leaderboard li { background: #f1f3f5; padding: 8px; border-radius: 5px; margin-bottom: 5px; display:flex; justify-content:space-between; }
+        #leaderboard li b { color: #667eea; }
+
+        .progress-container {
+            margin: 10px 0;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .empire-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🏢 Roofing Franchise Empire</h1>
+            <p>Build your roofing empire from a single location to nationwide dominance!</p>
+            <div class="empire-stats">
+                <div class="stat-card">
+                    <div>💰 Total Cash</div>
+                    <div id="totalCash">$50,000</div>
+                </div>
+                <div class="stat-card">
+                    <div>🏢 Franchises</div>
+                    <div id="franchiseCount">1</div>
+                </div>
+                <div class="stat-card">
+                    <div>📈 Monthly Revenue</div>
+                    <div id="monthlyRevenue">$0</div>
+                </div>
+                <div class="stat-card">
+                    <div>⭐ Brand Reputation</div>
+                    <div id="brandReputation">50</div>
+                </div>
+                <div class="stat-card">
+                    <div>📅 Month</div>
+                    <div id="currentMonth">1</div>
+                </div>
+                <div class="stat-card">
+                    <div>🎯 Market Share</div>
+                    <div id="marketShare">2%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel">
+                <h2>🏢 Your Franchise Locations</h2>
+                <div id="franchiseList"></div>
+                <button class="btn btn-success" onclick="toggleExpansionPanel()">🌟 Expand Empire</button>
+            </div>
+
+            <div class="panel">
+                <h2>📊 Monthly Performance Report</h2>
+                <div id="performanceReport"></div>
+                <button class="btn" onclick="processMonth()">⏭️ Next Month</button>
+                <button class="btn btn-warning" onclick="upgradeMarketing()">📢 Marketing Campaign ($5,000)</button>
+            </div>
+        </div>
+
+        <div class="panel" id="expansionPanel" style="display: none;">
+            <h2>🗺️ Available Markets</h2>
+            <div id="availableCities"></div>
+        </div>
+        
+        <div class="panel" id="highScorePanel">
+             <h2>🏆 High Scores</h2>
+             <ol id="leaderboard"></ol>
+             <button class="btn" onclick="submitScore()">Submit Your Score</button>
+        </div>
+
+        <div class="panel">
+            <h2>📈 Franchise Management</h2>
+            <div id="managementOptions">
+                <button class="btn btn-success" onclick="upgradeAllFranchises()">🔧 Upgrade All Locations ($10,000)</button>
+                <button class="btn btn-warning" onclick="trainManagers()">👨‍💼 Train Managers ($8,000)</button>
+                <button class="btn" onclick="qualityAudit()">🔍 Quality Audit ($3,000)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const HIGH_SCORES_KEY = 'roofingEmpireHighScores';
+        
+        // Game state
+        let gameState = {
+            cash: 50000,
+            month: 1,
+            brandReputation: 50,
+            marketingLevel: 1,
+            franchises: [
+                {
+                    id: 1,
+                    city: 'Atlanta',
+                    state: 'GA',
+                    monthlyRevenue: 8000,
+                    monthlyCosts: 6000,
+                    performance: 75,
+                    established: true,
+                    upgradeLevel: 1,
+                    manager: 'Basic'
+                }
+            ],
+            availableCities: [
+                { name: 'Charlotte', state: 'NC', demand: 'High', competition: 'Medium', cost: 25000, population: 850000 },
+                { name: 'Nashville', state: 'TN', demand: 'Medium', competition: 'Low', cost: 22000, population: 670000 },
+                { name: 'Birmingham', state: 'AL', demand: 'High', competition: 'High', cost: 18000, population: 210000 },
+                { name: 'Jacksonville', state: 'FL', demand: 'Very High', competition: 'Medium', cost: 30000, population: 900000 },
+                { name: 'Memphis', state: 'TN', demand: 'Medium', competition: 'Low', cost: 20000, population: 650000 },
+                { name: 'Louisville', state: 'KY', demand: 'Medium', competition: 'Medium', cost: 21000, population: 620000 },
+                { name: 'Richmond', state: 'VA', demand: 'High', competition: 'High', cost: 28000, population: 230000 },
+                { name: 'Miami', state: 'FL', demand: 'Very High', competition: 'Very High', cost: 45000, population: 470000 },
+                { name: 'Tampa', state: 'FL', demand: 'High', competition: 'Medium', cost: 32000, population: 390000 },
+                { name: 'Raleigh', state: 'NC', demand: 'High', competition: 'Medium', cost: 26000, population: 470000 }
+            ]
+        };
+
+        function updateUI() {
+            document.getElementById('totalCash').textContent = `$${gameState.cash.toLocaleString()}`;
+            document.getElementById('franchiseCount').textContent = gameState.franchises.length;
+            document.getElementById('currentMonth').textContent = gameState.month;
+            document.getElementById('brandReputation').textContent = gameState.brandReputation;
+            
+            const monthlyRevenue = gameState.franchises.reduce((sum, f) => sum + f.monthlyRevenue, 0);
+            document.getElementById('monthlyRevenue').textContent = `$${monthlyRevenue.toLocaleString()}`;
+            
+            const marketShare = Math.min(gameState.franchises.length * 2 + gameState.brandReputation / 10, 100);
+            document.getElementById('marketShare').textContent = `${marketShare.toFixed(1)}%`;
+            
+            updateFranchiseList();
+            updatePerformanceReport();
+            updateAvailableCities();
+            updateLeaderboard();
+        }
+
+        function updateFranchiseList() {
+            const container = document.getElementById('franchiseList');
+            container.innerHTML = '';
+
+            gameState.franchises.forEach(franchise => {
+                const profit = franchise.monthlyRevenue - franchise.monthlyCosts;
+                const profitClass = profit > 2000 ? 'profitable' : profit < 0 ? 'struggling' : '';
+                
+                const card = document.createElement('div');
+                card.className = `franchise-card ${profitClass}`;
+                card.innerHTML = `
+                    <h3>${franchise.city}, ${franchise.state}</h3>
+                    <p><strong>Monthly Revenue:</strong> $${franchise.monthlyRevenue.toLocaleString()}</p>
+                    <p><strong>Monthly Costs:</strong> $${franchise.monthlyCosts.toLocaleString()}</p>
+                    <p><strong>Monthly Profit:</strong> $${profit.toLocaleString()}</p>
+                    <div class="progress-container">
+                        <div class="progress-label">Performance: ${franchise.performance}%</div>
+                        <div class="performance-bar">
+                            <div class="performance-fill ${franchise.performance > 80 ? 'excellent' : franchise.performance > 60 ? 'good' : 'poor'}" 
+                                 style="width: ${franchise.performance}%"></div>
+                        </div>
+                    </div>
+                    <p><strong>Manager:</strong> ${franchise.manager} | <strong>Upgrade Level:</strong> ${franchise.upgradeLevel}</p>
+                    <button class="btn" onclick="manageFranchise(${franchise.id})">Manage Location</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updatePerformanceReport() {
+            const container = document.getElementById('performanceReport');
+            const totalRevenue = gameState.franchises.reduce((sum, f) => sum + f.monthlyRevenue, 0);
+            const totalCosts = gameState.franchises.reduce((sum, f) => sum + f.monthlyCosts, 0);
+            const totalProfit = totalRevenue - totalCosts;
+            const avgPerformance = gameState.franchises.reduce((sum, f) => sum + f.performance, 0) / gameState.franchises.length;
+
+            container.innerHTML = `
+                <div class="monthly-report">
+                    <h3>Month ${gameState.month} Summary</h3>
+                    <p><strong>Total Revenue:</strong> $${totalRevenue.toLocaleString()}</p>
+                    <p><strong>Total Costs:</strong> $${totalCosts.toLocaleString()}</p>
+                    <p><strong>Net Profit:</strong> $${totalProfit.toLocaleString()}</p>
+                    <p><strong>Average Performance:</strong> ${avgPerformance.toFixed(1)}%</p>
+                    <p><strong>Brand Reputation:</strong> ${gameState.brandReputation}/100</p>
+                </div>
+            `;
+        }
+
+        function updateAvailableCities() {
+            const container = document.getElementById('availableCities');
+            container.innerHTML = '';
+
+            gameState.availableCities.forEach(city => {
+                const demandClass = city.demand === 'Very High' ? 'high-demand' : 
+                                   city.competition === 'Very High' ? 'saturated' : '';
+                
+                const card = document.createElement('div');
+                card.className = `city-card ${demandClass}`;
+                card.innerHTML = `
+                    <h3>${city.name}, ${city.state}</h3>
+                    <p><strong>Population:</strong> ${city.population.toLocaleString()}</p>
+                    <p><strong>Market Demand:</strong> ${city.demand}</p>
+                    <p><strong>Competition Level:</strong> ${city.competition}</p>
+                    <p><strong>Franchise Cost:</strong> $${city.cost.toLocaleString()}</p>
+                    <button class="btn ${gameState.cash >= city.cost ? 'btn-success' : ''}" 
+                            onclick="openFranchise('${city.name}', '${city.state}', ${city.cost})"
+                            ${gameState.cash < city.cost ? 'disabled' : ''}>
+                        ${gameState.cash >= city.cost ? 'Open Franchise' : 'Insufficient Funds'}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openFranchise(cityName, state, cost) {
+            if (gameState.cash < cost) {
+                showNotification('Insufficient funds for franchise!', 'error');
+                return;
+            }
+
+            const cityData = gameState.availableCities.find(c => c.name === cityName);
+            
+            // Calculate initial stats based on city characteristics
+            let baseRevenue = 6000;
+            if (cityData.demand === 'Very High') baseRevenue += 4000;
+            else if (cityData.demand === 'High') baseRevenue += 2000;
+            else if (cityData.demand === 'Medium') baseRevenue += 1000;
+
+            let baseCosts = 4500;
+            if (cityData.competition === 'Very High') baseCosts += 1500;
+            else if (cityData.competition === 'High') baseCosts += 1000;
+            else if (cityData.competition === 'Medium') baseCosts += 500;
+
+            const newFranchise = {
+                id: Date.now(),
+                city: cityName,
+                state: state,
+                monthlyRevenue: baseRevenue,
+                monthlyCosts: baseCosts,
+                performance: 60 + Math.random() * 20,
+                established: false,
+                upgradeLevel: 1,
+                manager: 'Basic'
+            };
+
+            gameState.cash -= cost;
+            gameState.franchises.push(newFranchise);
+            
+            // Remove from available cities
+            gameState.availableCities = gameState.availableCities.filter(c => c.name !== cityName);
+
+            showNotification(`Franchise opened in ${cityName}, ${state}!`, 'success');
+            updateUI();
+        }
+
+        function processMonth() {
+            gameState.month++;
+            
+            // Process each franchise
+            gameState.franchises.forEach(franchise => {
+                const profit = franchise.monthlyRevenue - franchise.monthlyCosts;
+                gameState.cash += profit;
+
+                // Performance fluctuations
+                const performanceChange = (Math.random() - 0.5) * 10;
+                franchise.performance = Math.max(20, Math.min(100, franchise.performance + performanceChange));
+
+                // Established franchises perform better
+                if (!franchise.established && gameState.month > 3) {
+                    franchise.established = true;
+                    franchise.performance += 15;
+                    franchise.monthlyRevenue += 1000;
+                    showNotification(`${franchise.city} franchise is now established!`, 'success');
+                }
+            });
+
+            // Brand reputation changes
+            const avgPerformance = gameState.franchises.reduce((sum, f) => sum + f.performance, 0) / gameState.franchises.length;
+            if (avgPerformance > 80) {
+                gameState.brandReputation += 2;
+            } else if (avgPerformance < 50) {
+                gameState.brandReputation -= 1;
+            }
+
+            gameState.brandReputation = Math.max(0, Math.min(100, gameState.brandReputation));
+
+            // Random events
+            if (Math.random() < 0.3) {
+                randomEvent();
+            }
+
+            updateUI();
+        }
+
+        function randomEvent() {
+            const events = [
+                {
+                    message: "Major storm hits the region! High demand for roofing services.",
+                    effect: () => {
+                        gameState.franchises.forEach(f => f.monthlyRevenue += 2000);
+                        gameState.brandReputation += 5;
+                    }
+                },
+                {
+                    message: "Economic downturn affects construction industry.",
+                    effect: () => {
+                        gameState.franchises.forEach(f => f.monthlyRevenue -= 1000);
+                    }
+                },
+                {
+                    message: "New roofing technology available! Upgrade opportunities.",
+                    effect: () => {
+                        gameState.brandReputation += 3;
+                    }
+                },
+                {
+                    message: "Insurance company partnership increases referrals!",
+                    effect: () => {
+                        gameState.franchises.forEach(f => f.monthlyRevenue += 1500);
+                        gameState.brandReputation += 8;
+                    }
+                }
+            ];
+
+            const event = events[Math.floor(Math.random() * events.length)];
+            event.effect();
+            showNotification(event.message, 'info');
+        }
+
+        function upgradeMarketing() {
+            const cost = 5000;
+            if (gameState.cash >= cost) {
+                gameState.cash -= cost;
+                gameState.marketingLevel++;
+                gameState.brandReputation += 10;
+                gameState.franchises.forEach(f => f.monthlyRevenue += 500);
+                showNotification('Marketing campaign launched! Brand awareness increased.', 'success');
+                updateUI();
+            } else {
+                showNotification('Insufficient funds for marketing campaign!', 'error');
+            }
+        }
+
+        function upgradeAllFranchises() {
+            const cost = 10000;
+            if (gameState.cash >= cost) {
+                gameState.cash -= cost;
+                gameState.franchises.forEach(f => {
+                    f.upgradeLevel++;
+                    f.monthlyRevenue += 1000;
+                    f.monthlyCosts += 300;
+                    f.performance += 10;
+                });
+                showNotification('All franchises upgraded!', 'success');
+                updateUI();
+            } else {
+                showNotification('Insufficient funds for upgrades!', 'error');
+            }
+        }
+
+        function trainManagers() {
+            const cost = 8000;
+            if (gameState.cash >= cost) {
+                gameState.cash -= cost;
+                gameState.franchises.forEach(f => {
+                    f.manager = f.manager === 'Basic' ? 'Trained' : 'Expert';
+                    f.performance += 15;
+                    f.monthlyRevenue += 800;
+                });
+                showNotification('Manager training completed!', 'success');
+                updateUI();
+            } else {
+                showNotification('Insufficient funds for training!', 'error');
+            }
+        }
+
+        function qualityAudit() {
+            const cost = 3000;
+            if (gameState.cash >= cost) {
+                gameState.cash -= cost;
+                gameState.franchises.forEach(f => f.performance += 5);
+                gameState.brandReputation += 5;
+                showNotification('Quality audit completed! Performance improved.', 'success');
+                updateUI();
+            } else {
+                showNotification('Insufficient funds for audit!', 'error');
+            }
+        }
+
+        function toggleExpansionPanel() {
+            const panel = document.getElementById('expansionPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function manageFranchise(id) {
+            const franchise = gameState.franchises.find(f => f.id === id);
+            if (franchise) {
+                showNotification(`Managing ${franchise.city} franchise - Performance: ${franchise.performance.toFixed(1)}%`, 'info');
+            }
+        }
+        
+        // High Score Functions
+        function getHighScores() {
+            const scoresJSON = localStorage.getItem(HIGH_SCORES_KEY);
+            return scoresJSON ? JSON.parse(scoresJSON) : [];
+        }
+
+        function saveHighScores(scores) {
+            localStorage.setItem(HIGH_SCORES_KEY, JSON.stringify(scores));
+        }
+
+        function submitScore() {
+            const name = prompt("Enter your name to save your score:", "Player");
+            if (name) {
+                const highScores = getHighScores();
+                const newScore = { name, score: gameState.cash };
+                highScores.push(newScore);
+                highScores.sort((a, b) => b.score - a.score);
+                const top10 = highScores.slice(0, 10);
+                saveHighScores(top10);
+                showNotification(`Score of $${gameState.cash.toLocaleString()} saved for ${name}!`, 'success');
+                updateLeaderboard();
+            }
+        }
+
+        function updateLeaderboard() {
+            const leaderboard = document.getElementById('leaderboard');
+            leaderboard.innerHTML = '';
+            const highScores = getHighScores();
+
+            if (highScores.length === 0) {
+                leaderboard.innerHTML = '<li>No scores yet!</li>';
+                return;
+            }
+
+            highScores.forEach((entry, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${index + 1}. ${entry.name}</span><b>$${entry.score.toLocaleString()}</b>`;
+                leaderboard.appendChild(li);
+            });
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Initialize game
+        updateUI();
+    </script>
+</body>
+</html>
