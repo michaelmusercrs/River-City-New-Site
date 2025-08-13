@@ -18,7 +18,10 @@ async function dirExists(path: string) {
   }
 }
 
-export async function uploadFile(file: File, prompt?: string) {
+export async function uploadFile(formData: FormData) {
+  const file = formData.get('file') as File | null;
+  const prompt = formData.get('prompt') as string | undefined;
+
   if (!file) {
     return { success: false, message: 'No file provided.' };
   }

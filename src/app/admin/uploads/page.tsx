@@ -14,6 +14,7 @@ import Script from 'next/script';
 import { teamMembers } from '@/lib/team-data';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { uploadFile } from './actions';
 
 type UploadResult = {
   fileName: string;
@@ -26,8 +27,6 @@ export default function FileUploadPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [currentFileIndex, setCurrentFileIndex] = useState(0);
-  const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadResults, setUploadResults] = useState<UploadResult[]>([]);
 
   // QR Generator State
@@ -50,7 +49,6 @@ export default function FileUploadPage() {
     if (event.target.files) {
       setFiles(Array.from(event.target.files));
       setUploadResults([]);
-      setUploadProgress(0);
     }
   };
 
@@ -68,16 +66,20 @@ export default function FileUploadPage() {
     setLoading(true);
     setUploadResults([]);
     const results: UploadResult[] = [];
-    const form = event.currentTarget;
-    const prompt = (form.elements.namedItem('prompt') as HTMLTextAreaElement).value;
+    
+    const formData = new FormData(event.currentTarget);
+    const prompt = formData.get('prompt') as string;
 
+    for (const file of files) {
+        // Create a new FormData for each file to pass to the action
+        const fileFormData = new FormData();
+        fileFormData.append('file', file);
+        if (prompt) {
+            fileFormData.append('prompt', prompt);
+        }
 
-    for (let i = 0; i < files.length; i++) {
-        setCurrentFileIndex(i);
-        const file = files[i];
-        
         try {
-            const result = await uploadFileWithProgress(file, prompt);
+            const result = await uploadFile(fileFormData);
             results.push({ ...result, fileName: file.name });
         } catch (error) {
             const message = error instanceof Error ? error.message : 'An unknown error occurred.';
@@ -91,54 +93,14 @@ export default function FileUploadPage() {
         title: 'Upload Complete!',
         description: `${results.filter(r => r.success).length} of ${files.length} files uploaded successfully.`,
     });
-    const uploadInput = form.elements.namedItem('file-upload') as HTMLInputElement;
-    if(uploadInput) uploadInput.value = '';
+    
+    // Reset file input
+    const fileInput = event.currentTarget.elements.namedItem('file-upload') as HTMLInputElement;
+    if (fileInput) {
+        fileInput.value = '';
+    }
     setFiles([]);
   };
-
-  const uploadFileWithProgress = (file: File, prompt?: string): Promise<UploadResult> => {
-    return new Promise((resolve, reject) => {
-        const formData = new FormData();
-        formData.append('file', file);
-        if (prompt) {
-            formData.append('prompt', prompt);
-        }
-
-        const xhr = new XMLHttpRequest();
-
-        xhr.upload.addEventListener('progress', (event) => {
-            if (event.lengthComputable) {
-                const percentComplete = Math.round((event.loaded / event.total) * 100);
-                setUploadProgress(percentComplete);
-            }
-        });
-
-        xhr.addEventListener('load', () => {
-             setUploadProgress(100);
-            if (xhr.status >= 200 && xhr.status < 300) {
-                try {
-                    const result = JSON.parse(xhr.responseText);
-                    resolve(result);
-                } catch (e) {
-                    reject(new Error('Failed to parse server response.'));
-                }
-            } else {
-                try {
-                    const result = JSON.parse(xhr.responseText);
-                    reject(new Error(result.message || `Upload failed with status ${xhr.status}`));
-                } catch (e) {
-                    reject(new Error(`Upload failed with status ${xhr.status}`));
-                }
-            }
-        });
-
-        xhr.addEventListener('error', () => reject(new Error('A network error occurred during the upload.')));
-        xhr.addEventListener('abort', () => reject(new Error('The upload was aborted.')));
-
-        xhr.open('POST', '/api/upload');
-        xhr.send(formData);
-    });
-  }
 
   // --- QR Generator Functions ---
 
@@ -197,9 +159,13 @@ export default function FileUploadPage() {
       const filename = `${selectedProfile}-qrcode.png`;
       const qrFile = new File([blob], filename, { type: 'image/png' });
       const prompt = `This is a QR code for team member: ${member?.name || selectedProfile}`;
+      
+      const formData = new FormData();
+      formData.append('file', qrFile);
+      formData.append('prompt', prompt);
 
       try {
-        const result = await uploadFileWithProgress(qrFile, prompt);
+        const result = await uploadFile(formData);
         setUploadResults([{ ...result, fileName: filename }]);
         toast({ title: 'Upload Complete!', description: result.message });
       } catch (error) {
@@ -262,10 +228,9 @@ export default function FileUploadPage() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-2 text-muted-foreground">
                           <Loader2 className="h-5 w-5 animate-spin" />
-                          <span>Uploading file {currentFileIndex + 1} of {files.length}: {files[currentFileIndex]?.name}</span>
+                          <span>Uploading files...</span>
                       </div>
-                      <Progress value={uploadProgress} />
-                      <p className="text-xs text-center">{uploadProgress}%</p>
+                      <Progress value={100} />
                     </div>
                   )}
                   {uploadResults.length > 0 && !loading && (
@@ -362,7 +327,7 @@ export default function FileUploadPage() {
                                 <Loader2 className="h-5 w-5 animate-spin" />
                                 <span>Uploading QR code...</span>
                             </div>
-                            <Progress value={uploadProgress} />
+                            <Progress value={100} />
                         </div>
                     )}
 
@@ -401,5 +366,3 @@ declare global {
         QRious: any;
     }
 }
-
-    
