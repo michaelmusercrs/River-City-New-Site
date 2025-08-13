@@ -83,7 +83,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   }
   
   const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.position, member.altEmail);
+  const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail);
   const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
 
