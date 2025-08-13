@@ -2,7 +2,7 @@
 
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award, Gamepad2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AiImage from '@/components/AiImage';
@@ -105,6 +105,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isRudy = member.slug === 'rudy';
   const isRick = member.slug === 'rick';
   const isChris = member.slug === 'chris-muse';
+  const isGreg = member.slug === 'greg';
 
 
   const getAiHint = () => {
@@ -140,6 +141,22 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                     <p className="text-muted-foreground text-sm">Think you can manage the inventory? Click to play!</p>
                 </div>
             </CardHeader>
+        </Card>
+      </Link>
+    </div>
+  );
+
+  const GregShingleGame = () => (
+    <div className="mt-6">
+      <Link href="/greg-game.html" target="_blank" title="Play Shingle Slayer!">
+        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
+          <CardHeader className="flex-row items-center gap-4">
+            <Gamepad2 className="h-10 w-10 text-primary" />
+            <div>
+              <h3 className="font-headline text-xl font-bold">Shingle Slayer</h3>
+              <p className="text-muted-foreground text-sm">Ready for a challenge? Click to play!</p>
+            </div>
+          </CardHeader>
         </Card>
       </Link>
     </div>
@@ -336,6 +353,19 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                        With his keen eye for detail and commitment to quality, Rick plays a vital role in upholding our company's standards for integrity. He's not just a sales inspector; he's a supply chain guru, ensuring our projects have the right materials at the right time.
                     </p>
                     <RickSupplyGame />
+                  </>
+                ) : isGreg ? (
+                  <>
+                    <p>
+                      As a Sales Inspector, Greg is one of the friendly faces you'll meet when you schedule a free inspection. He brings a positive attitude and a keen eye for detail to every property he visits. He's passionate about helping homeowners find the best solutions for their roofing needs, whether it's a minor repair or a full replacement.
+                    </p>
+                    <p>
+                      His favorite shingle is the IKO Dynasty in a stunning Pacific Rim color, a testament to his great taste. Greg loves the family atmosphere at River City Roofing Solutions, where everyone supports each other to provide the best service possible.
+                    </p>
+                    <p>
+                      In his free time, Greg is a true competitor. He's an avid golfer and a skilled "Shingle Slayer." Think you have what it takes to beat his high score?
+                    </p>
+                    <GregShingleGame />
                   </>
                 ) : (
                   <>
