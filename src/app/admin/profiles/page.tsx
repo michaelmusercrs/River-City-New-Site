@@ -41,7 +41,7 @@ export default function ManageProfilesPage() {
           Manage Team Profiles
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Edit information for your team members. You can also drag and drop to reorder.
+          Edit information for your team members. You can change the display order by editing each profile.
         </p>
       </section>
 
