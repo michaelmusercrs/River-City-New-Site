@@ -57,7 +57,19 @@ export async function uploadFile(file: File, prompt?: string) {
             publicPath = `/uploads/${filename}`;
             message = `AI classified image as a logo. Saved as ${filename} in /uploads.`;
         }
-    } else {
+    } else if (classification.imageType === 'qr-code') {
+        uploadDir = join(uploadBaseDir, 'uploads');
+        if (prompt) {
+            // Sanitize prompt to create a filename
+            const sanitizedPrompt = prompt.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+            filename = `qr-code-${sanitizedPrompt}.${extension}`;
+        } else {
+            filename = `qr-code-${Date.now()}.${extension}`;
+        }
+        publicPath = `/uploads/${filename}`;
+        message = `AI classified image as a QR code. Saved as ${filename} in /uploads.`;
+    }
+    else {
       uploadDir = join(uploadBaseDir, 'uploads');
       
       if (classification.imageType === 'team-profile' && classification.teamMemberName) {

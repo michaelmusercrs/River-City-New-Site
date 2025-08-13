@@ -23,7 +23,7 @@ const ClassifyImageInputSchema = z.object({
 export type ClassifyImageInput = z.infer<typeof ClassifyImageInputSchema>;
 
 const ClassifyImageOutputSchema = z.object({
-  imageType: z.enum(['logo', 'team-profile', 'general']).describe("The classified type of the image."),
+  imageType: z.enum(['logo', 'team-profile', 'qr-code', 'general']).describe("The classified type of the image."),
   teamMemberName: z.string().optional().describe("If the image type is 'team-profile', the name of the team member identified from the provided list."),
 });
 export type ClassifyImageOutput = z.infer<typeof ClassifyImageOutputSchema>;
@@ -37,11 +37,12 @@ const prompt = ai.definePrompt({
   input: {schema: ClassifyImageInputSchema},
   output: {schema: ClassifyImageOutputSchema},
   prompt: `You are an expert at analyzing and classifying images for a website. 
-  Your goal is to determine the type of image provided. The possible types are: 'logo', 'team-profile', or 'general'.
+  Your goal is to determine the type of image provided. The possible types are: 'logo', 'team-profile', 'qr-code', or 'general'.
 
   - 'logo': The image is a company logo. It might contain text or graphics, but it's not a photograph of a person or a scene.
   - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is.
-  - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo or a clear profile picture of a single person.
+  - 'qr-code': The image is a QR code, which is a square matrix of black and white pixels.
+  - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo, a QR code, or a clear profile picture of a single person.
 
   Use the user's prompt for additional context if provided.
   User's prompt: {{{prompt}}}
