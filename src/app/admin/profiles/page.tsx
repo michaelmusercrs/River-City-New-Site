@@ -1,7 +1,4 @@
 
-
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { teamMembers } from '@/lib/team-data';
@@ -25,13 +22,6 @@ function getProfileImage(slug: string): string | null {
 }
 
 export default function ManageProfilesPage() {
-  const cookieStore = cookies();
-  const session = cookieStore.get('session');
-
-  if (!session || session.value !== 'true') {
-    redirect('/admin/login');
-  }
-  
   const sortedMembers = [...teamMembers].sort((a,b) => a.displayOrder - b.displayOrder);
 
   return (

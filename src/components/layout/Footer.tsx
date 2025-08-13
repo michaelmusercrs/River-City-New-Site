@@ -61,7 +61,7 @@ export default function Footer() {
               <Link href="/privacy-policy">Privacy Policy</Link>
             </Button>
             <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
-              <Link href="/admin/login">not here</Link>
+              <Link href="/admin">not here</Link>
             </Button>
           </div>
         </div>

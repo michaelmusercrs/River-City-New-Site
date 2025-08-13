@@ -1,18 +1,9 @@
 
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Upload, FileText, Users } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
-  const cookieStore = cookies();
-  const session = cookieStore.get('session');
-
-  if (!session || session.value !== 'true') {
-    redirect('/admin/login');
-  }
-
   return (
     <div className="container mx-auto px-4 py-16">
       <section className="text-center mb-12">

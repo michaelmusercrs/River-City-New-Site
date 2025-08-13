@@ -1,3 +1,4 @@
+
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   
   const isLoggedIn = session?.value === 'true';
 
+  // The middleware now handles redirects for non-logged-in users.
+  // We show the header if logged in, otherwise, it's the login page which doesn't need the header.
   if (isLoggedIn) {
       return (
         <div>
@@ -38,7 +41,5 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       )
   }
 
-  // If not logged in, we let the page handle the redirect.
-  // This prevents layout from causing redirect loops.
   return <>{children}</>;
 }

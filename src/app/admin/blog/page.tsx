@@ -1,6 +1,4 @@
 
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { blogPosts } from '@/lib/blog-data';
@@ -8,13 +6,6 @@ import Link from 'next/link';
 import { Pencil } from 'lucide-react';
 
 export default function ManageBlogPage() {
-  const cookieStore = cookies();
-  const session = cookieStore.get('session');
-
-  if (!session || session.value !== 'true') {
-    redirect('/admin/login');
-  }
-
   return (
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-12">
