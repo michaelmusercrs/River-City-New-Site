@@ -62,16 +62,16 @@ export default function FileUploadPage() {
       });
       return;
     }
-
+  
     setLoading(true);
     setUploadResults([]);
     const results: UploadResult[] = [];
     
     // Get the prompt from the form
     const formEl = event.currentTarget;
-    const formData = new FormData(formEl);
-    const prompt = formData.get('prompt') as string;
-
+    const form = new FormData(formEl);
+    const prompt = form.get('prompt') as string;
+  
     for (const file of files) {
         // Create a new FormData for each file to pass to the action
         const fileFormData = new FormData();
@@ -79,7 +79,7 @@ export default function FileUploadPage() {
         if (prompt) {
             fileFormData.append('prompt', prompt);
         }
-
+  
         try {
             const result = await uploadFile(fileFormData);
             results.push({ ...result, fileName: file.name });
@@ -368,3 +368,5 @@ declare global {
         QRious: any;
     }
 }
+
+    
