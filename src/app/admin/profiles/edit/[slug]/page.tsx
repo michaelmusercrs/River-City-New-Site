@@ -17,13 +17,22 @@ export default function EditProfileForm() {
   const params = useParams();
   const slug = params.slug as string;
   const { toast } = useToast();
-  const initialMember = getTeamMemberBySlug(slug);
-
-  const [member, setMember] = useState<TeamMember | undefined>(initialMember);
-  const [loading, setLoading] = useState(false);
   
+  // Use state to hold the member data, initialized from the function.
+  // The function call is moved inside useEffect to ensure it only runs on the client.
+  const [member, setMember] = useState<TeamMember | undefined>(undefined);
+  const [loading, setLoading] = useState(false);
+  const [initialLoad, setInitialLoad] = useState(true);
+
   // State for available positions based on selected category
   const [availablePositions, setAvailablePositions] = useState<string[]>([]);
+  
+  useEffect(() => {
+    // Fetch initial data on the client side
+    const initialMember = getTeamMemberBySlug(slug);
+    setMember(initialMember);
+    setInitialLoad(false);
+  }, [slug]);
   
   useEffect(() => {
       if(member?.category) {
@@ -31,6 +40,10 @@ export default function EditProfileForm() {
       }
   }, [member?.category]);
 
+  if (initialLoad) {
+    // You can render a loading skeleton here if you want
+    return <div className="container mx-auto py-12">Loading...</div>;
+  }
 
   if (!member) {
     notFound();
