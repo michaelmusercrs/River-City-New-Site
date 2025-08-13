@@ -67,7 +67,9 @@ export default function FileUploadPage() {
     setUploadResults([]);
     const results: UploadResult[] = [];
     
-    const formData = new FormData(event.currentTarget);
+    // Get the prompt from the form
+    const formEl = event.currentTarget;
+    const formData = new FormData(formEl);
     const prompt = formData.get('prompt') as string;
 
     for (const file of files) {
@@ -95,7 +97,7 @@ export default function FileUploadPage() {
     });
     
     // Reset file input
-    const fileInput = event.currentTarget.elements.namedItem('file-upload') as HTMLInputElement;
+    const fileInput = formEl.elements.namedItem('file-upload') as HTMLInputElement;
     if (fileInput) {
         fileInput.value = '';
     }
@@ -366,3 +368,5 @@ declare global {
         QRious: any;
     }
 }
+
+    
