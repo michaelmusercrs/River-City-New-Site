@@ -97,7 +97,7 @@ export default function FileUploadPage() {
     });
     
     // Reset file input
-    const fileInput = formEl.elements.namedItem('file-upload') as HTMLInputElement;
+    const fileInput = formEl.elements.namedItem('file') as HTMLInputElement;
     if (fileInput) {
         fileInput.value = '';
     }
@@ -206,10 +206,10 @@ export default function FileUploadPage() {
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="file-upload">Files</Label>
+                    <Label htmlFor="file">Files</Label>
                     <Input
-                      id="file-upload"
-                      name="file-upload"
+                      id="file"
+                      name="file"
                       type="file"
                       required
                       multiple
@@ -251,7 +251,7 @@ export default function FileUploadPage() {
                     </div>
                   )}
                   <Button type="submit" className="w-full" disabled={loading || files.length === 0}>
-                      {loading ? 'Uploading...' : <><UploadCloud className="mr-2 h-5 w-5"/> Upload {files.length > 0 ? files.length : ''} File(s)</>}
+                      {loading ? 'Uploading...' : <><UploadCloud className="mr-2 h-5 w-5"/> Upload {files.length > 0 ? `${files.length} File(s)` : ''}</>}
                   </Button>
                 </form>
               </CardContent>
@@ -368,5 +368,3 @@ declare global {
         QRious: any;
     }
 }
-
-    
