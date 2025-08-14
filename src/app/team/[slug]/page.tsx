@@ -111,6 +111,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isChris = member.slug === 'chris-muse';
   const isGreg = member.slug === 'greg';
   const isBart = member.slug === 'bart';
+  const isDestin = member.slug === 'destin';
 
 
   const getAiHint = () => {
@@ -342,7 +343,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       An avid traveler who has visited 18 countries, Aaron’s leadership extends beyond his role at RCRS. He also serves as the President of his BNI chapter, demonstrating his commitment to professional growth and community networking. We are proud to have his experience, dedication, and positive energy on our team.
                     </p>
                   </>
-                  ) : isJohn ? (
+                ) : isJohn ? (
                   <>
                     <p>
                       As our invaluable Project Manager, John brings a fantastic attitude, dedication, and a commitment to quality to every job site. He is a cornerstone of our operations, ensuring that projects run smoothly and efficiently.
@@ -399,6 +400,18 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                     </p>
                     <p>
                       When he's not on the job, Bart is a passionate Alabama Football fan (Roll Tide!), an avid hiker, and a dedicated father who enjoys watching his son play sports. His hard work and positive attitude make him an invaluable asset to the River City family.
+                    </p>
+                  </>
+                ) : isDestin ? (
+                  <>
+                    <p>
+                      Destin is a proud mom to her two wonderful children, Paisley and Memphis, who are the light of her life. Her favorite shingles are the stylish and durable IKO Nordic in Granite Black.
+                    </p>
+                    <p>
+                      What Destin loves most about RCRS is the incredible work family she's a part of. She looks forward to connecting with her team and meeting new people every day.
+                    </p>
+                    <p>
+                      Outside of work, Destin is a coffee enthusiast with a passion for all genres of music. She believes in spreading positivity wherever she goes, and her dedicated and cheerful presence is a great asset to our team.
                     </p>
                   </>
                 ) : (
