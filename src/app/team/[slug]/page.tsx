@@ -1,6 +1,7 @@
 
 
 
+
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
 import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award, Gamepad2 } from 'lucide-react';
@@ -107,6 +108,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isRick = member.slug === 'rick';
   const isChris = member.slug === 'chris-muse';
   const isGreg = member.slug === 'greg';
+  const isBart = member.slug === 'bart';
 
 
   const getAiHint = () => {
@@ -384,6 +386,18 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       In his free time, Greg is a true competitor. He's an avid golfer and a skilled "Shingle Slayer." Think you have what it takes to beat his high score?
                     </p>
                     <GregShingleGame />
+                  </>
+                ) : isBart ? (
+                  <>
+                    <p>
+                      We're proud to name Bart our Employee of the Month! As a key part of our team, he masterfully helps homeowners navigate the complexities of insurance claims, ensuring they receive the support they deserve. His favorite shingle is the stylish and durable IKO Dynasty in Granite Black.
+                    </p>
+                    <p>
+                      For Bart, the best part of working at RCRS is the family atmosphere. This sense of community extends to his own family—he loves spending time with his wife Carolyn, their son Andrew, and their adorable dog, Yoshi.
+                    </p>
+                    <p>
+                      When he's not on the job, Bart is a passionate Alabama Football fan (Roll Tide!), an avid hiker, and a dedicated father who enjoys watching his son play sports. His hard work and positive attitude make him an invaluable asset to the River City family. Thank you for all you do, Bart!
+                    </p>
                   </>
                 ) : (
                   <>
