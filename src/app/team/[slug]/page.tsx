@@ -112,6 +112,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isGreg = member.slug === 'greg';
   const isBart = member.slug === 'bart';
   const isDestin = member.slug === 'destin';
+  const isTae = member.slug === 'tae';
 
 
   const getAiHint = () => {
@@ -412,6 +413,18 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                     </p>
                     <p>
                       Outside of work, Destin is a coffee enthusiast with a passion for all genres of music. She believes in spreading positivity wherever she goes, and her dedicated and cheerful presence is a great asset to our team.
+                    </p>
+                  </>
+                ) : isTae ? (
+                  <>
+                    <p>
+                      Tae brings a remarkable spirit of hard work and dedication to the River City Roofing team. He is a driven individual, passionate about his work and committed to getting every job done right.
+                    </p>
+                    <p>
+                      His approach is built on honesty and transparency, ensuring fairness in all his interactions. His shingle of choice is the IKO Dynasty in the color Biscayne. For Tae, the best part of RCRS is the team itself, saying, "Everyone here feels like family... we always get the job done together."
+                    </p>
+                    <p>
+                      Happily married to his wife, Keyerra, Tae also loves to give back to the community by coaching and training kids in basketball. In his downtime, he enjoys traveling. We are incredibly fortunate to have Tae's passion and team spirit in our family.
                     </p>
                   </>
                 ) : (
