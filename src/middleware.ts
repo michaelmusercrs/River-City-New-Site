@@ -6,29 +6,27 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get('session')?.value
   const { pathname } = request.nextUrl
 
-  // The login page is a public path that doesn't require a session
-  const isLoginPage = pathname === '/admin/login';
+  const isLoginPage = pathname.startsWith('/admin/login');
 
-  // If the user is on the login page, let them proceed without checks
-  if (isLoginPage) {
-    // But if they are already logged in, redirect them to the dashboard
-    if (session) {
-      return NextResponse.redirect(new URL('/admin', request.url))
-    }
-    return NextResponse.next();
-  }
-
-  // For any other /admin/* route, a session is required.
-  // If there's no session, redirect to the login page.
-  if (!session) {
+  // If there's no session and the user is not trying to access the login page,
+  // redirect them to the login page.
+  if (!session && !isLoginPage) {
     return NextResponse.redirect(new URL('/admin/login', request.url))
   }
 
-  // If a session exists, allow access to the protected route.
+  // If there is a session and the user tries to access the login page,
+  // redirect them to the admin dashboard.
+  if (session && isLoginPage) {
+    return NextResponse.redirect(new URL('/admin', request.url))
+  }
+
+  // Allow the request to proceed if:
+  // - There is a session and the path is not /admin/login
+  // - There is no session and the path is /admin/login
   return NextResponse.next()
 }
 
 export const config = {
-  // Match all admin routes except for API routes and static assets
+  // Match all admin routes except for API routes and static assets.
   matcher: ['/admin/:path*'],
 }
