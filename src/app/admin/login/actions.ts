@@ -1,3 +1,4 @@
+
 'use server';
 
 import { cookies } from 'next/headers';
@@ -20,6 +21,7 @@ export async function login(formData: FormData) {
     redirect('/admin');
   }
 
+  // Return a failure message if credentials do not match
   return { success: false, message: 'Invalid username or password.' };
 }
 
