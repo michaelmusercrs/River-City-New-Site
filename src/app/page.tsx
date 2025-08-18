@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts } from '@/lib/blog-data';
 import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck } from 'lucide-react';
-import AiImage from '@/components/AiImage';
 import LoadingScreen from '@/components/LoadingScreen';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -15,7 +14,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Autoplay from "embla-carousel-autoplay";
 import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
-
+import Image from 'next/image';
 
 const services = [
   {
@@ -82,12 +81,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[70vh] w-full flex items-center justify-center text-center text-white">
         <div className="absolute inset-0 bg-black/60 z-10" />
-        <AiImage
-          data-ai-hint="modern house roof"
+        <Image
+          src="/uploads/hero-main.jpg"
           alt="Modern house roof"
           width={1920}
           height={1080}
           className="absolute inset-0 z-0 w-full h-full object-cover"
+          onError={(e) => { e.currentTarget.src = 'https://placehold.co/1920x1080.png'; }}
         />
         <div className="z-20 container mx-auto px-4">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
@@ -129,12 +129,13 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative w-full h-64 md:h-full aspect-video md:aspect-auto">
-              <AiImage
-                data-ai-hint="roofing team"
+              <Image
+                src="/uploads/about-teaser.jpg"
                 alt="Our team at work"
                 width={600}
                 height={400}
                 className="rounded-lg shadow-xl object-cover w-full h-full"
+                onError={(e) => { e.currentTarget.src = 'https://placehold.co/600x400.png'; }}
               />
             </div>
             <div>
@@ -200,12 +201,13 @@ export default function Home() {
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
                 <Card className="h-full overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
                   <div className="w-full h-48 relative">
-                    <AiImage
-                      data-ai-hint={post.data_ai_hint}
+                    <Image
+                      src={post.image || `https://placehold.co/400x250.png`}
                       alt={post.title}
                       width={400}
                       height={250}
                       className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.src = `https://placehold.co/400x250.png`; }}
                     />
                   </div>
                   <CardHeader>

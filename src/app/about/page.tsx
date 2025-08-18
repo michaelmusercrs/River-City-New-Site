@@ -1,23 +1,37 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Award, ShieldCheck, Users, CheckCircle, ArrowRight, Tv } from 'lucide-react';
-import AiImage from '@/components/AiImage';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { teamMembers } from '@/lib/team-data';
-import Image from 'next/image';
+import fs from 'fs';
+import path from 'path';
 
 const certifications = [
-    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors", image: "https://placehold.co/150x80.png", data_ai_hint: "Owens Corning logo" },
-    { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", image: "https://placehold.co/150x80.png", data_ai_hint: "IKO logo" },
-    { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral logo" },
-    { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", image: "https://placehold.co/150x80.png", data_ai_hint: "Boral Steel logo" },
-    { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", image: "https://placehold.co/150x80.png", data_ai_hint: "BBB logo" },
-    { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", image: "https://placehold.co/150x80.png", data_ai_hint: "Google logo" },
+    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors", imageSlot: "cert-owens-corning" },
+    { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" },
+    { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral" },
+    { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral-steel" },
+    { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" },
+    { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", imageSlot: "cert-google" },
 ];
+
+function getStaticImage(imageSlot: string): string {
+  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+  for (const ext of extensions) {
+    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${imageSlot}.${ext}`);
+    if (fs.existsSync(imagePath)) {
+      return `/uploads/${imageSlot}.${ext}`;
+    }
+  }
+  return `https://placehold.co/150x80.png`;
+}
 
 
 export default function AboutPage() {
+  const ownersImage = getStaticImage('about-owners');
+  
   return (
     <div className="container mx-auto px-4 py-16">
       {/* Hero Section */}
@@ -52,8 +66,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="order-1 md:order-2">
-            <AiImage
-              data-ai-hint="two men portraits"
+            <Image
+              src={ownersImage}
               alt="Owners Michael and Chris Muse"
               width={600}
               height={700}
@@ -105,10 +119,12 @@ export default function AboutPage() {
             Certifications & Partnerships
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 items-center justify-center max-w-5xl mx-auto">
-            {certifications.map(cert => (
+            {certifications.map(cert => {
+              const certImage = getStaticImage(cert.imageSlot);
+              return (
               <Link key={cert.name} href={cert.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
-                  <AiImage
-                      data-ai-hint={cert.data_ai_hint}
+                  <Image
+                      src={certImage}
                       alt={cert.name}
                       width={150}
                       height={80}
@@ -116,7 +132,7 @@ export default function AboutPage() {
                   />
                   <p className="text-sm text-muted-foreground font-semibold group-hover:text-primary">{cert.name}</p>
               </Link>
-            ))}
+            )})}
         </div>
       </section>
     </div>

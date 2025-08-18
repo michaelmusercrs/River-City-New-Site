@@ -1,15 +1,9 @@
 
-
-
-
-
-
 import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
 import { notFound } from 'next/navigation';
 import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award, Gamepad2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import AiImage from '@/components/AiImage';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import fs from 'fs';
@@ -94,7 +88,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const profileUrl = `${protocol}://${host}/team/${member.slug}`;
 
   const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail, profileUrl);
+  const vCardData = await generateVCard(member.name, member.position, member.altEmail, profileUrl, profileUrl);
   const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
 
@@ -114,20 +108,11 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isDestin = member.slug === 'destin';
   const isTae = member.slug === 'tae';
 
-
-  const getAiHint = () => {
-    if (isSara) return "professional portrait headshot woman smiling";
-    if (isBrendon) return "professional portrait headshot";
-    if (isHunter) return "professional portrait headshot";
-    if (isTia) return "professional portrait woman smiling";
-    return "professional portrait headshot";
-  };
-
   const BrendonTruckGame = () => (
     <div className="mt-6">
       <Link href="/game/brendon-game" target="_blank" title="Play a Game!">
-        <AiImage
-          data-ai-hint="black dually truck"
+        <Image
+          src="https://placehold.co/400x250.png"
           alt="Brendon's black Dodge Ram"
           width={400}
           height={250}
@@ -202,7 +187,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                           {profileImage ? (
                             <Image src={profileImage} alt={member.name} width={192} height={192} className="object-cover" />
                           ) : (
-                            <AiImage data-ai-hint={getAiHint()} alt={member.name} width={192} height={192} className="object-cover" />
+                            <Image src="https://placehold.co/192x192.png" alt={member.name} width={192} height={192} className="object-cover" />
                           )}
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
@@ -362,7 +347,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       Adam brings a unique blend of expertise and passion to his role. His favorite part of the job is empowering homeowners by educating them on roofing products, navigating insurance claims, and clarifying the entire installation process. He is a dedicated customer advocate, ensuring every project runs smoothly from start to finish.
                     </p>
                     <p>
-                      With a degree in music, Adam's creativity and discipline shine through in his work. He played guitar professionally in Nashville for five years before settling in Decatur, where he is a proud and active member of the North Alabama community. His favorite shingles are the IKO Dynasty in Biscayne.
+                      With a degree in music, Adam's creativity and discipline shine through in his work. He played guitar professionally in Nashville for five years before he settled in Decatur, where he is a proud and active member of the North Alabama community. His favorite shingles are the IKO Dynasty in Biscayne.
                     </p>
                     <p>
                       At home, he's a devoted cat dad to Trinket. We're thrilled to have Adam's diverse background and commitment to excellence as part of the River City Roofing Solutions family.
@@ -400,7 +385,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       For Bart, the best part of working at RCRS is the family atmosphere. This sense of community extends to his own family—he loves spending time with his wife Carolyn, their son Andrew, and their adorable dog, Yoshi.
                     </p>
                     <p>
-                      When he's not on the job, Bart is a passionate Alabama Football fan (Roll Tide!), an avid hiker, and a dedicated father who enjoys watching his son play sports. His hard work and positive attitude make him an invaluable asset to the River City family.
+                      When he's not on the job, Bart is a passionate Alabama Football fan (Roll Tide!), an avid hiker, and a dedicated father who enjoys watching his son play sports. His hard work and a positive attitude make him an invaluable asset to the River City family.
                     </p>
                   </>
                 ) : isDestin ? (
@@ -418,7 +403,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                 ) : isTae ? (
                   <>
                     <p>
-                      Tae brings a remarkable spirit of hard work and dedication to the River City Roofing team. He is a driven individual, passionate about his work and committed to getting every job done right.
+                      Tae brings a remarkable spirit of hard work and dedication to the River City Roofing team. He is a driven individual, passionate about his work, and committed to getting every job done right.
                     </p>
                     <p>
                       His approach is built on honesty and transparency, ensuring fairness in all his interactions. His shingle of choice is the IKO Dynasty in the color Biscayne. For Tae, the best part of RCRS is the team itself, saying, "Everyone here feels like family... we always get the job done together."

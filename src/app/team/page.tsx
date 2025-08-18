@@ -1,7 +1,6 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import AiImage from '@/components/AiImage';
 import { teamMembers, teamCategories } from '@/lib/team-data';
 import Link from 'next/link';
 import fs from 'fs';
@@ -57,7 +56,7 @@ export default function TeamPage() {
                              {profileImage ? (
                                 <Image src={profileImage} alt={member.name} width={128} height={128} className="object-cover" />
                               ) : (
-                                <AiImage data-ai-hint={member.slug === 'sara-hill' ? "professional portrait woman smiling" : "professional portrait"} alt={member.name} width={128} height={128} className="object-cover" />
+                                <Image src="https://placehold.co/128x128.png" alt={member.name} width={128} height={128} className="object-cover" />
                               )}
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>

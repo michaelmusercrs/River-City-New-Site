@@ -1,9 +1,10 @@
+
 import { blogPosts, BlogPost } from '@/lib/blog-data';
 import { notFound } from 'next/navigation';
 import { Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import AiImage from '@/components/AiImage';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 export async function generateStaticParams() {
@@ -29,12 +30,13 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     <article>
       <div className="relative h-[50vh] w-full flex items-center justify-center text-center text-white">
           <div className="absolute inset-0 bg-black/60 z-10" />
-          <AiImage
-              data-ai-hint={post.data_ai_hint}
+          <Image
+              src={post.image || 'https://placehold.co/1920x600.png'}
               alt={post.title}
               width={1920}
               height={600}
               className="absolute inset-0 z-0 w-full h-full object-cover"
+              onError={(e) => { e.currentTarget.src = 'https://placehold.co/1920x600.png'; }}
           />
           <div className="z-20 container mx-auto px-4">
               <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter mb-4">
@@ -67,7 +69,14 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <Link key={related.slug} href={`/blog/${related.slug}`} className="group">
                   <div className="border rounded-lg overflow-hidden h-full transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-1">
                     <div className="w-full h-40 relative">
-                      <AiImage data-ai-hint={related.data_ai_hint} alt={related.title} width={400} height={200} className="w-full h-full object-cover" />
+                       <Image 
+                        src={related.image || `https://placehold.co/400x200.png`} 
+                        alt={related.title} 
+                        width={400} 
+                        height={200} 
+                        className="w-full h-full object-cover"
+                        onError={(e) => { e.currentTarget.src = `https://placehold.co/400x200.png`; }}
+                      />
                     </div>
                     <div className="p-4">
                       <h3 className="font-headline text-lg font-semibold group-hover:text-primary transition-colors">{related.title}</h3>

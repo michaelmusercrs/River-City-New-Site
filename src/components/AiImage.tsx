@@ -1,16 +1,22 @@
+
 "use client";
 
 import { generateImage } from "@/ai/flows/generate-image-flow";
 import { useEffect, useState } from "react";
 import { Skeleton } from "./ui/skeleton";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
-interface AiImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
+interface AiImageProps {
   'data-ai-hint': string;
   alt: string;
+  width: number;
+  height: number;
+  className?: string;
+  [key: string]: any;
 }
 
-export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: AiImageProps) {
+export default function AiImage({ 'data-ai-hint': dataAiHint, alt, width, height, className, ...props }: AiImageProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -27,8 +33,6 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
         console.error('Failed to generate image', e);
         // Fallback to placeholder if generation fails.
         if (isMounted) {
-          const width = typeof props.width === 'number' ? props.width : 600;
-          const height = typeof props.height === 'number' ? props.height : 400;
           setImageUrl(`https://placehold.co/${width}x${height}.png`);
         }
       } finally {
@@ -41,20 +45,15 @@ export default function AiImage({ 'data-ai-hint': dataAiHint, alt, ...props }: A
     return () => {
       isMounted = false;
     };
-  }, [dataAiHint, props.width, props.height]);
+  }, [dataAiHint, width, height]);
 
   if (loading || !imageUrl) {
-    const { width, height, className } = props;
-    const style: React.CSSProperties = {};
-    if (typeof width === 'number') style.width = `${width}px`;
-    if (typeof height === 'number') style.height = `${height}px`;
-
-    // Handle string widths/heights like '100%' for skeleton
-    if (typeof width === 'string') style.width = width;
-    if (typeof height === 'string') style.height = height;
-
+    const style: React.CSSProperties = {
+      width: `${width}px`,
+      height: `${height}px`,
+    };
     return <Skeleton className={cn("w-full h-full", className)} style={style} />;
   }
 
-  return <img src={imageUrl} alt={alt} {...props} />;
+  return <Image src={imageUrl} alt={alt} width={width} height={height} className={className} {...props} />;
 }
