@@ -51,7 +51,7 @@ export default function ContactPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values)
     toast({
-      title: "Quote Request Sent!",
+      title: "Inspection Request Sent!",
       description: "Thank you for reaching out. We will get back to you shortly.",
     })
     form.reset()
@@ -64,7 +64,7 @@ export default function ContactPage() {
           Get In Touch
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Have a question or need a quote? Fill out the form below or contact us directly. We're here to help.
+          Have a question or need an inspection? Fill out the form below or contact us directly. We're here to help.
         </p>
       </section>
 
@@ -97,7 +97,7 @@ export default function ContactPage() {
         </div>
 
         <div className="bg-card p-8 rounded-lg border">
-          <h2 className="font-headline text-3xl font-bold mb-6">Request a Free Quote</h2>
+          <h2 className="font-headline text-3xl font-bold mb-6">Request a Free Inspection</h2>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
@@ -146,7 +146,7 @@ export default function ContactPage() {
                   <FormItem>
                     <FormLabel>Subject</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Roof Repair Quote" {...field} />
+                      <Input placeholder="e.g., Roof Repair Inspection" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

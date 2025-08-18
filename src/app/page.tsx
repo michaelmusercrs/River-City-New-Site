@@ -97,7 +97,7 @@ export default function Home() {
             {rotatingPhrases[phraseIndex]}
           </p>
           <Button asChild size="lg" className="font-bold">
-            <Link href="/contact">Get a Free Quote</Link>
+            <Link href="/contact">Get a Free Inspection</Link>
           </Button>
         </div>
       </section>

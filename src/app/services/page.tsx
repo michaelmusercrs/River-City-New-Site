@@ -66,7 +66,7 @@ export default function ServicesPage() {
                 {service.description}
               </p>
               <Button asChild>
-                <Link href="/contact">Request a Quote</Link>
+                <Link href="/contact">Request a Free Inspection</Link>
               </Button>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function ServicesPage() {
                   </ul>
                 </div>
                 <Button asChild>
-                    <Link href="/contact">Get a Quote for LeafX</Link>
+                    <Link href="/contact">Get a Free Inspection for LeafX</Link>
                 </Button>
             </div>
         </div>
