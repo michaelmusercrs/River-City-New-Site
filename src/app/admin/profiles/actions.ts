@@ -14,10 +14,11 @@ export async function updateTeamMember(formData: FormData) {
   const altEmail = formData.get('altEmail') as string;
   const phone = formData.get('phone') as string;
   const displayOrder = formData.get('displayOrder') as string;
+  const bio = formData.get('bio') as string;
   const region = formData.get('region') as string | undefined;
   const launchDate = formData.get('launchDate') as string | undefined;
 
-  if (!slug || !name || !category || !position || !altEmail || !phone || !displayOrder) {
+  if (!slug || !name || !category || !position || !altEmail || !phone || !displayOrder || !bio) {
     return { success: false, message: 'All fields are required.' };
   }
 
@@ -38,6 +39,7 @@ export async function updateTeamMember(formData: FormData) {
       altEmail,
       phone,
       displayOrder: parseInt(displayOrder, 10),
+      bio,
       email: altEmail, // Keep email in sync with altEmail
       region: category === 'Regional Partner' ? region : undefined,
       launchDate: category === 'Regional Partner' ? launchDate : undefined,
@@ -54,6 +56,7 @@ export interface TeamMember {
   email: string;
   altEmail: string;
   displayOrder: number;
+  bio: string;
   region?: string;
   launchDate?: string;
 }
@@ -95,3 +98,5 @@ export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Product
     return { success: false, message: 'An unknown error occurred.' };
   }
 }
+
+    

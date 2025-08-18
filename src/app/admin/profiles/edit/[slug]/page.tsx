@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { updateTeamMember } from '../../actions';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 
 export default function EditProfileForm() {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function EditProfileForm() {
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     const isNumber = ['displayOrder'].includes(name);
     setMember(prev => prev ? { ...prev, [name]: isNumber ? parseInt(value) || 0 : value } : undefined);
@@ -96,10 +97,10 @@ export default function EditProfileForm() {
 
   return (
     <div className="container mx-auto py-12">
-      <Card className="w-full max-w-2xl mx-auto">
+      <Card className="w-full max-w-3xl mx-auto">
         <CardHeader>
           <CardTitle>Edit Profile: {member.name}</CardTitle>
-          <CardDescription>Update the details for this team member.</CardDescription>
+          <CardDescription>Update the details and biography for this team member.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -159,6 +160,18 @@ export default function EditProfileForm() {
                     <Input id="phone" name="phone" type="tel" value={member.phone} onChange={handleInputChange} required />
                 </div>
             </div>
+            
+            <div className="space-y-2">
+                <Label htmlFor="bio">Biography</Label>
+                <Textarea
+                    id="bio"
+                    name="bio"
+                    value={member.bio}
+                    onChange={handleInputChange}
+                    className="min-h-[200px]"
+                    required
+                />
+            </div>
 
             <div className="flex justify-end gap-4">
                 <Button variant="outline" type="button" onClick={() => router.back()}>Cancel</Button>
@@ -172,3 +185,5 @@ export default function EditProfileForm() {
     </div>
   );
 }
+
+    
