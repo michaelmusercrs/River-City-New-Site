@@ -1,21 +1,22 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
 import { CheckCircle, UploadCloud, XCircle, Loader2, User, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { teamMembers } from '@/lib/team-data';
 import { blogPosts } from '@/lib/blog-data';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { uploadFile } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Image from 'next/image';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type UploadResult = {
   fileName: string;
@@ -26,6 +27,9 @@ type UploadResult = {
 };
 
 const imageSlots = {
+  "Branding": [
+      { value: "main-logo", label: "Main Company Logo (logo.png)" }
+  ],
   "Homepage": [
     { value: "hero-main", label: "Hero Background" },
     { value: "about-teaser", label: "About Us Teaser Image" },
@@ -47,17 +51,33 @@ const imageSlots = {
     { value: "service-leafx", label: "LeafX Gutters" },
   ],
   "Blog Posts": blogPosts.map(p => ({ value: `blog-${p.slug}`, label: p.title })),
-  "Branding": [
-      { value: "main-logo", label: "Main Company Logo (logo.png)" }
-  ]
 };
+
+function ExistingImagePreview({ imagePath }: { imagePath: string | null }) {
+    if (!imagePath) {
+        return <p className="text-sm text-muted-foreground mt-2">No current image for this slot.</p>;
+    }
+    return (
+        <div className="mt-4 border rounded-lg p-2 bg-muted/50">
+            <p className="text-sm font-medium mb-2">Current Image:</p>
+            <div className="relative w-full h-32">
+                <Image
+                    src={`${imagePath}?t=${new Date().getTime()}`} // Add timestamp to break cache
+                    alt="Current image preview"
+                    fill
+                    className="object-contain rounded-md"
+                />
+            </div>
+        </div>
+    );
+}
+
 
 export default function FileUploadPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [uploadResults, setUploadResults] = useState<UploadResult[]>([]);
+  const [uploadResult, setUploadResult] = useState<UploadResult | null>(null);
   
-  // State for each form
   const [profileFile, setProfileFile] = useState<File | null>(null);
   const [selectedProfile, setSelectedProfile] = useState('');
   
@@ -66,29 +86,57 @@ export default function FileUploadPage() {
 
   const [aiFile, setAiFile] = useState<File | null>(null);
   
-  const profileFormRef = useRef<HTMLFormElement>(null);
-  const slotFormRef = useRef<HTMLFormElement>(null);
-  const aiFormRef = useRef<HTMLFormElement>(null);
+  const [currentProfileImage, setCurrentProfileImage] = useState<string | null>(null);
+  const [currentSlotImage, setCurrentSlotImage] = useState<string | null>(null);
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    async function fetchImage(slug: string, setter: React.Dispatch<React.SetStateAction<string | null>>) {
+        setter(null); // Reset on change
+        if (!slug) return;
+        
+        const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+        let foundImage: string | null = null;
+
+        for (const ext of extensions) {
+            const url = slug === 'main-logo' ? `/logo.png` : `/uploads/${slug}.${ext}`;
+            try {
+                const res = await fetch(url, { method: 'HEAD' });
+                if (res.ok) {
+                    foundImage = url;
+                    break;
+                }
+            } catch (e) { /* ignore */ }
+        }
+        setter(foundImage);
+    }
+    
+    if (selectedProfile) fetchImage(selectedProfile, setCurrentProfileImage);
+    if (selectedSlot) fetchImage(selectedSlot, setCurrentSlotImage);
+
+  }, [selectedProfile, selectedSlot]);
+
 
   const handleFileChange = (setter: React.Dispatch<React.SetStateAction<File | null>>) => (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       setter(event.target.files[0]);
-      setUploadResults([]);
+      setUploadResult(null);
     }
   };
 
-  const handleFormSubmit = async (formData: FormData, file: File | null, formRef: React.RefObject<HTMLFormElement>) => {
+  const handleFormSubmit = async (formData: FormData, file: File | null) => {
     if (!file) {
       toast({ variant: 'destructive', title: 'Error', description: 'Please select a file to upload.' });
       return;
     }
     
     setLoading(true);
-    setUploadResults([]);
+    setUploadResult(null);
     
     try {
       const result = await uploadFile(formData);
-      setUploadResults([{ ...result, fileName: file.name }]);
+      setUploadResult({ ...result, fileName: file.name });
       if (result.success) {
         toast({ title: 'Upload Complete!', description: result.message });
       } else {
@@ -96,15 +144,15 @@ export default function FileUploadPage() {
       }
     } catch (e) {
       const message = e instanceof Error ? e.message : 'An unknown error occurred.';
-      setUploadResults([{ fileName: file.name, success: false, message }]);
+      setUploadResult({ fileName: file.name, success: false, message });
       toast({ variant: 'destructive', title: 'Upload Failed', description: message });
     } finally {
       setLoading(false);
-      if (formRef.current) formRef.current.reset();
-      // Reset individual file states
-      if(formRef === profileFormRef) { setProfileFile(null); setSelectedProfile(''); }
-      if(formRef === slotFormRef) { setSlotFile(null); setSelectedSlot(''); }
-      if(formRef === aiFormRef) { setAiFile(null); }
+      // Reset all form states
+      formRef.current?.reset();
+      setProfileFile(null); setSelectedProfile('');
+      setSlotFile(null); setSelectedSlot('');
+      setAiFile(null);
     }
   };
 
@@ -115,8 +163,7 @@ export default function FileUploadPage() {
       return;
     }
     const formData = new FormData(event.currentTarget);
-    formData.append('teamMemberSlug', selectedProfile);
-    handleFormSubmit(formData, profileFile, profileFormRef);
+    handleFormSubmit(formData, profileFile);
   }
 
   const onSlotSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -126,14 +173,13 @@ export default function FileUploadPage() {
       return;
     }
     const formData = new FormData(event.currentTarget);
-    formData.append('imageSlot', selectedSlot);
-    handleFormSubmit(formData, slotFile, slotFormRef);
+    handleFormSubmit(formData, slotFile);
   }
   
   const onAiSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    handleFormSubmit(formData, aiFile, aiFormRef);
+    handleFormSubmit(formData, aiFile);
   }
 
 
@@ -153,7 +199,7 @@ export default function FileUploadPage() {
               <CardDescription>Update a team member's profile picture. This ensures it's named and placed correctly.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form ref={profileFormRef} onSubmit={onProfileSubmit} className="space-y-6">
+              <form ref={formRef} onSubmit={onProfileSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="profile-select">Assign to Profile</Label>
                   <Select value={selectedProfile} onValueChange={setSelectedProfile} name="teamMemberSlug">
@@ -164,6 +210,7 @@ export default function FileUploadPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                   {selectedProfile && <ExistingImagePreview imagePath={currentProfileImage} />}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="profile-file">Photo</Label>
@@ -181,10 +228,10 @@ export default function FileUploadPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl font-bold">Upload to Website Image Slot</CardTitle>
-              <CardDescription>Replace a specific image on your website. Select the slot, choose a file, and upload.</CardDescription>
+              <CardDescription>Replace a specific image on your website. Selecting a slot will show you the current image before you upload.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form ref={slotFormRef} onSubmit={onSlotSubmit} className="space-y-6">
+              <form ref={formRef} onSubmit={onSlotSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="slot-select">Image Slot</Label>
                   <Select value={selectedSlot} onValueChange={setSelectedSlot} name="imageSlot">
@@ -198,6 +245,7 @@ export default function FileUploadPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {selectedSlot && <ExistingImagePreview imagePath={currentSlotImage} />}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="slot-file">Image File</Label>
@@ -215,17 +263,17 @@ export default function FileUploadPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl font-bold">Smart AI Upload</CardTitle>
-              <CardDescription>For general project images. The AI will classify it. Use the prompt for context (e.g., "A photo of a new roof installation").</CardDescription>
+              <CardDescription>For general project images not tied to a specific slot. Use a descriptive prompt for best results.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form ref={aiFormRef} onSubmit={onAiSubmit} className="space-y-6">
+              <form ref={formRef} onSubmit={onAiSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="ai-file">Image</Label>
                   <Input id="ai-file" name="file" type="file" onChange={handleFileChange(setAiFile)} accept="image/png, image/jpeg, image/gif, image/webp" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="prompt">AI Prompt (Optional)</Label>
-                  <Textarea id="prompt" name="prompt" placeholder="e.g., 'A photo of a new roof installation' or 'Company logo'" />
+                  <Textarea id="prompt" name="prompt" placeholder="e.g., 'A photo of a new roof installation' or 'Company logo for social media'" />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading || !aiFile}>
                   {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin"/> Uploading...</> : <><Sparkles className="mr-2 h-5 w-5"/> Upload with AI</>}
@@ -235,37 +283,26 @@ export default function FileUploadPage() {
           </Card>
         </TabsContent>
 
-        {(loading || uploadResults.length > 0) && (
+        {(loading || uploadResult) && (
           <div className="mt-6 space-y-4">
-            {loading && (
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Loader2 className="h-5 w-5 animate-spin" />
-                <span>Uploading... This may take a moment.</span>
-                <Progress value={100} className="w-1/2" />
+            {loading && <Skeleton className="w-full h-16" />}
+            {uploadResult && !loading && (
+              <div className={`flex items-start gap-4 p-3 rounded-md text-sm ${uploadResult.success ? 'bg-green-900/20 text-green-300' : 'bg-red-900/20 text-red-300'}`}>
+                {uploadResult.success ? <CheckCircle className="h-5 w-5 mt-0.5 flex-shrink-0" /> : <XCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />}
+                <div className="flex-grow">
+                  <p className="font-semibold truncate">{uploadResult.fileName}</p>
+                  <p className="text-xs">{uploadResult.message}</p>
+                  {uploadResult.path && <p className="text-xs mt-1">Saved to: <code className="bg-muted px-1 py-0.5 rounded">{uploadResult.path}</code></p>}
+                </div>
               </div>
             )}
-            {uploadResults.length > 0 && !loading && (
-              <div className="space-y-2 max-h-60 overflow-y-auto">
-                <h3 className="font-semibold">Upload Results</h3>
-                {uploadResults.map((result, index) => (
-                  <div key={index} className={`flex items-start gap-4 p-3 rounded-md text-sm ${result.success ? 'bg-green-900/20 text-green-300' : 'bg-red-900/20 text-red-300'}`}>
-                    {result.success ? <CheckCircle className="h-5 w-5 mt-0.5 flex-shrink-0" /> : <XCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />}
-                    <div className="flex-grow">
-                      <p className="font-semibold truncate">{result.fileName}</p>
-                      <p className="text-xs">{result.message}</p>
-                      {result.path && <p className="text-xs mt-1">Saved to: <code className="bg-muted px-1 py-0.5 rounded">{result.path}</code></p>}
-                    </div>
-                  </div>
-                ))}
-                 {uploadResults.some(r => r.prompt) && (
-                  <Alert>
-                    <AlertTitle>Image Reference</AlertTitle>
-                    <AlertDescription>
-                      For general images uploaded with the AI, you can reference them in the code using the 'Saved to' path. For example, in a blog post's `image` field, you would use `{uploadResults.find(r => r.prompt)?.path}`.
-                    </AlertDescription>
-                  </Alert>
-                )}
-              </div>
+            {uploadResult?.prompt && (
+              <Alert>
+                <AlertTitle>Image Reference</AlertTitle>
+                <AlertDescription>
+                  For general images uploaded with AI, you can reference them using the 'Saved to' path. For example, in a blog post's `image` field, you would use `{uploadResult.path}`.
+                </AlertDescription>
+              </Alert>
             )}
           </div>
         )}

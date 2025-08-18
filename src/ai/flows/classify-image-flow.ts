@@ -24,7 +24,7 @@ export type ClassifyImageInput = z.infer<typeof ClassifyImageInputSchema>;
 
 const ClassifyImageOutputSchema = z.object({
   imageType: z.enum(['logo', 'team-profile', 'qr-code', 'general']).describe("The classified type of the image."),
-  teamMemberName: z.string().optional().describe("If the image type is 'team-profile', the name of the team member identified from the provided list."),
+  teamMemberName: z.string().optional().describe("If the image type is 'team-profile', you MUST return the name of the team member identified from the provided list. Do not guess. If you cannot match a name, classify as 'general'."),
 });
 export type ClassifyImageOutput = z.infer<typeof ClassifyImageOutputSchema>;
 
@@ -40,9 +40,9 @@ const prompt = ai.definePrompt({
   Your goal is to determine the type of image provided. The possible types are: 'logo', 'team-profile', 'qr-code', or 'general'.
 
   - 'logo': The image is a company logo. It might contain text or graphics, but it's not a photograph of a person or a scene.
-  - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is. If you are certain it is a profile photo but cannot match the name, do not provide a name.
+  - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is and return their name in the 'teamMemberName' field. If it looks like a person but you cannot confidently match the person to a name in the list, you MUST classify it as 'general'.
   - 'qr-code': The image is a QR code, which is a square matrix of black and white pixels.
-  - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo, a QR code, or a clear profile picture of a single person.
+  - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo or a QR code. This is also the fallback if a profile photo cannot be matched to a name.
 
   Use the user's prompt for additional context if provided.
   User's prompt: {{{prompt}}}
@@ -50,7 +50,7 @@ const prompt = ai.definePrompt({
   Here are the names of the team members:
   {{#each teamMemberNames}}- {{this}}{{/each}}
 
-  Analyze the following image and classify it. If it is a 'team-profile', provide the name of the person from the list.
+  Analyze the following image and classify it. Remember the rules for 'team-profile' classification.
 
   Image: {{media url=photoDataUri}}`,
 });
@@ -65,6 +65,11 @@ const classifyImageFlow = ai.defineFlow(
     const {output} = await prompt(input);
     if (!output) {
       throw new Error("Image classification failed to produce an output.");
+    }
+    // If AI hallucinates a name not on the list, correct it.
+    if (output.imageType === 'team-profile' && output.teamMemberName && !input.teamMemberNames.includes(output.teamMemberName)) {
+        output.teamMemberName = undefined;
+        output.imageType = 'general';
     }
     return output;
   }
