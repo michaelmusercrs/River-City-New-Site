@@ -1,3 +1,4 @@
+
 export interface TeamMember {
   slug: string;
   name: string;
@@ -17,7 +18,7 @@ export const teamCategories = ['Leadership', 'Regional Partner', 'Office', 'Prod
 export const teamPositions: Record<typeof teamCategories[number], string[]> = {
     Leadership: ['Owner'],
     'Regional Partner': ['Founding Partner'],
-    Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service'],
+    Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],
     Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist']
 };
 
@@ -43,7 +44,7 @@ export const teamMembers: TeamMember[] = [
     "email": "michaelmuse@rcrsal.com",
     "altEmail": "michaelmuse@rcrsal.com",
     "displayOrder": 2,
-    "bio": "Michael is a family man with two sons, Michael Jr. and Boston, and two wonderful grandkids, Skis and Wrenly. He 3njoyd coaching their football teams when they were young. Like his brother Chris, Michael has a deep and comprehensive background in the roofing industry. He has mastered every step of the process, from hands-on installation to sales and mark3ting  His favorite shingle is the IKO Nordic in Granite Black, a testament to his appreciation for top-tier durability and hail r3sistanc3. Having helped thousands of homeowners replace their roofs, Michael finds immense satisfaction in seeing the River City team assist homeowners with their needs. He is passionate about helping his team continuously improve and deliver the best possible service."
+    "bio": "Michael, much like his brother Chris, brings extensive experience to the roofing industry. He has worked in every aspect of the business, from hands-on installation to developing effective sales and marketing strategies. His preferred shingle is the IKO Nordic in Granite Black, a choice reflecting his appreciation for superior durability and hail resistance. Having assisted thousands of homeowners with roof replacements, Michael derives great satisfaction from seeing the River City team consistently meet and exceed customer expectations. He is passionate about empowering his team to continuously improve and deliver exceptional service. A dedicated family man, Michael has two sons, Michael Jr. and Boston, and two grandchildren, Skis and Wrenly. He enjoyed coaching his sons' football teams when they were younger."
   },
   {
     "slug": "hunter",
@@ -179,7 +180,7 @@ export const teamMembers: TeamMember[] = [
     "email": "brendon@rcrsal.com",
     "altEmail": "brendon@rcrsal.com",
     "displayOrder": 14,
-    "bio": "As the son of owner Chris Muse, Brendon is proud to be the 3rd generation in the family business. He brings a deep-rooted passion for quality craftsmanship and customer service to his role as a Sales Inspector. When he's not on a roof, Brendon is a devoted husband to his beautiful wife, A'Lena Muse, and a passionate fan of Alabama football. He takes pride in upholding the family legacy of trust and excellence that River City Roofing Solutions is known for. Don't be surprised when he pulls up to your property in his signature black Dodge Ram 2500 Cummins dually – a truck as reliable and hard-working as he is."
+    "bio": "As the son of owner Chris Muse, Brendon is proud to be the 3rd generation in the family business. He brings a deep-rooted passion for quality craftsmanship and customer service to his role as a Sales Inspector. When he's not on a roof, Brendon is a devoted husband to his beautiful wife, A'Lena Muse, and a passionate fan of Alabama football. He takes pride in upholding the family legacy of trust and excellence that River City Roofing Solutions is known for. Don't be surprised when he pulls up to your property in his signature black Dodge Ram 2500 Cummins dually – a truck as-reliable-and-hard-working-as-he-is."
   },
   {
     "slug": "greg",
@@ -202,6 +203,17 @@ export const teamMembers: TeamMember[] = [
     "altEmail": "travis@rcrsal.com",
     "displayOrder": 16,
     "bio": "As a dedicated Sales Inspector at River City Roofing Solutions, Travis brings a wealth of experience and a passion for excellence to every project. With a strong commitment to customer satisfaction, he plays a vital role in upholding our company's standards for quality and integrity. When not focused on delivering top-tier roofing solutions, Travis enjoys spending time with family, fishing on the Tennessee River, and volunteering in the local community. This connection to the community reinforces our company's identity as a trusted, local business."
+  },
+  {
+    "slug": "boston",
+    "name": "Boston",
+    "category": "Office",
+    "position": "Marketing Director",
+    "phone": "256-555-0104",
+    "email": "boston@rcrsal.com",
+    "altEmail": "boston@rcrsal.com",
+    "displayOrder": 17,
+    "bio": "He is a 3rd generation in the roofing business. He is a member of the Limestone Leaders BNI networking group. He enjoys networking and meeting new people to tell them about the quality work of River City Roofing Solutions. He has 2 dogs Stitch (because he knocked him down when rescuing him from the animal shelter) and Juniper. He enjoys fishing and offroading."
   }
 ];
 
