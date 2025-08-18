@@ -2,6 +2,11 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 
+export interface ProjectPhoto {
+  url: string;
+  description: string;
+}
+
 export interface TeamMember {
   slug: string;
   name: string;
@@ -14,7 +19,10 @@ export interface TeamMember {
   bio: string;
   region?: string;
   launchDate?: string;
-  gameUrl?: string; // To hold the link to the game
+  gameUrl?: string;
+  profileImage?: string;
+  truckImage?: string;
+  projectPhotos?: ProjectPhoto[];
 }
 
 export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');

@@ -2,7 +2,7 @@
 // This file is intended for client-side usage only.
 // It imports the raw data from JSON files, avoiding any 'fs' module dependency.
 
-import type { TeamMember } from './team-data';
+import type { TeamMember, ProjectPhoto } from './team-data';
 import aaronB from '@/data/members/aaron-b.json';
 import aaron from '@/data/members/aaron.json';
 import bart from '@/data/members/bart.json';
@@ -21,7 +21,7 @@ import tae from '@/data/members/tae.json';
 import tia from '@/data/members/tia.json';
 import travis from '@/data/members/travis.json';
 
-export { type TeamMember };
+export type { TeamMember, ProjectPhoto };
 
 export const teamMembers: TeamMember[] = [
   aaronB,

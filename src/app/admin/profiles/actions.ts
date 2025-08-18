@@ -4,8 +4,18 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
-import { teamMembers, TeamMember, dataDirectory } from '@/lib/team-data';
+import { TeamMember, dataDirectory } from '@/lib/team-data';
+import { stat, unlink } from 'fs/promises';
 
+// Helper function to check if a file exists
+async function pathExists(path: string) {
+  try {
+    await stat(path);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 export async function updateTeamMember(formData: FormData) {
   const slug = formData.get('slug') as string;
@@ -18,20 +28,20 @@ export async function updateTeamMember(formData: FormData) {
   const bio = formData.get('bio') as string;
   const region = formData.get('region') as string | undefined;
   const launchDate = formData.get('launchDate') as string | undefined;
+  
+  const projectPhotosData = formData.get('projectPhotos') as string;
+
 
   if (!slug || !name || !category || !position || !altEmail || !phone || !displayOrder || !bio) {
     return { success: false, message: 'All fields are required.' };
   }
 
   try {
-    const allMembers = await teamMembers();
-    const memberIndex = allMembers.findIndex(m => m.slug === slug);
-    if (memberIndex === -1) {
-      return { success: false, message: 'Team member not found.' };
-    }
+    const filePath = path.join(dataDirectory, `${slug}.json`);
+    const existingData = JSON.parse(await fs.readFile(filePath, 'utf-8')) as TeamMember;
 
     const updatedMemberData: TeamMember = {
-      ...allMembers[memberIndex],
+      ...existingData,
       name,
       category,
       position,
@@ -42,15 +52,15 @@ export async function updateTeamMember(formData: FormData) {
       email: altEmail, // Keep email in sync with altEmail
       region: category === 'Regional Partner' ? region : undefined,
       launchDate: category === 'Regional Partner' ? launchDate : undefined,
+      projectPhotos: projectPhotosData ? JSON.parse(projectPhotosData) : existingData.projectPhotos || [],
     };
     
-    const filePath = path.join(dataDirectory, `${slug}.json`);
     await fs.writeFile(filePath, JSON.stringify(updatedMemberData, null, 2), 'utf-8');
 
 
     revalidatePath('/admin/profiles', 'layout');
     revalidatePath('/team', 'layout');
-    revalidatePath(`/team/${slug}`, 'layout');
+    revalidatePath(`/team/${slug}`, 'page');
 
 
     return { success: true, message: 'Profile updated successfully.' };
@@ -62,4 +72,87 @@ export async function updateTeamMember(formData: FormData) {
     }
     return { success: false, message: 'An unknown error occurred.' };
   }
+}
+
+
+export async function uploadProfileImage(formData: FormData): Promise<{ success: boolean; message: string; path?: string }> {
+  const file = formData.get('file') as File | null;
+  const slug = formData.get('slug') as string;
+  const imageType = formData.get('imageType') as 'profile' | 'truck';
+
+  if (!file || !slug || !imageType) {
+    return { success: false, message: 'Missing file, slug, or image type.' };
+  }
+  
+  try {
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
+    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+    
+    const filenameBase = imageType === 'profile' ? slug : `${slug}-truck`;
+    const newFilename = `${filenameBase}.${extension}`;
+    const newPath = path.join(uploadDir, newFilename);
+    const publicPath = `/uploads/${newFilename}`;
+
+    // Update the member's JSON file
+    const memberFilePath = path.join(dataDirectory, `${slug}.json`);
+    const memberData = JSON.parse(await fs.readFile(memberFilePath, 'utf-8')) as TeamMember;
+
+    const oldImagePath = imageType === 'profile' ? memberData.profileImage : memberData.truckImage;
+    
+    // Delete old image if it exists and has a different extension
+    if (oldImagePath && oldImagePath !== publicPath) {
+        const oldFullPath = path.join(process.cwd(), 'public', oldImagePath);
+        if (await pathExists(oldFullPath)) {
+           await unlink(oldFullPath);
+        }
+    }
+
+    if(imageType === 'profile') {
+        memberData.profileImage = publicPath;
+    } else {
+        memberData.truckImage = publicPath;
+    }
+
+    await fs.writeFile(memberFilePath, JSON.stringify(memberData, null, 2), 'utf-8');
+    await fs.writeFile(newPath, buffer);
+    
+    revalidatePath(`/team/${slug}`, 'page');
+    revalidatePath('/admin/profiles', 'layout');
+
+    return { success: true, message: `${imageType === 'profile' ? 'Profile' : 'Truck'} image updated.`, path: publicPath };
+  } catch (error) {
+    console.error(`Failed to upload ${imageType} image:`, error);
+    if(error instanceof Error) {
+        return { success: false, message: `Upload failed: ${error.message}` };
+    }
+    return { success: false, message: 'An unknown error occurred during upload.' };
+  }
+}
+
+export async function deleteProjectPhoto(slug: string, photoUrl: string) {
+    try {
+        const memberFilePath = path.join(dataDirectory, `${slug}.json`);
+        const memberData = JSON.parse(await fs.readFile(memberFilePath, 'utf-8')) as TeamMember;
+
+        // Remove from data
+        memberData.projectPhotos = memberData.projectPhotos?.filter(p => p.url !== photoUrl) || [];
+        await fs.writeFile(memberFilePath, JSON.stringify(memberData, null, 2), 'utf-8');
+        
+        // Remove from file system
+        const photoPath = path.join(process.cwd(), 'public', photoUrl);
+        if (await pathExists(photoPath)) {
+            await unlink(photoPath);
+        }
+
+        revalidatePath(`/team/${slug}`, 'page');
+        return { success: true, message: 'Project photo deleted.' };
+    } catch (error) {
+        console.error('Failed to delete project photo:', error);
+        if(error instanceof Error) {
+            return { success: false, message: `Deletion failed: ${error.message}` };
+        }
+        return { success: false, message: 'An unknown error occurred.' };
+    }
 }
