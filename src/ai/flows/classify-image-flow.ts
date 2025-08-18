@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
+import { teamMembers } from '@/lib/team-data-client';
 
 const ClassifyImageInputSchema = z.object({
   photoDataUri: z
@@ -28,8 +29,13 @@ const ClassifyImageOutputSchema = z.object({
 });
 export type ClassifyImageOutput = z.infer<typeof ClassifyImageOutputSchema>;
 
-export async function classifyImage(input: ClassifyImageInput): Promise<ClassifyImageOutput> {
-  return classifyImageFlow(input);
+export async function classifyImage(input: Omit<ClassifyImageInput, 'teamMemberNames'>): Promise<ClassifyImageOutput> {
+  const allMembers = teamMembers; // Use client-safe data
+  const fullInput: ClassifyImageInput = {
+    ...input,
+    teamMemberNames: allMembers.map(m => m.name),
+  };
+  return classifyImageFlow(fullInput);
 }
 
 const prompt = ai.definePrompt({

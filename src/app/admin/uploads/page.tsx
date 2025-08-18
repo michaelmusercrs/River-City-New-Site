@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { CheckCircle, UploadCloud, XCircle, Loader2, User, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
-import { teamMembers, TeamMember } from '@/lib/team-data';
+import type { TeamMember } from '@/lib/team-data';
 import { blogPosts } from '@/lib/blog-data';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -17,6 +17,7 @@ import { uploadFile } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
+import { teamMembers } from '@/lib/team-data-client';
 
 type UploadResult = {
   fileName: string;
@@ -93,11 +94,9 @@ export default function FileUploadPage() {
   
   const [allMembers, setAllMembers] = useState<TeamMember[]>([]);
   useEffect(() => {
-    async function loadMembers() {
-        const members = await teamMembers();
-        setAllMembers(members.sort((a,b) => a.displayOrder - b.displayOrder));
-    }
-    loadMembers();
+    // This is now a client-side friendly import
+    const members = teamMembers.sort((a,b) => a.displayOrder - b.displayOrder);
+    setAllMembers(members);
   }, []);
 
   useEffect(() => {

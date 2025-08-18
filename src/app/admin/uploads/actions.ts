@@ -5,7 +5,7 @@ import { writeFile, readFile, stat, mkdir, unlink } from 'fs/promises';
 import { join } from 'path';
 import { revalidatePath } from 'next/cache';
 import { classifyImage } from '@/ai/flows/classify-image-flow';
-import { teamMembers } from '@/lib/team-data';
+import { teamMembers as clientTeamMembers } from '@/lib/team-data-client';
 import { blogPosts } from '@/lib/blog-data';
 
 // Helper function to check if a file/directory exists
@@ -129,11 +129,10 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     
     // --- AI-based Classification for general images ---
     const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
-    const allMembers = await teamMembers();
+    const allMembers = clientTeamMembers;
     const classification = await classifyImage({
       photoDataUri: dataUri,
-      teamMemberNames: allMembers.map(m => m.name),
-      prompt: prompt
+      prompt: prompt,
     });
 
     let finalFilename: string;

@@ -16,11 +16,11 @@ export interface TeamMember {
   launchDate?: string;
 }
 
-export const dataDirectory = path.join(process.cwd(), 'src', 'data');
+export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');
 
-export const teamCategories = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
 
-export const teamPositions: Record<typeof teamCategories[number], string[]> = {
+export const teamPositions: Record<TeamMember['category'], string[]> = {
     Leadership: ['President', 'Vice President'],
     'Regional Partner': ['Regional Partner'],
     Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],
@@ -31,20 +31,21 @@ export const teamPositions: Record<typeof teamCategories[number], string[]> = {
 let _teamMembersCache: TeamMember[] | null = null;
 
 export async function teamMembers(): Promise<TeamMember[]> {
+  // For development, always read from the file system. In production, use the cache.
   if (process.env.NODE_ENV === 'development' || !_teamMembersCache) {
-      const membersDir = path.join(dataDirectory, 'members');
-      const filenames = await fs.readdir(membersDir);
+      const filenames = await fs.readdir(dataDirectory);
       const membersData = await Promise.all(
           filenames.map(async (filename) => {
-              const filePath = path.join(membersDir, filename);
-              const fileContents = await fs.readFile(filePath, 'utf8');
               if (filename.endsWith('.json')) {
-                  return JSON.parse(fileContents);
+                const filePath = path.join(dataDirectory, filename);
+                const fileContents = await fs.readFile(filePath, 'utf8');
+                return JSON.parse(fileContents);
               }
               return null;
           })
       );
-      _teamMembersCache = membersData.filter(Boolean) as TeamMember[];
+      const validMembers = membersData.filter(Boolean) as TeamMember[];
+      _teamMembersCache = validMembers.sort((a, b) => a.displayOrder - b.displayOrder);
   }
   return _teamMembersCache;
 }

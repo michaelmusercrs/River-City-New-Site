@@ -2,7 +2,8 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { getTeamMemberBySlug, TeamMember, teamCategories, teamPositions } from '@/lib/team-data';
+import type { TeamMember } from '@/lib/team-data-client';
+import { teamCategories, teamPositions, getTeamMemberBySlug } from '@/lib/team-data-client';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -40,12 +41,10 @@ export default function EditProfileForm() {
   const [proofreadData, setProofreadData] = useState<ProofreadTextOutput | null>(null);
   
   useEffect(() => {
-    async function loadMember() {
-        const initialMember = await getTeamMemberBySlug(slug);
-        setMember(initialMember);
-        setInitialLoad(false);
-    }
-    loadMember();
+    // getTeamMemberBySlug is now safe for client-side use
+    const initialMember = getTeamMemberBySlug(slug);
+    setMember(initialMember);
+    setInitialLoad(false);
   }, [slug]);
   
   useEffect(() => {
