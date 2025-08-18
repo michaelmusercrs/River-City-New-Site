@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { CheckCircle, UploadCloud, XCircle, Loader2, User, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
-import { teamMembers } from '@/lib/team-data';
+import { teamMembers, TeamMember } from '@/lib/team-data';
 import { blogPosts } from '@/lib/blog-data';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -90,6 +90,15 @@ export default function FileUploadPage() {
   const [currentSlotImage, setCurrentSlotImage] = useState<string | null>(null);
 
   const formRef = useRef<HTMLFormElement>(null);
+  
+  const [allMembers, setAllMembers] = useState<TeamMember[]>([]);
+  useEffect(() => {
+    async function loadMembers() {
+        const members = await teamMembers();
+        setAllMembers(members.sort((a,b) => a.displayOrder - b.displayOrder));
+    }
+    loadMembers();
+  }, []);
 
   useEffect(() => {
     async function fetchImage(slug: string, setter: React.Dispatch<React.SetStateAction<string | null>>) {
@@ -205,7 +214,7 @@ export default function FileUploadPage() {
                   <Select value={selectedProfile} onValueChange={setSelectedProfile} name="teamMemberSlug">
                     <SelectTrigger id="profile-select"><SelectValue placeholder="Select a team member..." /></SelectTrigger>
                     <SelectContent>
-                      {teamMembers.sort((a,b) => a.displayOrder - b.displayOrder).map(member => (
+                      {allMembers.map(member => (
                         <SelectItem key={member.slug} value={member.slug}>{member.name}</SelectItem>
                       ))}
                     </SelectContent>

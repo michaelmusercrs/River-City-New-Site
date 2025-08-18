@@ -40,9 +40,12 @@ export default function EditProfileForm() {
   const [proofreadData, setProofreadData] = useState<ProofreadTextOutput | null>(null);
   
   useEffect(() => {
-    const initialMember = getTeamMemberBySlug(slug);
-    setMember(initialMember);
-    setInitialLoad(false);
+    async function loadMember() {
+        const initialMember = await getTeamMemberBySlug(slug);
+        setMember(initialMember);
+        setInitialLoad(false);
+    }
+    loadMember();
   }, [slug]);
   
   useEffect(() => {

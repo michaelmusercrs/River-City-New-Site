@@ -7,7 +7,6 @@ import { Pencil } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import fs from 'fs';
 import path from 'path';
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 
 function getProfileImage(slug: string): string | null {
@@ -21,8 +20,9 @@ function getProfileImage(slug: string): string | null {
   return null;
 }
 
-export default function ManageProfilesPage() {
-  const sortedMembers = [...teamMembers].sort((a,b) => a.displayOrder - b.displayOrder);
+export default async function ManageProfilesPage() {
+  const allMembers = await teamMembers();
+  const sortedMembers = [...allMembers].sort((a,b) => a.displayOrder - b.displayOrder);
 
   return (
     <div className="container mx-auto px-4 py-12">

@@ -70,13 +70,14 @@ async function generateQrCodeDataUrl(vCard: string) {
 
 
 export async function generateStaticParams() {
-  return teamMembers.map((member) => ({
+  const allMembers = await teamMembers();
+  return allMembers.map((member) => ({
     slug: member.slug,
   }));
 }
 
 export default async function TeamMemberPage({ params }: { params: { slug:string } }) {
-  const member = getTeamMemberBySlug(params.slug);
+  const member = await getTeamMemberBySlug(params.slug);
 
   if (!member) {
     notFound();
@@ -284,5 +285,3 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
     </div>
   );
 }
-
-    

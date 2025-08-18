@@ -5,7 +5,6 @@ import { teamMembers, teamCategories } from '@/lib/team-data';
 import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Globe } from 'lucide-react';
 
@@ -20,12 +19,13 @@ function getProfileImage(slug: string): string | null {
   return null;
 }
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const allMembers = await teamMembers();
   const memberImages = new Map(
-    teamMembers.map(member => [member.slug, getProfileImage(member.slug)])
+    allMembers.map(member => [member.slug, getProfileImage(member.slug)])
   );
 
-  const sortedMembers = [...teamMembers].sort((a, b) => a.displayOrder - b.displayOrder);
+  const sortedMembers = [...allMembers].sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
     <div className="container mx-auto px-4 py-16">

@@ -4,7 +4,8 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
-import { teamMembers, TeamMember } from '@/lib/team-data';
+import { teamMembers, TeamMember, dataDirectory } from '@/lib/team-data';
+
 
 export async function updateTeamMember(formData: FormData) {
   const slug = formData.get('slug') as string;
@@ -23,16 +24,14 @@ export async function updateTeamMember(formData: FormData) {
   }
 
   try {
-    const filePath = path.join(process.cwd(), 'src', 'lib', 'team-data.ts');
-    
-    const memberIndex = teamMembers.findIndex(m => m.slug === slug);
+    const allMembers = await teamMembers();
+    const memberIndex = allMembers.findIndex(m => m.slug === slug);
     if (memberIndex === -1) {
       return { success: false, message: 'Team member not found.' };
     }
 
-    const updatedTeamMembers = [...teamMembers];
-    const updatedMember: TeamMember = {
-      ...updatedTeamMembers[memberIndex],
+    const updatedMemberData: TeamMember = {
+      ...allMembers[memberIndex],
       name,
       category,
       position,
@@ -44,49 +43,15 @@ export async function updateTeamMember(formData: FormData) {
       region: category === 'Regional Partner' ? region : undefined,
       launchDate: category === 'Regional Partner' ? launchDate : undefined,
     };
-    updatedTeamMembers[memberIndex] = updatedMember;
-
-    const fileContent = `
-export interface TeamMember {
-  slug: string;
-  name: string;
-  category: 'Leadership' | 'Regional Partner' | 'Office' | 'Production';
-  position: string;
-  phone: string;
-  email: string;
-  altEmail: string;
-  displayOrder: number;
-  bio: string;
-  region?: string;
-  launchDate?: string;
-}
-
-export const teamCategories = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
-
-export const teamPositions: Record<typeof teamCategories[number], string[]> = {
-    Leadership: ['Owner'],
-    'Regional Partner': ['Founding Partner'],
-    Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service'],
-    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist']
-};
+    
+    const filePath = path.join(dataDirectory, `${slug}.json`);
+    await fs.writeFile(filePath, JSON.stringify(updatedMemberData, null, 2), 'utf-8');
 
 
-export const teamMembers: TeamMember[] = ${JSON.stringify(updatedTeamMembers, null, 2)};
+    revalidatePath('/admin/profiles', 'layout');
+    revalidatePath('/team', 'layout');
+    revalidatePath(`/team/${slug}`, 'layout');
 
-
-export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
-  return teamMembers.find((member) => member.slug === slug);
-}
-
-// Legacy role mapping for backward compatibility if needed elsewhere
-export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector', 'Quality Control', 'Regional Partner'];
-    `.trim();
-
-    await fs.writeFile(filePath, fileContent, 'utf-8');
-
-    revalidatePath('/admin/profiles');
-    revalidatePath('/team');
-    revalidatePath(`/team/${slug}`);
 
     return { success: true, message: 'Profile updated successfully.' };
 

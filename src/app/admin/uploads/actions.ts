@@ -129,9 +129,10 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     
     // --- AI-based Classification for general images ---
     const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
+    const allMembers = await teamMembers();
     const classification = await classifyImage({
       photoDataUri: dataUri,
-      teamMemberNames: teamMembers.map(m => m.name),
+      teamMemberNames: allMembers.map(m => m.name),
       prompt: prompt
     });
 
