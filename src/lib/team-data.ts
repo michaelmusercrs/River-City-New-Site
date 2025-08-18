@@ -14,6 +14,7 @@ export interface TeamMember {
   bio: string;
   region?: string;
   launchDate?: string;
+  gameUrl?: string; // To hold the link to the game
 }
 
 export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');

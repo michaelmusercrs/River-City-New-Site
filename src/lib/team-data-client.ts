@@ -21,6 +21,8 @@ import tae from '@/data/members/tae.json';
 import tia from '@/data/members/tia.json';
 import travis from '@/data/members/travis.json';
 
+export { type TeamMember };
+
 export const teamMembers: TeamMember[] = [
   aaronB,
   aaron,
@@ -39,7 +41,8 @@ export const teamMembers: TeamMember[] = [
   tae,
   tia,
   travis,
-];
+].map(member => member as TeamMember);
+
 
 export const teamCategories: readonly TeamMember['category'][] = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
 

@@ -1,3 +1,4 @@
+
 {
   "slug": "greg",
   "name": "Greg",
@@ -7,5 +8,6 @@
   "email": "greg@RiverCityRoofingSolutions.com",
   "altEmail": "greg@rcrsal.com",
   "displayOrder": 15,
-  "bio": "As a Sales Inspector, Greg is one of the friendly faces you'll meet when you schedule a free inspection. He brings a positive attitude and a keen eye for detail to every property he visits. He's passionate about helping homeowners find the best solutions for their roofing needs, whether it's a minor repair or a full replacement. His favorite shingle is the IKO Dynasty in a stunning Pacific Rim color, a testament to his great taste. Greg loves the family atmosphere at River City Roofing Solutions, where everyone supports each other to provide the best service possible. In his free time, Greg is a true competitor. He's an avid golfer and a skilled \"Shingle Slayer.\""
+  "gameUrl": "/game/greg-game",
+  "bio": "As a Sales Inspector, Greg is one of the friendly faces you'll meet when you schedule a free inspection. He brings a positive attitude and a keen eye for detail to every property he visits. He's passionate about helping homeowners find the best solutions for their roofing needs, whether it's a minor repair or a full replacement. His favorite shingle is the IKO Dynasty in a stunning Pacific Rim color, a testament to his great taste. Greg loves the family atmosphere at River City Roofing Solutions, where everyone supports each other to provide the best service possible."
 }

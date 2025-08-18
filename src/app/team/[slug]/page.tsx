@@ -1,13 +1,12 @@
 
-import { teamMembers, getTeamMemberBySlug } from '@/lib/team-data';
-import { notFound } from 'next/navigation';
-import { Phone, Mail, ArrowLeft, QrCode, Warehouse, Globe, Award, Gamepad2 } from 'lucide-react';
+'use client';
+
+import { getTeamMemberBySlug } from '@/lib/team-data-client';
+import { Phone, Mail, ArrowLeft, QrCode, Globe, Award, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import fs from 'fs';
-import path from 'path';
 import Image from 'next/image';
 import QRCode from 'qrcode';
 import {
@@ -21,19 +20,9 @@ import {
 import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
 import { Badge } from '@/components/ui/badge';
-import { headers } from 'next/headers';
+import type { TeamMember } from '@/lib/team-data-client';
+import { useEffect, useState } from 'react';
 
-
-function getProfileImage(slug: string): string | null {
-  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-  for (const ext of extensions) {
-    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${slug}.${ext}`);
-    if (fs.existsSync(imagePath)) {
-      return `/uploads/${slug}.${ext}`;
-    }
-  }
-  return null;
-}
 
 async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
     const nameParts = name.split(' ');
@@ -69,95 +58,79 @@ async function generateQrCodeDataUrl(vCard: string) {
 }
 
 
-export async function generateStaticParams() {
-  const allMembers = await teamMembers();
-  return allMembers.map((member) => ({
-    slug: member.slug,
-  }));
-}
-
-export default async function TeamMemberPage({ params }: { params: { slug:string } }) {
-  const member = await getTeamMemberBySlug(params.slug);
-
-  if (!member) {
-    notFound();
-  }
+export default function TeamMemberPage({ params }: { params: { slug:string } }) {
+  const [member, setMember] = useState<TeamMember | undefined>(undefined);
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
+  const [memberReviews, setMemberReviews] = useState(reviews.filter(r => r.teamMemberSlugs?.includes(params.slug)));
+  const [clickCount, setClickCount] = useState(0);
+  const [showGame, setShowGame] = useState(false);
   
-  const headersList = headers();
-  const host = headersList.get('host') || 'localhost:3000';
-  const protocol = host.startsWith('localhost') ? 'http' : 'https';
-  const profileUrl = `${protocol}://${host}/team/${member.slug}`;
+  useEffect(() => {
+    const fetchMemberData = async () => {
+      const memberData = getTeamMemberBySlug(params.slug);
+      if (memberData) {
+        setMember(memberData);
 
-  const profileImage = getProfileImage(member.slug);
-  const vCardData = await generateVCard(member.name, member.position, member.altEmail, profileUrl, profileUrl);
-  const qrCodeDataUrl = await generateQrCodeDataUrl(vCardData);
-  const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(member.slug));
+        const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+        let foundImage: string | null = null;
+        for (const ext of extensions) {
+            const imagePath = `/uploads/${memberData.slug}.${ext}`;
+            try {
+                const res = await fetch(imagePath, { method: 'HEAD' });
+                if (res.ok) {
+                    foundImage = imagePath;
+                    break;
+                }
+            } catch (e) { /* ignore */ }
+        }
+        setProfileImage(foundImage);
 
-  const isBrendon = member.slug === 'brendon';
-  const isRick = member.slug === 'rick';
-  const isChris = member.slug === 'chris-muse';
-  const isGreg = member.slug === 'greg';
-  const isHunter = member.slug === 'hunter';
-  const isSara = member.slug === 'sara-hill';
+        const host = window.location.host;
+        const protocol = window.location.protocol;
+        const profileUrl = `${protocol}//${host}/team/${memberData.slug}`;
+        const vCardData = await generateVCard(memberData.name, memberData.position, memberData.altEmail, profileUrl, profileUrl);
+        const qrUrl = await generateQrCodeDataUrl(vCardData);
+        setQrCodeDataUrl(qrUrl);
+      }
+    };
+    fetchMemberData();
+  }, [params.slug]);
 
-  const BrendonTruckGame = () => (
-    <div className="mt-6">
-      <Link href="/game/brendon-game" target="_blank" title="Play a Game!">
-        <Image
-          src="https://placehold.co/400x250.png"
-          alt="Brendon's black Dodge Ram"
-          width={400}
-          height={250}
-          className="rounded-lg shadow-lg object-cover w-full h-full cursor-pointer hover:scale-105 transition-transform"
-          data-ai-hint="black truck"
-        />
-      </Link>
-    </div>
-  );
 
-  const RickSupplyGame = () => (
-    <div className="mt-6">
-      <Link href="/game/rick-game" target="_blank" title="Play Roofing Supply Empire!">
-        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
+  const handleNameClick = () => {
+    const newClickCount = clickCount + 1;
+    setClickCount(newClickCount);
+    if (newClickCount >= 5) {
+      setShowGame(true);
+    }
+  };
+  
+  if (!member) {
+    return (
+      <div className="container mx-auto px-4 py-16">
+        <Button asChild variant="ghost" className="mb-8">
+            <Link href="/team">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Team
+            </Link>
+        </Button>
+        <div>Loading profile...</div>
+      </div>
+    );
+  }
+
+  const GameComponent = () => (
+     <div className="mt-6">
+      <Link href={member.gameUrl!} target="_blank" title="Play a Game!">
+        <Card className="bg-primary/10 border-primary/50 hover:bg-primary/20 transition-all cursor-pointer animate-in fade-in zoom-in-95">
             <CardHeader className="flex-row items-center gap-4">
-                <Warehouse className="h-10 w-10 text-primary" />
+                <Sparkles className="h-10 w-10 text-primary" />
                 <div>
-                    <h3 className="font-headline text-xl font-bold">Supply Chain Guru</h3>
-                    <p className="text-muted-foreground text-sm">Think you can manage the inventory? Click to play!</p>
+                    <h3 className="font-headline text-xl font-bold text-primary">Secret Unlocked!</h3>
+                    <p className="text-muted-foreground text-sm">You found a secret game. Click here to play!</p>
                 </div>
             </CardHeader>
-        </Card>
-      </Link>
-    </div>
-  );
-
-  const GregShingleGame = () => (
-    <div className="mt-6">
-      <Link href="/game/greg-game" target="_blank" title="Play Shingle Slayer!">
-        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
-          <CardHeader className="flex-row items-center gap-4">
-            <Gamepad2 className="h-10 w-10 text-primary" />
-            <div>
-              <h3 className="font-headline text-xl font-bold">Shingle Slayer</h3>
-              <p className="text-muted-foreground text-sm">Ready for a challenge? Click to play!</p>
-            </div>
-          </CardHeader>
-        </Card>
-      </Link>
-    </div>
-  );
-
-  const HunterRoofSweepGame = () => (
-    <div className="mt-6">
-      <Link href="/game/hunter-game" target="_blank" title="Play Roof Sweep!">
-        <Card className="bg-muted hover:border-primary/50 transition-all cursor-pointer">
-          <CardHeader className="flex-row items-center gap-4">
-            <Gamepad2 className="h-10 w-10 text-primary" />
-            <div>
-              <h3 className="font-headline text-xl font-bold">Roof Sweep</h3>
-              <p className="text-muted-foreground text-sm">Think you can clear the roof? Click to play!</p>
-            </div>
-          </CardHeader>
         </Card>
       </Link>
     </div>
@@ -184,15 +157,13 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                           )}
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
-                      <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
+                      <h1 className="font-headline text-4xl font-bold cursor-pointer" onClick={handleNameClick} title="What could happen?">{member.name}</h1>
                       <p className="text-primary font-semibold text-xl mt-1">{member.position}</p>
-                       {isChris ? (
-                            <Link href="/game/chris-game" target="_blank" title="Play Franchise Empire!">
-                                <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3 hover:bg-primary/20 transition-colors cursor-pointer">
-                                    <Award className="h-4 w-4" />
-                                    {member.category}
-                                </Badge>
-                            </Link>
+                       {member.gameUrl ? (
+                             <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3 hover:bg-primary/20 transition-colors cursor-pointer" onClick={handleNameClick}>
+                                <Award className="h-4 w-4" />
+                                {member.category}
+                            </Badge>
                        ) : member.category === 'Regional Partner' && member.region ? (
                              <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3">
                                 <Globe className="h-4 w-4" />
@@ -250,7 +221,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                  {member.bio.split('\n').map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                 ))}
-                 {isSara && (
+                 {member.slug === 'sara-hill' && (
                      <p>
                       She is also the proud owner of the office mascot,{' '}
                       <Link href="/team/chipper" className="text-primary hover:underline">
@@ -261,10 +232,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                  )}
               </div>
               
-              {isBrendon && <BrendonTruckGame />}
-              {isHunter && <HunterRoofSweepGame />}
-              {isRick && <RickSupplyGame />}
-              {isGreg && <GregShingleGame />}
+              {showGame && member.gameUrl && <GameComponent />}
           </div>
         </div>
       </div>
@@ -281,7 +249,8 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
             </div>
         </section>
       )}
-
     </div>
   );
 }
+
+    
