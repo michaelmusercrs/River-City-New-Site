@@ -103,6 +103,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
   const isRudy = member.slug === 'rudy';
   const isRick = member.slug === 'rick';
   const isChris = member.slug === 'chris-muse';
+  const isMichael = member.slug === 'michael-muse';
   const isGreg = member.slug === 'greg';
   const isBart = member.slug === 'bart';
   const isDestin = member.slug === 'destin';
@@ -277,6 +278,18 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                     </p>
                     <p>
                       Outside of work, Chris is an avid golfer and enjoys watching Alabama football on Saturdays and cheering on the Atlanta Braves. He is very involved in youth basketball, coaching and managing the very successful "River City Net Reepers" girls youth squad. Above all, he enjoys helping homeowners and takes great pride in watching the River City team grow and succeed.
+                    </p>
+                  </>
+                ) : isMichael ? (
+                   <>
+                    <p>
+                      Michael is a proud family man with two sons, Michael Jr. and Boston, and two wonderful grandkids, Skis and Wrenly. He was actively involved in his sons' lives growing up, coaching their football teams when they were young.
+                    </p>
+                    <p>
+                      Like his brother Chris, Michael has a deep and comprehensive background in the roofing industry. He has mastered every step of the process, from hands-on installation to sales and project management. His favorite shingle is the IKO Nordic in Granite Black, a testament to his appreciation for top-tier durability and style.
+                    </p>
+                    <p>
+                      Having helped thousands of homeowners replace their roofs, Michael finds immense satisfaction in seeing the River City team assist homeowners with their needs. He is passionate about helping his team continuously improve and deliver the best possible service.
                     </p>
                   </>
                 ) : isBrendon ? (
