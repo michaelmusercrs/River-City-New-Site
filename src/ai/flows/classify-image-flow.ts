@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   Your goal is to determine the type of image provided. The possible types are: 'logo', 'team-profile', 'qr-code', or 'general'.
 
   - 'logo': The image is a company logo. It might contain text or graphics, but it's not a photograph of a person or a scene.
-  - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is.
+  - 'team-profile': The image is a headshot or portrait of a person. It is clearly a profile picture. If you classify it as 'team-profile', you MUST identify which team member from the list it is. If you are certain it is a profile photo but cannot match the name, do not provide a name.
   - 'qr-code': The image is a QR code, which is a square matrix of black and white pixels.
   - 'general': The image is a photograph of a scene, object, or project, like a house, a roof, or construction work. It is not a logo, a QR code, or a clear profile picture of a single person.
 
