@@ -54,9 +54,9 @@ export default function TeamPage() {
                         <CardContent className="pt-6 flex flex-col items-center flex-grow">
                           <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary/50">
                              {profileImage ? (
-                                <Image src={profileImage} alt={member.name} width={128} height={128} className="object-cover" />
+                                <AvatarImage src={profileImage} alt={member.name} className="object-cover" />
                               ) : (
-                                <Image src="https://placehold.co/128x128.png" alt={member.name} width={128} height={128} className="object-cover" />
+                                <AvatarImage src="https://placehold.co/128x128.png" alt={member.name} className="object-cover" />
                               )}
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>

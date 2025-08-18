@@ -185,9 +185,9 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                   <CardContent className="pt-6 flex flex-col items-center text-center">
                       <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
                           {profileImage ? (
-                            <Image src={profileImage} alt={member.name} width={192} height={192} className="object-cover" />
+                            <AvatarImage src={profileImage} alt={member.name} className="object-cover" />
                           ) : (
-                            <Image src="https://placehold.co/192x192.png" alt={member.name} width={192} height={192} className="object-cover" />
+                            <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
                           )}
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>

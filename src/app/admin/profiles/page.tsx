@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { teamMembers } from '@/lib/team-data';
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import fs from 'fs';
 import path from 'path';
 import Image from 'next/image';
@@ -57,7 +57,7 @@ export default function ManageProfilesPage() {
                       <td className="p-4">
                         <div className="flex items-center gap-4">
                           <Avatar>
-                            {profileImage && <Image src={profileImage} alt={member.name} width={40} height={40} className="object-cover rounded-full" />}
+                            {profileImage && <AvatarImage src={profileImage} alt={member.name} className="object-cover" />}
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <span>{member.name}</span>
