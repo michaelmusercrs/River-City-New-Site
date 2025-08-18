@@ -26,7 +26,7 @@ export async function proofreadText(input: ProofreadTextInput): Promise<Proofrea
 
 const prompt = ai.definePrompt({
   name: 'proofreadTextPrompt',
-  input: {schema: ProofreadTextInputSchema},
+  input: {schema: z.object({input: ProofreadTextInputSchema})},
   output: {schema: ProofreadTextOutputSchema},
   prompt: `You are an expert editor and copywriter. Your task is to proofread the following text, which is a team member's biography for a company website.
 
@@ -47,9 +47,8 @@ const proofreadTextFlow = ai.defineFlow(
     outputSchema: ProofreadTextOutputSchema,
   },
   async (input) => {
-    // The 'any' cast is a temporary workaround for a type mismatch in the Genkit library.
-    // The prompt expects an object with an 'input' property, but the flow provides a string.
-    const {output} = await prompt(input as any);
+    // The prompt expects an object with an 'input' property.
+    const {output} = await prompt({input});
     if (!output) {
       throw new Error("Proofreading failed to produce an output.");
     }
