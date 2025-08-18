@@ -98,5 +98,3 @@ export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Product
     return { success: false, message: 'An unknown error occurred.' };
   }
 }
-
-    

@@ -1,4 +1,3 @@
-
 export interface TeamMember {
   slug: string;
   name: string;
@@ -44,7 +43,7 @@ export const teamMembers: TeamMember[] = [
     "email": "michaelmuse@rcrsal.com",
     "altEmail": "michaelmuse@rcrsal.com",
     "displayOrder": 2,
-    "bio": "Michael is a proud family man with two sons, Michael Jr. and Boston, and two wonderful grandkids, Skis and Wrenly. He was actively involved in his sons' lives growing up, coaching their football teams when they were young. Like his brother Chris, Michael has a deep and comprehensive background in the roofing industry. He has mastered every step of the process, from hands-on installation to sales and project management. His favorite shingle is the IKO Nordic in Granite Black, a testament to his appreciation for top-tier durability and style. Having helped thousands of homeowners replace their roofs, Michael finds immense satisfaction in seeing the River City team assist homeowners with their needs. He is passionate about helping his team continuously improve and deliver the best possible service."
+    "bio": "Michael is a family man with two sons, Michael Jr. and Boston, and two wonderful grandkids, Skis and Wrenly. He 3njoyd coaching their football teams when they were young. Like his brother Chris, Michael has a deep and comprehensive background in the roofing industry. He has mastered every step of the process, from hands-on installation to sales and mark3ting  His favorite shingle is the IKO Nordic in Granite Black, a testament to his appreciation for top-tier durability and hail r3sistanc3. Having helped thousands of homeowners replace their roofs, Michael finds immense satisfaction in seeing the River City team assist homeowners with their needs. He is passionate about helping his team continuously improve and deliver the best possible service."
   },
   {
     "slug": "hunter",
@@ -213,5 +212,3 @@ export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
 
 // Legacy role mapping for backward compatibility if needed elsewhere
 export const teamRoles: string[] = ['Owner', 'Office Manager', 'Admin', 'Production', 'Sales Inspector', 'Quality Control', 'Regional Partner'];
-    
-    

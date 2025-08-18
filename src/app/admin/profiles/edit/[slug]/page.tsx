@@ -12,6 +12,19 @@ import { useToast } from '@/hooks/use-toast';
 import { updateTeamMember } from '../../actions';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { proofreadText, ProofreadTextOutput } from '@/ai/flows/proofread-text-flow';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import { Loader2, Sparkles } from 'lucide-react';
+import { DiffEditor } from '@monaco-editor/react';
 
 export default function EditProfileForm() {
   const router = useRouter();
@@ -21,8 +34,10 @@ export default function EditProfileForm() {
   
   const [member, setMember] = useState<TeamMember | undefined>(undefined);
   const [loading, setLoading] = useState(false);
+  const [isProofreading, setIsProofreading] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
   const [availablePositions, setAvailablePositions] = useState<string[]>([]);
+  const [proofreadData, setProofreadData] = useState<ProofreadTextOutput | null>(null);
   
   useEffect(() => {
     const initialMember = getTeamMemberBySlug(slug);
@@ -36,12 +51,9 @@ export default function EditProfileForm() {
       }
   }, [member?.category]);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleFinalSubmit = async (formData: FormData) => {
     setLoading(true);
-
     try {
-      const formData = new FormData(event.currentTarget);
       const result = await updateTeamMember(formData);
 
       if (result.success) {
@@ -65,8 +77,49 @@ export default function EditProfileForm() {
       });
     } finally {
       setLoading(false);
+      setProofreadData(null);
     }
-  };
+  }
+
+  const handleProofread = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!member?.bio) return;
+
+    setIsProofreading(true);
+    try {
+      const result = await proofreadText(member.bio);
+      setProofreadData(result);
+    } catch (e) {
+      toast({
+        variant: 'destructive',
+        title: 'AI Proofread Failed',
+        description: 'Could not get AI suggestions. You can still save your changes.',
+      });
+      // If AI fails, we can just proceed to save.
+      const formData = new FormData(event.currentTarget);
+      handleFinalSubmit(formData);
+    } finally {
+      setIsProofreading(false);
+    }
+  }
+
+  const handleAcceptSuggestion = () => {
+    if (proofreadData && member) {
+      const updatedMember = {...member, bio: proofreadData.correctedText};
+      setMember(updatedMember);
+      
+      const form = document.getElementById('profile-form') as HTMLFormElement;
+      const formData = new FormData(form);
+      formData.set('bio', proofreadData.correctedText);
+      handleFinalSubmit(formData);
+    }
+  }
+  
+  const handleRejectSuggestion = () => {
+    const form = document.getElementById('profile-form') as HTMLFormElement;
+    const formData = new FormData(form);
+    handleFinalSubmit(formData);
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -103,7 +156,7 @@ export default function EditProfileForm() {
           <CardDescription>Update the details and biography for this team member.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form id="profile-form" onSubmit={handleProofread} className="space-y-6">
             <input type="hidden" name="slug" value={member.slug} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -175,15 +228,45 @@ export default function EditProfileForm() {
 
             <div className="flex justify-end gap-4">
                 <Button variant="outline" type="button" onClick={() => router.back()}>Cancel</Button>
-                <Button type="submit" disabled={loading}>
+                <Button type="submit" disabled={loading || isProofreading}>
+                    {isProofreading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {loading ? 'Saving...' : 'Save Changes'}
                 </Button>
             </div>
           </form>
         </CardContent>
       </Card>
+      
+      {proofreadData && (
+         <AlertDialog open={!!proofreadData} onOpenChange={(open) => !open && setProofreadData(null)}>
+          <AlertDialogContent className="max-w-4xl">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary"/> AI Proofreading Suggestions</AlertDialogTitle>
+              <AlertDialogDescription>
+                We've reviewed the bio for grammar, spelling, and clarity. Here are our suggestions.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="mt-4 border rounded-lg overflow-hidden">
+                <DiffEditor
+                    height="40vh"
+                    language="markdown"
+                    original={member.bio}
+                    modified={proofreadData.correctedText}
+                    theme="vs-dark"
+                    options={{ readOnly: true, renderSideBySide: true, wordWrap: 'on' }}
+                />
+            </div>
+            <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+                <h4 className="font-semibold mb-2">Summary of Changes:</h4>
+                <p className="text-sm text-muted-foreground">{proofreadData.explanation}</p>
+            </div>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={handleRejectSuggestion}>Keep Original & Save</AlertDialogCancel>
+              <AlertDialogAction onClick={handleAcceptSuggestion}>Accept & Save</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </div>
   );
 }
-
-    
