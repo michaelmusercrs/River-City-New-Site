@@ -267,6 +267,18 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       . This connection to the community reinforces our company's identity as a trusted, local business.
                     </p>
                   </>
+                ) : isChris ? (
+                  <>
+                    <p>
+                      Chris is a dedicated family man with a son, Brendon (who is also on the team), and two daughters, Katie Bell and Elizabeth. He has a long and deep history in construction, having worked every role from framing to roofing. His hands-on experience includes installing roofs, leading crews, sales, and project management.
+                    </p>
+                    <p>
+                      This comprehensive background gives him a unique understanding of the entire roofing process. Having personally handled thousands of insurance claims, he's an expert at navigating the system to ensure homeowners get the coverage they deserve. His favorite shingle is the IKO Royal Estate in Shadow Slate, a choice that reflects his eye for quality and durability.
+                    </p>
+                    <p>
+                      Outside of work, Chris is an avid golfer and enjoys watching Alabama football on Saturdays and cheering on the Atlanta Braves. Above all, he enjoys helping homeowners and takes great pride in watching the River City team grow and succeed.
+                    </p>
+                  </>
                 ) : isBrendon ? (
                   <>
                     <p>
