@@ -276,7 +276,7 @@ export default async function TeamMemberPage({ params }: { params: { slug:string
                       This comprehensive background gives him a unique understanding of the entire roofing process. Having personally handled thousands of insurance claims, he's an expert at navigating the system to ensure homeowners get the coverage they deserve. His favorite shingle is the IKO Royal Estate in Shadow Slate, a choice that reflects his eye for quality and durability.
                     </p>
                     <p>
-                      Outside of work, Chris is an avid golfer and enjoys watching Alabama football on Saturdays and cheering on the Atlanta Braves. Above all, he enjoys helping homeowners and takes great pride in watching the River City team grow and succeed.
+                      Outside of work, Chris is an avid golfer and enjoys watching Alabama football on Saturdays and cheering on the Atlanta Braves. He is very involved in youth basketball, coaching and managing the very successful "River City Net Reepers" girls youth squad. Above all, he enjoys helping homeowners and takes great pride in watching the River City team grow and succeed.
                     </p>
                   </>
                 ) : isBrendon ? (
