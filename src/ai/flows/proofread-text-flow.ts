@@ -47,7 +47,9 @@ const proofreadTextFlow = ai.defineFlow(
     outputSchema: ProofreadTextOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input);
+    // The 'any' cast is a temporary workaround for a type mismatch in the Genkit library.
+    // The prompt expects an object with an 'input' property, but the flow provides a string.
+    const {output} = await prompt(input as any);
     if (!output) {
       throw new Error("Proofreading failed to produce an output.");
     }
