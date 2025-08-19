@@ -1,7 +1,7 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { teamMembers } from '@/lib/team-data';
+import { teamMembers as getAllTeamMembers } from '@/lib/team-data';
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -21,7 +21,7 @@ function getProfileImage(slug: string): string | null {
 }
 
 export default async function ManageProfilesPage() {
-  const allMembers = await teamMembers();
+  const allMembers = await getAllTeamMembers();
   const sortedMembers = [...allMembers].sort((a,b) => a.displayOrder - b.displayOrder);
 
   return (
@@ -63,7 +63,7 @@ export default async function ManageProfilesPage() {
                           <span>{member.name}</span>
                         </div>
                       </td>
-                      <td className="p-4"><Badge variant="outline">{member.category}</Badge></td>
+                      <td className="p-4"><Badge variant={member.category === 'In Loving Memory' ? 'destructive' : 'outline'}>{member.category}</Badge></td>
                       <td className="p-4 text-muted-foreground">{member.position}</td>
                       <td className="p-4 text-right">
                         <Button asChild variant="outline" size="sm">

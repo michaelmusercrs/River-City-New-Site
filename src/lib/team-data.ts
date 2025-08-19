@@ -10,7 +10,7 @@ export interface ProjectPhoto {
 export interface TeamMember {
   slug: string;
   name: string;
-  category: 'Leadership' | 'Regional Partner' | 'Office' | 'Production';
+  category: 'In Loving Memory' | 'Leadership' | 'Regional Partner' | 'Office' | 'Production';
   position: string;
   phone: string;
   email: string;
@@ -27,9 +27,10 @@ export interface TeamMember {
 
 export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');
 
-export const teamCategories: readonly TeamMember['category'][] = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Regional Partner', 'Office', 'Production'] as const;
 
 export const teamPositions: Record<TeamMember['category'], string[]> = {
+    'In Loving Memory': ['The Heart of the Family'],
     Leadership: ['President', 'Vice President'],
     'Regional Partner': ['Regional Partner'],
     Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],

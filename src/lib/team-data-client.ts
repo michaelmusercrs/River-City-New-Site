@@ -9,6 +9,7 @@ import bart from '@/data/members/bart.json';
 import boston from '@/data/members/boston.json';
 import brendon from '@/data/members/brendon.json';
 import chrisMuse from '@/data/members/chris-muse.json';
+import dannyRayMuse from '@/data/members/danny-ray-muse.json';
 import destin from '@/data/members/destin.json';
 import greg from '@/data/members/greg.json';
 import hunter from '@/data/members/hunter.json';
@@ -30,6 +31,7 @@ export const teamMembers: TeamMember[] = [
   boston,
   brendon,
   chrisMuse,
+  dannyRayMuse,
   destin,
   greg,
   hunter,
@@ -44,9 +46,10 @@ export const teamMembers: TeamMember[] = [
 ].map(member => member as TeamMember);
 
 
-export const teamCategories: readonly TeamMember['category'][] = ['Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Regional Partner', 'Office', 'Production'] as const;
 
 export const teamPositions: Record<TeamMember['category'], string[]> = {
+    'In Loving Memory': ['The Heart of the Family'],
     Leadership: ['President', 'Vice President'],
     'Regional Partner': ['Regional Partner'],
     Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],

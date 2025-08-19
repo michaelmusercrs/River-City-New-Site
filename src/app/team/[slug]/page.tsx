@@ -86,12 +86,14 @@ export default function TeamMemberPage({ params }: { params: { slug:string } }) 
         }
         setProfileImage(foundImage);
 
-        const host = window.location.host;
-        const protocol = window.location.protocol;
-        const profileUrl = `${protocol}//${host}/team/${memberData.slug}`;
-        const vCardData = await generateVCard(memberData.name, memberData.position, memberData.altEmail, profileUrl, profileUrl);
-        const qrUrl = await generateQrCodeDataUrl(vCardData);
-        setQrCodeDataUrl(qrUrl);
+        if (memberData.phone && memberData.altEmail) {
+            const host = window.location.host;
+            const protocol = window.location.protocol;
+            const profileUrl = `${protocol}//${host}/team/${memberData.slug}`;
+            const vCardData = await generateVCard(memberData.name, memberData.position, memberData.altEmail, profileUrl, profileUrl);
+            const qrUrl = await generateQrCodeDataUrl(vCardData);
+            setQrCodeDataUrl(qrUrl);
+        }
       }
     };
     fetchMemberData();
@@ -169,26 +171,34 @@ export default function TeamMemberPage({ params }: { params: { slug:string } }) 
                                 <Globe className="h-4 w-4" />
                                 {member.region} Partner (Launching {member.launchDate})
                             </Badge>
+                        ) : member.category !== 'In Loving Memory' ? (
+                            <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3">
+                                <Award className="h-4 w-4" />
+                                {member.category}
+                            </Badge>
                         ) : null}
                       
-                      <div className="mt-6 space-y-4 text-left w-full">
-                           <div className="flex items-center gap-4">
-                              <Mail className="h-5 w-5 text-muted-foreground" />
-                              <a href={`mailto:${member.altEmail}`} className="text-foreground hover:text-primary transition-colors">
-                                  {member.altEmail}
-                              </a>
-                          </div>
-                          <div className="flex items-center gap-4">
-                              <Phone className="h-5 w-5 text-muted-foreground" />
-                              <a href={`tel:${member.phone}`} className="text-foreground hover:text-primary transition-colors">
-                                  {member.phone}
-                              </a>
-                          </div>
-                      </div>
-
-                      <Button asChild size="lg" className="mt-8 w-full">
-                          <Link href="/contact">Contact {member.name.split(' ')[0]}</Link>
-                      </Button>
+                     {member.category !== 'In Loving Memory' && (
+                        <>
+                            <div className="mt-6 space-y-4 text-left w-full">
+                                <div className="flex items-center gap-4">
+                                    <Mail className="h-5 w-5 text-muted-foreground" />
+                                    <a href={`mailto:${member.altEmail}`} className="text-foreground hover:text-primary transition-colors">
+                                        {member.altEmail}
+                                    </a>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <Phone className="h-5 w-5 text-muted-foreground" />
+                                    <a href={`tel:${member.phone}`} className="text-foreground hover:text-primary transition-colors">
+                                        {member.phone}
+                                    </a>
+                                </div>
+                            </div>
+                            <Button asChild size="lg" className="mt-8 w-full">
+                                <Link href="/contact">Contact {member.name.split(' ')[0]}</Link>
+                            </Button>
+                        </>
+                      )}
                       
                       {qrCodeDataUrl && (
                           <Dialog>
@@ -252,5 +262,3 @@ export default function TeamMemberPage({ params }: { params: { slug:string } }) 
     </div>
   );
 }
-
-    
