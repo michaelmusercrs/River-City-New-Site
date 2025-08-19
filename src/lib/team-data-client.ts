@@ -21,6 +21,8 @@ import saraHill from '@/data/members/sara-hill.json';
 import tae from '@/data/members/tae.json';
 import tia from '@/data/members/tia.json';
 import travis from '@/data/members/travis.json';
+import donnieDotson from '@/data/members/donnie-dotson.json';
+import reggieJackson from '@/data/members/reggie-jackson.json';
 
 export type { TeamMember, ProjectPhoto };
 
@@ -43,17 +45,20 @@ export const teamMembers: TeamMember[] = [
   tae,
   tia,
   travis,
+  donnieDotson,
+  reggieJackson,
 ].map(member => member as TeamMember);
 
 
-export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Partners & Advisors', 'Regional Partner', 'Office', 'Production'] as const;
 
 export const teamPositions: Record<TeamMember['category'], string[]> = {
     'In Loving Memory': ['The Heart of the Family'],
     Leadership: ['President', 'Vice President'],
+    'Partners & Advisors': ['Strategic Advisor', 'Motivational Partner'],
     'Regional Partner': ['Regional Partner'],
     Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],
-    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist']
+    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist', 'Materials Manager']
 };
 
 export function getTeamMemberBySlug(slug: string): TeamMember | undefined {

@@ -10,13 +10,14 @@ export interface ProjectPhoto {
 export interface TeamMember {
   slug: string;
   name: string;
-  category: 'In Loving Memory' | 'Leadership' | 'Regional Partner' | 'Office' | 'Production';
+  category: 'In Loving Memory' | 'Leadership' | 'Regional Partner' | 'Office' | 'Production' | 'Partners & Advisors';
   position: string;
   phone: string;
   email: string;
   altEmail: string;
   displayOrder: number;
   bio: string;
+  tagline?: string;
   region?: string;
   launchDate?: string;
   gameUrl?: string;
@@ -27,14 +28,15 @@ export interface TeamMember {
 
 export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');
 
-export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Partners & Advisors', 'Regional Partner', 'Office', 'Production'] as const;
 
 export const teamPositions: Record<TeamMember['category'], string[]> = {
     'In Loving Memory': ['The Heart of the Family'],
     Leadership: ['President', 'Vice President'],
+    'Partners & Advisors': ['Strategic Advisor', 'Motivational Partner'],
     'Regional Partner': ['Regional Partner'],
     Office: ['Office Manager', 'Admin', 'Operations', 'Customer Service', 'Marketing Director'],
-    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist']
+    Production: ['Production Manager', 'Sales Inspector', 'Quality Control', 'Insurance Specialist', 'Materials Manager']
 };
 
 // A cache to prevent reading files on every request in a server environment.

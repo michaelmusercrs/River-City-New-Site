@@ -62,8 +62,9 @@ export default async function TeamPage() {
                           </Avatar>
                           <h3 className="font-headline text-2xl font-bold group-hover:text-primary transition-colors">{member.name}</h3>
                           <p className="text-primary font-semibold mb-2">{member.position}</p>
+                          {member.tagline && <p className="text-sm text-muted-foreground px-4 mb-2 flex-grow">{member.tagline}</p>}
                           {member.category === 'Regional Partner' && member.region && (
-                             <Badge variant="secondary" className="mt-2 flex items-center gap-2">
+                             <Badge variant="secondary" className="mt-auto flex items-center gap-2">
                                 <Globe className="h-3 w-3" />
                                 {member.region} - {member.launchDate}
                             </Badge>
