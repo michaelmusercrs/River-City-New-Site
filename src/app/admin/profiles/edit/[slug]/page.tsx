@@ -206,9 +206,11 @@ export default function EditProfileForm() {
       }
   }, [member?.category]);
 
-  const handleFinalSubmit = async (formData: FormData) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setLoading(true);
     try {
+      const formData = new FormData(event.currentTarget);
       const result = await updateTeamMember(formData);
 
       if (result.success) {
@@ -216,7 +218,8 @@ export default function EditProfileForm() {
           title: 'Success!',
           description: 'Team member profile has been updated.',
         });
-        // No redirect, stay on page
+        // Refetch after saving to get the possibly updated displayOrder
+        router.refresh(); 
       } else {
         toast({
           variant: 'destructive',
@@ -232,26 +235,21 @@ export default function EditProfileForm() {
       });
     } finally {
       setLoading(false);
-      setProofreadData(null);
-      // Manually re-fetch to get latest data after save
-      const updatedMember = getTeamMemberBySlug(slug);
-      setMember(updatedMember);
     }
   }
 
-  const handleProofread = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleProofreadClick = async () => {
     if (!member?.bio) {
-      handleFinalSubmit(new FormData(event.currentTarget));
+      toast({ variant: 'destructive', title: 'No Bio', description: 'There is no biography to proofread.' });
       return;
     };
 
     setIsProofreading(true);
+    setProofreadData(null);
     try {
       const result = await proofreadText(member.bio);
-      if (result.correctedText === member.bio) {
+      if (result.correctedText.trim() === member.bio.trim()) {
         toast({ title: 'No Changes Needed', description: 'The AI found no corrections to make.' });
-        handleFinalSubmit(new FormData(event.currentTarget));
       } else {
          setProofreadData(result);
       }
@@ -259,11 +257,8 @@ export default function EditProfileForm() {
       toast({
         variant: 'destructive',
         title: 'AI Proofread Failed',
-        description: 'Could not get AI suggestions. You can still save your changes.',
+        description: 'Could not get AI suggestions.',
       });
-      // If AI fails, we can just proceed to save.
-      const formData = new FormData(event.currentTarget);
-      handleFinalSubmit(formData);
     } finally {
       setIsProofreading(false);
     }
@@ -271,20 +266,14 @@ export default function EditProfileForm() {
 
   const handleAcceptSuggestion = () => {
     if (proofreadData && member) {
-      const updatedMember = {...member, bio: proofreadData.correctedText};
-      setMember(updatedMember);
-      
-      const form = document.getElementById('profile-form') as HTMLFormElement;
-      const formData = new FormData(form);
-      formData.set('bio', proofreadData.correctedText);
-      handleFinalSubmit(formData);
+      setMember({...member, bio: proofreadData.correctedText});
+      setProofreadData(null);
+      toast({ title: 'Suggestion Applied', description: 'Click "Save Changes" to finalize.' });
     }
   }
   
   const handleRejectSuggestion = () => {
-    const form = document.getElementById('profile-form') as HTMLFormElement;
-    const formData = new FormData(form);
-    handleFinalSubmit(formData);
+    setProofreadData(null);
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -315,7 +304,12 @@ export default function EditProfileForm() {
     const form = document.getElementById('profile-form') as HTMLFormElement;
     const formData = new FormData(form);
     formData.set('projectPhotos', JSON.stringify(photos));
-    handleFinalSubmit(formData);
+    // Immediately save this change
+    updateTeamMember(formData).then(result => {
+       if (!result.success) {
+          toast({ variant: 'destructive', title: 'Error', description: result.message });
+       }
+    });
   };
 
 
@@ -340,7 +334,7 @@ export default function EditProfileForm() {
               <CardDescription>Update the details and biography for this team member.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form id="profile-form" onSubmit={handleProofread} className="space-y-6">
+              <form id="profile-form" onSubmit={handleSubmit} className="space-y-6">
                 <input type="hidden" name="slug" value={member.slug} />
                 <input type="hidden" name="projectPhotos" value={JSON.stringify(member.projectPhotos || [])} />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -400,7 +394,13 @@ export default function EditProfileForm() {
                 </div>
                 
                 <div className="space-y-2">
-                    <Label htmlFor="bio">Biography</Label>
+                    <div className="flex justify-between items-center">
+                        <Label htmlFor="bio">Biography</Label>
+                        <Button variant="outline" size="sm" type="button" onClick={handleProofreadClick} disabled={isProofreading || !member.bio}>
+                            {isProofreading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                            Proofread with AI
+                        </Button>
+                    </div>
                     <Textarea
                         id="bio"
                         name="bio"
@@ -411,8 +411,7 @@ export default function EditProfileForm() {
                 </div>
 
                 <div className="flex justify-end gap-4">
-                    <Button type="submit" disabled={loading || isProofreading}>
-                        {isProofreading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    <Button type="submit" disabled={loading}>
                         {loading ? 'Saving...' : 'Save Changes'}
                     </Button>
                 </div>
@@ -453,8 +452,8 @@ export default function EditProfileForm() {
                 <p className="text-sm text-muted-foreground">{proofreadData.explanation}</p>
             </div>
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={handleRejectSuggestion}>Keep Original & Save</AlertDialogCancel>
-              <AlertDialogAction onClick={handleAcceptSuggestion}>Accept & Save</AlertDialogAction>
+              <Button variant="outline" onClick={handleRejectSuggestion}>Discard</Button>
+              <Button onClick={handleAcceptSuggestion}>Accept Suggestion</Button>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

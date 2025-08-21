@@ -4,7 +4,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
-import { TeamMember, dataDirectory } from '@/lib/team-data';
+import { TeamMember, dataDirectory, teamMembers as getAllTeamMembers } from '@/lib/team-data';
 import { stat, unlink } from 'fs/promises';
 
 // Helper function to check if a file exists
@@ -16,6 +16,48 @@ async function pathExists(path: string) {
     return false;
   }
 }
+
+async function updateTeamMemberDisplayOrder(updatedMember: TeamMember, allMembers: TeamMember[]) {
+  const { slug, displayOrder } = updatedMember;
+  let newOrder = displayOrder;
+
+  // Clamp the display order to be within the valid range (1 to member count)
+  if (newOrder < 1) newOrder = 1;
+  if (newOrder > allMembers.length) newOrder = allMembers.length;
+  updatedMember.displayOrder = newOrder;
+
+  const otherMembers = allMembers.filter(m => m.slug !== slug);
+  const originalMember = allMembers.find(m => m.slug === slug);
+  const originalOrder = originalMember ? originalMember.displayOrder : -1;
+
+  if (newOrder === originalOrder) {
+    // No change in order, just write the updated file
+    const filePath = path.join(dataDirectory, `${slug}.json`);
+    await fs.writeFile(filePath, JSON.stringify(updatedMember, null, 2), 'utf-8');
+    return; // Early exit
+  }
+
+  // Remove the member being updated to re-insert it later
+  const sortedOthers = otherMembers.sort((a, b) => a.displayOrder - b.displayOrder);
+
+  // Insert the updated member at its new position
+  sortedOthers.splice(newOrder - 1, 0, updatedMember);
+
+  // Re-assign sequential displayOrder values to all members
+  const finalMembers = sortedOthers.map((member, index) => ({
+    ...member,
+    displayOrder: index + 1,
+  }));
+
+  // Write updates to all JSON files
+  await Promise.all(
+    finalMembers.map(member => {
+      const filePath = path.join(dataDirectory, `${member.slug}.json`);
+      return fs.writeFile(filePath, JSON.stringify(member, null, 2), 'utf-8');
+    })
+  );
+}
+
 
 export async function updateTeamMember(formData: FormData) {
   const slug = formData.get('slug') as string;
@@ -37,8 +79,12 @@ export async function updateTeamMember(formData: FormData) {
   }
 
   try {
-    const filePath = path.join(dataDirectory, `${slug}.json`);
-    const existingData = JSON.parse(await fs.readFile(filePath, 'utf-8')) as TeamMember;
+    const allMembers = await getAllTeamMembers();
+    const existingData = allMembers.find(m => m.slug === slug);
+
+    if (!existingData) {
+      return { success: false, message: 'Team member not found.' };
+    }
 
     const updatedMemberData: TeamMember = {
       ...existingData,
@@ -55,12 +101,12 @@ export async function updateTeamMember(formData: FormData) {
       projectPhotos: projectPhotosData ? JSON.parse(projectPhotosData) : existingData.projectPhotos || [],
     };
     
-    await fs.writeFile(filePath, JSON.stringify(updatedMemberData, null, 2), 'utf-8');
-
+    await updateTeamMemberDisplayOrder(updatedMemberData, allMembers);
 
     revalidatePath('/admin/profiles', 'layout');
     revalidatePath('/team', 'layout');
     revalidatePath(`/team/${slug}`, 'page');
+    revalidatePath('/admin/profiles/edit/[slug]', 'page');
 
 
     return { success: true, message: 'Profile updated successfully.' };
