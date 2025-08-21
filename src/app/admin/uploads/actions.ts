@@ -23,6 +23,7 @@ function findExistingImage(directory: string, name: string): string | null {
     const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
+        // Use synchronous check here as it's a simple, one-off check on the server
         if (require('fs').existsSync(fullPath)) {
             return fullPath;
         }
@@ -56,7 +57,6 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
   const file = formData.get('file') as File | null;
   const prompt = formData.get('prompt') as string | undefined;
   const imageSlot = formData.get('imageSlot') as string | undefined;
-  const teamMemberSlug = formData.get('teamMemberSlug') as string | undefined;
 
   if (!file) {
     return { success: false, message: 'No file provided.' };
@@ -78,26 +78,25 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
       await mkdir(uploadDir, { recursive: true });
     }
     
-    // --- Slot-based Upload (Website Slots & Profile Photos) ---
-    const designatedSlug = imageSlot || teamMemberSlug;
-    if (designatedSlug) {
+    // --- Slot-based Upload (Website Slots & Blog Posts) ---
+    if (imageSlot && imageSlot !== 'general-purpose') {
         let filename: string;
         let publicPath: string;
         let targetDir = uploadDir;
         
         // Remove old image if it exists with a different extension
-        const oldImageFullPath = findExistingImage(uploadDir, designatedSlug);
+        const oldImageFullPath = findExistingImage(uploadDir, imageSlot);
         if (oldImageFullPath) {
             await unlink(oldImageFullPath);
         }
 
-        if (designatedSlug === 'main-logo') {
+        if (imageSlot === 'main-logo') {
             filename = 'logo.png'; // Force png for consistency
             targetDir = publicDir;
             publicPath = `/${filename}`;
-        } else if (designatedSlug.startsWith('blog-')) {
-            const slug = designatedSlug.replace('blog-', '');
-            filename = `${slug}.${extension}`;
+        } else if (imageSlot.startsWith('blog-')) {
+            const slug = imageSlot.replace('blog-', '');
+            filename = `${imageSlot}.${extension}`; // e.g. blog-choosing-a-roof.png
             publicPath = `/uploads/${filename}`;
             
             const postIndex = blogPosts.findIndex(p => p.slug === slug);
@@ -112,18 +111,18 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
                  return { success: false, message: `Blog post with slug '${slug}' not found.` };
             }
         } else {
-             // Covers other website slots and team member profiles
-            filename = `${designatedSlug}.${extension}`;
+             // Covers other website slots e.g. 'about-owners'
+            filename = `${imageSlot}.${extension}`;
             publicPath = `/uploads/${filename}`;
         }
         
         const path = join(targetDir, filename);
         await writeFile(path, buffer);
         
-        const message = `Successfully updated the image for: ${designatedSlug}.`;
+        const message = `Successfully updated the image for: ${imageSlot}.`;
         revalidatePath('/', 'layout'); // Revalidate all pages to be safe
         
-        console.log(`File uploaded for slot '${designatedSlug}' to ${path}`);
+        console.log(`File uploaded for slot '${imageSlot}' to ${path}`);
         return { success: true, path: publicPath, message };
     }
     
@@ -149,7 +148,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
        // The AI is now instructed not to classify team photos as 'general'
        finalFilename = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
        publicPath = `/uploads/${finalFilename}`;
-       message = `AI classified image as general/project photo. Saved to ${publicPath}. Use the 'Website Image Slots' or 'Profile Photo' tabs for specific updates.`;
+       message = `AI classified image as general/project photo. Saved to ${publicPath}. Use the 'Website Image Slots' tab for specific updates.`;
     }
     
     const path = join(uploadDir, finalFilename);

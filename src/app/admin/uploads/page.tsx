@@ -1,17 +1,20 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles } from 'lucide-react';
+import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles, Image as ImageIcon } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { uploadFile } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { blogPosts } from '@/lib/blog-data';
 
 type UploadResult = {
   fileName: string;
@@ -21,21 +24,47 @@ type UploadResult = {
   prompt?: string;
 };
 
+const websiteImageSlots = [
+    { label: "General", value: "general-purpose" },
+    { label: "Main Logo (Header/Footer)", value: "main-logo" },
+    { label: "Homepage Hero Image", value: "hero-main" },
+    { label: "Homepage About Teaser", value: "about-teaser" },
+    { label: "About Page - Owners", value: "about-owners" },
+    { label: "Services - Residential", value: "service-residential" },
+    { label: "Services - Commercial", value: "service-commercial" },
+    { label: "Services - Storm Damage", value: "service-storm" },
+    { label: "Services - Chimney", value: "service-chimney" },
+    { label: "Services - LeafX Gutter", value: "service-leafx" },
+    { label: "Cert - Owens Corning", value: "cert-owens-corning" },
+    { label: "Cert - IKO", value: "cert-iko" },
+    { label: "Cert - Boral", value: "cert-boral" },
+    { label: "Cert - Boral Steel", value: "cert-boral-steel" },
+    { label: "Cert - BBB", value: "cert-bbb" },
+    { label: "Cert - Google Guaranteed", value: "cert-google" },
+];
+
+const blogImageSlots = blogPosts.map(post => ({
+    label: post.title,
+    value: `blog-${post.slug}`
+}));
+
+
 export default function FileUploadPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [uploadResult, setUploadResult] = useState<UploadResult | null>(null);
-  const [aiFile, setAiFile] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
-  const handleFileChange = (setter: React.Dispatch<React.SetStateAction<File | null>>) => (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      setter(event.target.files[0]);
+      setFile(event.target.files[0]);
       setUploadResult(null);
     }
   };
 
-  const handleFormSubmit = async (formData: FormData, file: File | null) => {
+  const handleFormSubmit = async (formData: FormData) => {
     if (!file) {
       toast({ variant: 'destructive', title: 'Error', description: 'Please select a file to upload.' });
       return;
@@ -59,38 +88,97 @@ export default function FileUploadPage() {
     } finally {
       setLoading(false);
       formRef.current?.reset();
-      setAiFile(null);
+      setFile(null);
+      if(fileInputRef.current) fileInputRef.current.value = '';
     }
   };
 
-  const onAiSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    handleFormSubmit(formData, aiFile);
+    handleFormSubmit(formData);
   }
 
   return (
     <div className="container mx-auto py-12">
         <div className="w-full max-w-2xl mx-auto">
-             <Card>
+            <Card>
                 <CardHeader>
-                <CardTitle className="text-2xl font-bold flex items-center gap-2"><Sparkles className="h-6 w-6 text-primary"/> Smart Upload</CardTitle>
-                <CardDescription>Upload general-purpose images like project photos for a gallery or blog. Use a descriptive prompt for better organization. These images will be saved to a general pool.</CardDescription>
+                    <CardTitle className="text-2xl font-bold flex items-center gap-2">
+                        <UploadCloud className="h-8 w-8 text-primary"/>
+                        File Uploads
+                    </CardTitle>
+                    <CardDescription>
+                        Use this page to upload images. Use "Website Slots" for specific images like logos or page banners, and "Smart Upload" for general project photos.
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
-                <form ref={formRef} onSubmit={onAiSubmit} className="space-y-6">
-                    <div className="space-y-2">
-                    <Label htmlFor="ai-file">Image</Label>
-                    <Input id="ai-file" name="file" type="file" onChange={handleFileChange(setAiFile)} accept="image/png, image/jpeg, image/gif, image/webp" />
-                    </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="prompt">AI Prompt (Optional)</Label>
-                    <Textarea id="prompt" name="prompt" placeholder="e.g., 'A photo of a new roof installation' or 'Company logo for social media'" />
-                    </div>
-                    <Button type="submit" className="w-full" disabled={loading || !aiFile}>
-                    {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin"/> Uploading...</> : <><Sparkles className="mr-2 h-5 w-5"/> Upload with AI</>}
-                    </Button>
-                </form>
+                    <Tabs defaultValue="slots">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="slots"><ImageIcon className="mr-2"/> Website Slots</TabsTrigger>
+                            <TabsTrigger value="ai"><Sparkles className="mr-2"/> Smart Upload</TabsTrigger>
+                        </TabsList>
+                        
+                        <TabsContent value="slots" className="pt-4">
+                            <form ref={formRef} onSubmit={onFormSubmit} className="space-y-6">
+                                <Card className="bg-muted/50">
+                                    <CardContent className="pt-6 space-y-4">
+                                        <div className="space-y-2">
+                                            <Label htmlFor="imageSlot">Target Image Slot</Label>
+                                            <Select name="imageSlot" required>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select a destination for the image..." />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectGroup>
+                                                        <SelectLabel>Website Images</SelectLabel>
+                                                        {websiteImageSlots.map(slot => (
+                                                            <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
+                                                        ))}
+                                                    </SelectGroup>
+                                                     <SelectGroup>
+                                                        <SelectLabel>Blog Post Images</SelectLabel>
+                                                        {blogImageSlots.map(slot => (
+                                                            <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
+                                                        ))}
+                                                    </SelectGroup>
+                                                </SelectContent>
+                                            </Select>
+                                            <p className="text-xs text-muted-foreground">Select where this image should be placed. This will overwrite any existing image in that slot.</p>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="slot-file">Image File</Label>
+                                            <Input id="slot-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg, image/gif, image/webp" />
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                <Button type="submit" className="w-full" disabled={loading || !file}>
+                                    {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin"/> Uploading...</> : <><UploadCloud className="mr-2 h-5 w-5"/> Upload to Slot</>}
+                                </Button>
+                            </form>
+                        </TabsContent>
+                        
+                        <TabsContent value="ai" className="pt-4">
+                             <form ref={formRef} onSubmit={onFormSubmit} className="space-y-6">
+                                <Card className="bg-muted/50">
+                                    <CardContent className="pt-6 space-y-4">
+                                         <div className="space-y-2">
+                                            <Label htmlFor="ai-file">Image for AI Classification</Label>
+                                            <Input id="ai-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg, image/gif, image/webp" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="prompt">AI Prompt (Optional)</Label>
+                                            <Textarea id="prompt" name="prompt" placeholder="e.g., 'A photo of a new roof installation' or 'Company logo for social media'" />
+                                            <p className="text-xs text-muted-foreground">Provide context for the AI. This is useful for general project photos for a gallery.</p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                <Button type="submit" className="w-full" disabled={loading || !file}>
+                                    {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin"/> Uploading...</> : <><Sparkles className="mr-2 h-5 w-5"/> Upload with AI</>}
+                                </Button>
+                             </form>
+                        </TabsContent>
+                    </Tabs>
                 </CardContent>
             </Card>
 
