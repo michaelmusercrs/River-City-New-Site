@@ -4,7 +4,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
-import { TeamMember, dataDirectory, teamMembers as getAllTeamMembers } from '@/lib/team-data';
+import { TeamMember, dataDirectory, teamMembers as getAllTeamMembers, clearTeamMembersCache } from '@/lib/team-data';
 import { stat, unlink } from 'fs/promises';
 
 // Helper function to check if a file exists
@@ -103,6 +103,9 @@ export async function updateTeamMember(formData: FormData) {
     
     await updateTeamMemberDisplayOrder(updatedMemberData, allMembers);
 
+    // Clear the server-side cache after updating the data
+    clearTeamMembersCache();
+
     revalidatePath('/admin/profiles', 'layout');
     revalidatePath('/team', 'layout');
     revalidatePath(`/team/${slug}`, 'page');
@@ -165,6 +168,9 @@ export async function uploadProfileImage(formData: FormData): Promise<{ success:
     await fs.writeFile(memberFilePath, JSON.stringify(memberData, null, 2), 'utf-8');
     await fs.writeFile(newPath, buffer);
     
+    // Clear the server-side cache after updating the data
+    clearTeamMembersCache();
+
     revalidatePath(`/team/${slug}`, 'page');
     revalidatePath('/admin/profiles', 'layout');
     revalidatePath('/admin/profiles/edit/[slug]', 'page');
@@ -193,6 +199,9 @@ export async function deleteProjectPhoto(slug: string, photoUrl: string) {
         if (await pathExists(photoPath)) {
             await unlink(photoPath);
         }
+
+        // Clear the server-side cache after updating the data
+        clearTeamMembersCache();
 
         revalidatePath(`/team/${slug}`, 'page');
         return { success: true, message: 'Project photo deleted.' };

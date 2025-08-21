@@ -42,8 +42,13 @@ export const teamPositions: Record<TeamMember['category'], string[]> = {
 // A cache to prevent reading files on every request in a server environment.
 let _teamMembersCache: TeamMember[] | null = null;
 
+// Function to clear the cache. To be called after any update.
+export function clearTeamMembersCache() {
+  _teamMembersCache = null;
+}
+
 export async function teamMembers(): Promise<TeamMember[]> {
-  // For development, always read from the file system. In production, use the cache.
+  // In development, always re-read to ensure fresh data. In production, use cache unless cleared.
   if (process.env.NODE_ENV === 'development' || !_teamMembersCache) {
       const filenames = await fs.readdir(dataDirectory);
       const membersData = await Promise.all(
