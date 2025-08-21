@@ -18,40 +18,29 @@ async function pathExists(path: string) {
 }
 
 async function updateTeamMemberDisplayOrder(updatedMember: TeamMember, allMembers: TeamMember[]) {
-  const { slug, displayOrder } = updatedMember;
-  let newOrder = displayOrder;
+  const { slug, category, displayOrder: newOrder } = updatedMember;
 
-  // Clamp the display order to be within the valid range (1 to member count)
-  if (newOrder < 1) newOrder = 1;
-  if (newOrder > allMembers.length) newOrder = allMembers.length;
-  updatedMember.displayOrder = newOrder;
+  // Get all members within the same category
+  const membersInCategory = allMembers
+    .filter(m => m.category === category && m.slug !== slug)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
-  const otherMembers = allMembers.filter(m => m.slug !== slug);
-  const originalMember = allMembers.find(m => m.slug === slug);
-  const originalOrder = originalMember ? originalMember.displayOrder : -1;
-
-  if (newOrder === originalOrder) {
-    // No change in order, just write the updated file
-    const filePath = path.join(dataDirectory, `${slug}.json`);
-    await fs.writeFile(filePath, JSON.stringify(updatedMember, null, 2), 'utf-8');
-    return; // Early exit
-  }
-
-  // Remove the member being updated to re-insert it later
-  const sortedOthers = otherMembers.sort((a, b) => a.displayOrder - b.displayOrder);
+  // Clamp the new order to be within the valid range for that category (1 to category member count)
+  let clampedOrder = Math.max(1, Math.min(newOrder, membersInCategory.length + 1));
+  updatedMember.displayOrder = clampedOrder;
 
   // Insert the updated member at its new position
-  sortedOthers.splice(newOrder - 1, 0, updatedMember);
+  membersInCategory.splice(clampedOrder - 1, 0, updatedMember);
 
-  // Re-assign sequential displayOrder values to all members
-  const finalMembers = sortedOthers.map((member, index) => ({
+  // Re-assign sequential displayOrder values to all members in the category
+  const finalMembersInCategory = membersInCategory.map((member, index) => ({
     ...member,
     displayOrder: index + 1,
   }));
 
-  // Write updates to all JSON files
+  // Write updates to all JSON files for the affected category
   await Promise.all(
-    finalMembers.map(member => {
+    finalMembersInCategory.map(member => {
       const filePath = path.join(dataDirectory, `${member.slug}.json`);
       return fs.writeFile(filePath, JSON.stringify(member, null, 2), 'utf-8');
     })
@@ -85,6 +74,8 @@ export async function updateTeamMember(formData: FormData) {
     if (!existingData) {
       return { success: false, message: 'Team member not found.' };
     }
+    
+    const categoryChanged = existingData.category !== category;
 
     const updatedMemberData: TeamMember = {
       ...existingData,
@@ -102,6 +93,26 @@ export async function updateTeamMember(formData: FormData) {
     };
     
     await updateTeamMemberDisplayOrder(updatedMemberData, allMembers);
+    
+    if (categoryChanged) {
+        // If the category changed, we also need to re-sequence the OLD category
+        const oldCategoryMembers = allMembers
+            .filter(m => m.category === existingData.category && m.slug !== slug)
+            .sort((a,b) => a.displayOrder - b.displayOrder);
+        
+        const finalOldCategoryMembers = oldCategoryMembers.map((member, index) => ({
+            ...member,
+            displayOrder: index + 1,
+        }));
+        
+        await Promise.all(
+            finalOldCategoryMembers.map(member => {
+              const filePath = path.join(dataDirectory, `${member.slug}.json`);
+              return fs.writeFile(filePath, JSON.stringify(member, null, 2), 'utf-8');
+            })
+        );
+    }
+
 
     // Clear the server-side cache after updating the data
     clearTeamMembersCache();

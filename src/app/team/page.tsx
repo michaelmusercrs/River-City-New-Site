@@ -26,8 +26,6 @@ export default async function TeamPage() {
     allMembers.map(member => [member.slug, member.profileImage || getProfileImage(member.slug)])
   );
 
-  const sortedMembers = [...allMembers].sort((a, b) => a.displayOrder - b.displayOrder);
-
   return (
     <div className="container mx-auto px-4 py-16">
       <section className="text-center mb-12">
@@ -40,7 +38,10 @@ export default async function TeamPage() {
       </section>
 
       {teamCategories.map((category) => {
-        const membersInCategory = sortedMembers.filter((member) => member.category === category);
+        const membersInCategory = allMembers
+            .filter((member) => member.category === category)
+            .sort((a, b) => a.displayOrder - b.displayOrder);
+            
         if (membersInCategory.length === 0) return null;
         
         return (
