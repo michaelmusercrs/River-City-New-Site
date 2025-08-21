@@ -241,7 +241,10 @@ export default function EditProfileForm() {
 
   const handleProofread = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!member?.bio) return;
+    if (!member?.bio) {
+      handleFinalSubmit(new FormData(event.currentTarget));
+      return;
+    };
 
     setIsProofreading(true);
     try {
@@ -388,11 +391,11 @@ export default function EditProfileForm() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                         <Label htmlFor="altEmail">Email</Label>
-                        <Input id="altEmail" name="altEmail" type="email" value={member.altEmail} onChange={handleInputChange} required />
+                        <Input id="altEmail" name="altEmail" type="email" value={member.altEmail} onChange={handleInputChange} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="phone">Phone</Label>
-                        <Input id="phone" name="phone" type="tel" value={member.phone} onChange={handleInputChange} required />
+                        <Input id="phone" name="phone" type="tel" value={member.phone} onChange={handleInputChange} />
                     </div>
                 </div>
                 
@@ -404,7 +407,6 @@ export default function EditProfileForm() {
                         value={member.bio}
                         onChange={handleInputChange}
                         className="min-h-[200px]"
-                        required
                     />
                 </div>
 
