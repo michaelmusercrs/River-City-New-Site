@@ -36,7 +36,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               width={1920}
               height={600}
               className="absolute inset-0 z-0 w-full h-full object-cover"
-              onError={(e) => { e.currentTarget.src = 'https://placehold.co/1920x600.png'; }}
+              
           />
           <div className="z-20 container mx-auto px-4">
               <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter mb-4">
@@ -75,7 +75,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                         width={400} 
                         height={200} 
                         className="w-full h-full object-cover"
-                        onError={(e) => { e.currentTarget.src = `https://placehold.co/400x200.png`; }}
+                        
                       />
                     </div>
                     <div className="p-4">

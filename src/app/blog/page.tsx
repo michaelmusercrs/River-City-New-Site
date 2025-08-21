@@ -29,7 +29,7 @@ export default function BlogPage() {
                     width={400}
                     height={250}
                     className="w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.src = 'https://placehold.co/400x250.png'; }}
+                    
                   />
                 </div>
                 <CardHeader>
