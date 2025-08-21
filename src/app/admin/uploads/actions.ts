@@ -24,7 +24,7 @@ function findExistingImage(directory: string, name: string): string | null {
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
         if (require('fs').existsSync(fullPath)) {
-            return `/uploads/${name}.${ext}`;
+            return fullPath;
         }
     }
     return null;
@@ -86,9 +86,9 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         let targetDir = uploadDir;
         
         // Remove old image if it exists with a different extension
-        const oldImage = findExistingImage(uploadDir, designatedSlug);
-        if (oldImage && oldImage.split('.').pop() !== extension) {
-            await unlink(join(process.cwd(), 'public', oldImage));
+        const oldImageFullPath = findExistingImage(uploadDir, designatedSlug);
+        if (oldImageFullPath) {
+            await unlink(oldImageFullPath);
         }
 
         if (designatedSlug === 'main-logo') {

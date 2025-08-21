@@ -11,8 +11,9 @@ import { Badge } from '@/components/ui/badge';
 
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+  const uploadDir = path.join(process.cwd(), 'public', 'uploads');
   for (const ext of extensions) {
-    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${slug}.${ext}`);
+    const imagePath = path.join(uploadDir, `${slug}.${ext}`);
     if (fs.existsSync(imagePath)) {
       return `/uploads/${slug}.${ext}`;
     }
@@ -50,14 +51,14 @@ export default async function ManageProfilesPage() {
               </thead>
               <tbody>
                 {sortedMembers.map((member) => {
-                  const profileImage = getProfileImage(member.slug);
+                  const profileImage = member.profileImage || getProfileImage(member.slug);
                   return (
                     <tr key={member.slug} className="border-b last:border-0">
                       <td className="p-4 text-center text-muted-foreground font-bold">{member.displayOrder}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-4">
                           <Avatar>
-                            {profileImage && <AvatarImage src={profileImage} alt={member.name} className="object-cover" />}
+                            {profileImage && <AvatarImage src={`${profileImage}?t=${new Date().getTime()}`} alt={member.name} className="object-cover" />}
                             <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <span>{member.name}</span>

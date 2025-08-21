@@ -81,7 +81,7 @@ function ImageUploader({ title, imageType, currentImageUrl, slug, onUploadComple
                         <Image src={`${currentImageUrl}?t=${new Date().getTime()}`} alt={`Current ${title}`} layout="fill" objectFit="contain" />
                     </div>
                 ) : <p className="text-sm text-muted-foreground">No image uploaded.</p>}
-                 <Input type="file" onChange={handleFileChange} accept="image/*" ref={fileInputRef}/>
+                 <Input type="file" onChange={handleFileChange} accept="image/png, image/jpeg, image/webp" ref={fileInputRef}/>
             </CardContent>
             <CardFooter>
                  <Button onClick={handleSubmit} disabled={!file || loading} className="w-full">
@@ -171,7 +171,7 @@ function ProjectPhotosManager({ slug, photos, onUpdate }: { slug: string; photos
                 </div>
                  <div className="p-4 border rounded-lg space-y-4 bg-muted/30">
                      <h4 className="font-semibold text-md">Add New Photo</h4>
-                    <Input type="file" ref={fileInputRef} onChange={(e) => setFile(e.target.files?.[0] || null)} accept="image/*" />
+                    <Input type="file" ref={fileInputRef} onChange={(e) => setFile(e.target.files?.[0] || null)} accept="image/png, image/jpeg, image/webp" />
                     <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description..." />
                     <Button onClick={handleAddPhoto} disabled={!file || loading}><PlusCircle className="mr-2"/> Add Photo</Button>
                 </div>

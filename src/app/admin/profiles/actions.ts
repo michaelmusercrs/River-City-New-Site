@@ -95,19 +95,20 @@ export async function uploadProfileImage(formData: FormData): Promise<{ success:
     const newPath = path.join(uploadDir, newFilename);
     const publicPath = `/uploads/${newFilename}`;
 
+    // Find and delete any existing image for this slot, regardless of extension
+    const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+    for (const ext of extensions) {
+      if (ext !== extension) {
+        const oldFilePath = path.join(uploadDir, `${filenameBase}.${ext}`);
+        if (await pathExists(oldFilePath)) {
+           await unlink(oldFilePath);
+        }
+      }
+    }
+
     // Update the member's JSON file
     const memberFilePath = path.join(dataDirectory, `${slug}.json`);
     const memberData = JSON.parse(await fs.readFile(memberFilePath, 'utf-8')) as TeamMember;
-
-    const oldImagePath = imageType === 'profile' ? memberData.profileImage : memberData.truckImage;
-    
-    // Delete old image if it exists and has a different extension
-    if (oldImagePath && oldImagePath !== publicPath) {
-        const oldFullPath = path.join(process.cwd(), 'public', oldImagePath);
-        if (await pathExists(oldFullPath)) {
-           await unlink(oldFullPath);
-        }
-    }
 
     if(imageType === 'profile') {
         memberData.profileImage = publicPath;
@@ -120,6 +121,7 @@ export async function uploadProfileImage(formData: FormData): Promise<{ success:
     
     revalidatePath(`/team/${slug}`, 'page');
     revalidatePath('/admin/profiles', 'layout');
+    revalidatePath('/admin/profiles/edit/[slug]', 'page');
 
     return { success: true, message: `${imageType === 'profile' ? 'Profile' : 'Truck'} image updated.`, path: publicPath };
   } catch (error) {

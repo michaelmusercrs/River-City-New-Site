@@ -10,8 +10,9 @@ import { Globe } from 'lucide-react';
 
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+  const uploadDir = path.join(process.cwd(), 'public', 'uploads');
   for (const ext of extensions) {
-    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${slug}.${ext}`);
+    const imagePath = path.join(uploadDir, `${slug}.${ext}`);
     if (fs.existsSync(imagePath)) {
       return `/uploads/${slug}.${ext}`;
     }
@@ -22,7 +23,7 @@ function getProfileImage(slug: string): string | null {
 export default async function TeamPage() {
   const allMembers = await teamMembers();
   const memberImages = new Map(
-    allMembers.map(member => [member.slug, getProfileImage(member.slug)])
+    allMembers.map(member => [member.slug, member.profileImage || getProfileImage(member.slug)])
   );
 
   const sortedMembers = [...allMembers].sort((a, b) => a.displayOrder - b.displayOrder);
@@ -54,7 +55,7 @@ export default async function TeamPage() {
                         <CardContent className="pt-6 flex flex-col items-center flex-grow">
                           <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary/50">
                              {profileImage ? (
-                                <AvatarImage src={profileImage} alt={member.name} className="object-cover" />
+                                <AvatarImage src={`${profileImage}?t=${new Date().getTime()}`} alt={member.name} className="object-cover" />
                               ) : (
                                 <AvatarImage src="https://placehold.co/128x128.png" alt={member.name} className="object-cover" />
                               )}
