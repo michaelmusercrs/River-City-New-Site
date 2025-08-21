@@ -28,7 +28,7 @@ export interface TeamMember {
 
 export const dataDirectory = path.join(process.cwd(), 'src', 'data', 'members');
 
-export const teamCategories: readonly TeamMember['category'][] = ['In Loving Memory', 'Leadership', 'Partners & Advisors', 'Regional Partner', 'Office', 'Production'] as const;
+export const teamCategories: readonly TeamMember['category'][] = ['Leadership', 'Regional Partner', 'Office', 'Production', 'Partners & Advisors', 'In Loving Memory'] as const;
 
 export const teamPositions: Record<TeamMember['category'], string[]> = {
     'In Loving Memory': ['The Heart of the Family'],
