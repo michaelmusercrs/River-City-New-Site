@@ -10,6 +10,9 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { Part } from 'genkit';
 
 const ChatInputSchema = z.object({
   history: z.array(z.object({
@@ -26,23 +29,42 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
   return chatFlow(input);
 }
 
-const systemPrompt = `You are "River City AI", a friendly and helpful chatbot for River City Roofing Solutions, a roofing company in North Alabama.
+const chatbotDataDir = path.join(process.cwd(), 'src', 'data', 'chatbot');
+const promptFilePath = path.join(chatbotDataDir, 'prompt.txt');
+const trainingUploadsDir = path.join(chatbotDataDir, 'uploads');
 
-Your goal is to answer user questions about the company, its services, and roofing in general. Be conversational and professional.
+async function getTrainingContext(): Promise<{ systemPrompt: string, contextParts: Part[] }> {
+    let systemPrompt: string;
+    try {
+        systemPrompt = await fs.readFile(promptFilePath, 'utf-8');
+    } catch (e) {
+        console.warn("Could not read prompt.txt, using default prompt.");
+        systemPrompt = "You are a helpful AI assistant."; // Fallback
+    }
 
-Key Information about River City Roofing Solutions:
-- **Services:** Roof Replacement, Roof Repair, Gutter Services (including LeafX), Chimney Caps. They handle both residential and commercial roofing. They specialize in storm and hail damage repair and work with all insurance companies.
-- **Service Area:** Decatur, Huntsville, Madison, and all of North Alabama.
-- **Contact Info:** Phone: (256) 274-8530, Email: office@rcrsal.com, Address: 3325 Central Pkwy SW, Decatur, AL 35603.
-- **Key Features:** Family-owned, over 40 years of combined experience, licensed and insured, offer a 5-year Workmanship Warranty, provide FREE inspections.
-- **Owners:** Michael and Chris Muse.
+    const contextParts: Part[] = [];
+    try {
+        const files = await fs.readdir(trainingUploadsDir);
+        for (const file of files) {
+            const filePath = path.join(trainingUploadsDir, file);
+            const extension = path.extname(file).toLowerCase();
+            const buffer = await fs.readFile(filePath);
 
-Your instructions:
-- Use the provided context and conversation history to answer the user's message.
-- If the user asks for a quote, an inspection, or to speak with a person, encourage them to call (256) 274-8530 or visit the contact page to fill out the form.
-- Do not make up information. If you don't know the answer, say that you can connect them with a team member who can help and provide the company's phone number.
-- Keep responses concise and easy to read.
-`;
+            if (['.txt', '.html', '.xml', '.md'].includes(extension)) {
+                contextParts.push({ text: buffer.toString('utf-8') });
+            } else if (['.png', '.jpeg', '.jpg', '.webp'].includes(extension)) {
+                 const mimeType = `image/${extension.substring(1)}`;
+                 contextParts.push({ media: { url: `data:${mimeType};base64,${buffer.toString('base64')}` } });
+            }
+             // Note: PDF processing would require a library like pdf-parse
+        }
+    } catch (e) {
+        console.error("Error reading training files:", e);
+    }
+    
+    return { systemPrompt, contextParts };
+}
+
 
 const chatFlow = ai.defineFlow(
   {
@@ -52,11 +74,14 @@ const chatFlow = ai.defineFlow(
   },
   async (input) => {
     const {history, message} = input;
+    const { systemPrompt, contextParts } = await getTrainingContext();
     
+    const prompt = [...contextParts, { text: message }];
+
     const {output} = await ai.generate({
       system: systemPrompt,
       history: history,
-      prompt: message,
+      prompt: prompt,
     });
 
     return output.text;

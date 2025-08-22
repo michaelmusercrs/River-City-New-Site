@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Upload, FileText, Users, Star } from 'lucide-react';
+import { Upload, FileText, Users, Star, Bot } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
@@ -65,6 +65,19 @@ export default function AdminDashboardPage() {
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground">Add, edit, and assign customer testimonials.</p>
+            </CardContent>
+            </Card>
+        </Link>
+        <Link href="/admin/chatbot">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <Bot className="h-8 w-8 text-primary" />
+                <CardTitle>Train Chatbot</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Update the chatbot's knowledge and instructions.</p>
             </CardContent>
             </Card>
         </Link>
