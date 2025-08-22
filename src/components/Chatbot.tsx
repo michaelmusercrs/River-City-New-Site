@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
-import { MessageSquare, X, Send, Bot, User, Loader2 } from 'lucide-react';
+import { PawPrint, X, Send, Dog, User, Loader2 } from 'lucide-react';
 import { chat, ChatInput } from '@/ai/flows/chatbot-flow';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
@@ -17,6 +17,7 @@ type Message = {
 
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
+    const [isHiding, setIsHiding] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
@@ -24,7 +25,8 @@ export default function Chatbot() {
 
     useEffect(() => {
         if (isOpen) {
-            setMessages([{ role: 'model', content: "Hi there! I'm River City AI. How can I help you with your roofing needs today?" }]);
+            setIsHiding(false);
+            setMessages([{ role: 'model', content: "Hi, I'm River! The official mascot of River City Roofing. How can I help you today? Woof!" }]);
         }
     }, [isOpen]);
 
@@ -61,32 +63,51 @@ export default function Chatbot() {
             setLoading(false);
         }
     };
+    
+    const handleClose = () => {
+        setIsHiding(true);
+        setTimeout(() => {
+            setIsOpen(false);
+        }, 300); // Match animation duration
+    }
 
     return (
         <>
+            <style jsx>{`
+                .dog-avatar {
+                    transition: transform 0.3s ease-out;
+                }
+                .dog-avatar.hiding {
+                    transform: translateY(60px);
+                }
+            `}</style>
             <div className={cn("fixed bottom-6 right-6 z-50 transition-transform duration-300 ease-in-out", isOpen ? 'translate-x-[500px]' : 'translate-x-0')}>
                 <Button
                     size="icon"
                     className="rounded-full w-16 h-16 shadow-lg"
                     onClick={() => setIsOpen(true)}
+                    aria-label="Open Chat"
                 >
-                    <MessageSquare className="h-8 w-8" />
+                    <PawPrint className="h-8 w-8" />
                 </Button>
             </div>
 
             <Card className={cn(
                 "fixed bottom-6 right-6 z-50 w-full max-w-sm transition-all duration-300 ease-in-out",
-                isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+                isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none',
+                isHiding ? 'opacity-0 translate-y-10' : ''
             )}>
                 <CardHeader className="flex flex-row items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <Bot className="h-8 w-8 text-primary" />
+                    <div className="flex items-center gap-3 overflow-hidden">
+                        <div className={cn("dog-avatar", isHiding && "hiding")}>
+                            <AvatarFor role="model" />
+                        </div>
                         <div>
-                            <CardTitle>River City AI</CardTitle>
-                            <CardDescription>Your friendly roofing assistant</CardDescription>
+                            <CardTitle>River</CardTitle>
+                            <CardDescription>The friendly company mascot</CardDescription>
                         </div>
                     </div>
-                    <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
+                    <Button variant="ghost" size="icon" onClick={handleClose} aria-label="Close Chat">
                         <X className="h-5 w-5" />
                     </Button>
                 </CardHeader>
@@ -127,10 +148,10 @@ export default function Chatbot() {
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                            placeholder="Ask a question..."
+                            placeholder="Ask River a question..."
                             disabled={loading}
                         />
-                        <Button onClick={handleSend} disabled={loading}>
+                        <Button onClick={handleSend} disabled={loading} aria-label="Send Message">
                             <Send className="h-5 w-5"/>
                         </Button>
                     </div>
@@ -145,7 +166,7 @@ const AvatarFor = ({ role }: { role: 'user' | 'model' }) => {
     if (role === 'model') {
         return (
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                <Bot className="h-5 w-5 text-primary-foreground" />
+                <Dog className="h-5 w-5 text-primary-foreground" />
             </div>
         )
     }
