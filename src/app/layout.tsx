@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import Chatbot from '@/components/Chatbot';
 
 export const metadata: Metadata = {
   title: 'River City Roofing Solutions',
@@ -45,6 +46,7 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
+        <Chatbot />
         <Footer />
         <Toaster />
       </body>
