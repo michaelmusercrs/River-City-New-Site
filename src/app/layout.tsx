@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Chatbot from '@/components/Chatbot';
+import { EditModeProvider } from '@/hooks/use-edit-mode';
 
 export const metadata: Metadata = {
   title: 'River City Roofing Solutions',
@@ -42,13 +43,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Chatbot />
-        <Footer />
-        <Toaster />
+        <EditModeProvider>
+            <Header />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Chatbot />
+            <Footer />
+            <Toaster />
+        </EditModeProvider>
       </body>
     </html>
   );
