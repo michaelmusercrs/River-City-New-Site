@@ -12,10 +12,6 @@ import { cn } from '@/lib/utils';
 
 function AdminHeader() {
     const { isEditMode, setIsEditMode } = useEditMode();
-    const handleLogout = async () => {
-        'use server';
-        await logout();
-    }
 
     return (
         <header className="bg-muted border-b">
@@ -32,7 +28,7 @@ function AdminHeader() {
                         <Edit className="h-4 w-4"/>
                         {isEditMode ? 'Disable Edit Mode' : 'Enable Edit Mode'}
                     </Button>
-                    <form action={handleLogout}>
+                    <form action={logout}>
                         <Button type="submit" variant="outline">Logout</Button>
                     </form>
                 </div>
