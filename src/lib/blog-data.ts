@@ -186,7 +186,7 @@ export const blogPosts: BlogPost[] = [
     "title": "The Importance of a Post-Storm Roof Inspection",
     "date": "June 29, 2023",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-roof-inspections-after-storm.jpg",
     "data_ai_hint": "roofer inspection",
     "excerpt": "Hail and high winds can cause hidden damage. Why a professional inspection after a storm is crucial.",
     "content": "Not all storm damage is visible from the ground. Hail can create small bruises on shingles that compromise their integrity, leading to leaks months or years later. High winds can break the seals on shingles without tearing them off completely, making them vulnerable to future wind-driven rain. A professional inspector knows how to spot these subtle signs of damage, providing you with the documentation you need for an insurance claim and preventing long-term problems."
