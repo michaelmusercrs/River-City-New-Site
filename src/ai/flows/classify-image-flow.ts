@@ -19,7 +19,7 @@ const ClassifyImageInputSchema = z.object({
       "A photo to classify, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
    teamMemberNames: z.array(z.string()).describe("A list of team member names to check against if the image is a team profile photo."),
-   prompt: z.string().optional().describe("An optional user-provided prompt for additional context.")
+   prompt: z.string().nullish().describe("An optional user-provided prompt for additional context.")
 });
 export type ClassifyImageInput = z.infer<typeof ClassifyImageInputSchema>;
 
