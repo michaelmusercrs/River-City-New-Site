@@ -9,6 +9,9 @@ import fs from 'fs';
 import path from 'path';
 import { Badge } from '@/components/ui/badge';
 
+// Force the page to be dynamically rendered
+export const revalidate = 0;
+
 function getProfileImage(slug: string): string | null {
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
   const uploadDir = path.join(process.cwd(), 'public', 'uploads');
