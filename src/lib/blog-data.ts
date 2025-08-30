@@ -66,7 +66,7 @@ export const blogPosts: BlogPost[] = [
     "title": "The Surprising Benefits of Metal Roofing",
     "date": "December 20, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-benefits-of-metal-roofing.png",
     "data_ai_hint": "metal roof",
     "excerpt": "Durable, energy-efficient, and stylish. Discover why metal roofing is a growing trend for modern homes.",
     "content": "Metal roofing has come a long way from its agricultural roots. Today's options are available in a wide array of colors and styles, mimicking traditional materials like shingles or slate. Metal roofs are exceptionally durable, often lasting 50 years or more with minimal maintenance. They are also energy-efficient, reflecting solar heat to keep your home cooler in the summer, and are made from recycled materials, making them an environmentally friendly choice."
