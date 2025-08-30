@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Why Regular Roof Maintenance is Key in the Tennessee Valley",
     "date": "February 10, 2024",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-the-importance-of-roof-maintenance.png",
     "data_ai_hint": "roof inspection",
     "excerpt": "Proactive maintenance is key to extending your roof's lifespan and preventing costly emergency repairs from Alabama weather.",
     "content": "Think of roof maintenance as a health check-up for your home's most important asset. Regular inspections, especially after the storm seasons we experience, allow our team to catch minor issues before they become major leaks. This includes cleaning gutters of leaves and pine straw, removing debris, checking for damaged shingles, and ensuring seals around vents and pipes are intact. A small investment in maintenance can add years to the life of your roof and protect the value of your home."
