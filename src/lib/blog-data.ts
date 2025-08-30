@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Our 5-Year Workmanship Warranty Explained",
     "date": "December 5, 2023",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-understanding-roofing-warranties.png",
     "data_ai_hint": "document contract",
     "excerpt": "Manufacturer vs. workmanship. Learn the difference and what makes our 5-Year Workmanship Warranty stand out.",
     "content": "A new roof comes with two warranties: one from the material manufacturer (like Owens Corning) and one from the contractor. The manufacturer’s warranty covers defects in the shingles, while our workmanship warranty covers the installation. We stand behind our work with a 5-Year Workmanship Warranty because we believe in providing the best roofing experience. It's our promise that your roof is installed to the highest standards of quality and craftsmanship, giving you complete peace of mind."
