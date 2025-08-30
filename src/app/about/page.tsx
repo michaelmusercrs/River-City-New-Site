@@ -12,7 +12,6 @@ const certifications = [
     { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors/contractor-profile/226982", imageSlot: "cert-owens-corning" },
     { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" },
     { name: "IKO CodePlus Certified", href: "/iko-codeplus", imageSlot: "cert-iko-codeplus" },
-    { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral-steel" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" },
     { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", imageSlot: "cert-google" },
 ];
