@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const certifications = [
-    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors", imageSlot: "cert-owens-corning" },
+    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors/contractor-profile/226982", imageSlot: "cert-owens-corning" },
     { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" },
     { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral" },
     { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral-steel" },
