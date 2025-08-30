@@ -9,6 +9,8 @@ import type { ReactNode } from 'react';
 import { EditModeProvider, useEditMode } from '@/hooks/use-edit-mode';
 import { Edit } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { cookies } from 'next/headers';
+
 
 function AdminHeader() {
     const { isEditMode, setIsEditMode } = useEditMode();
@@ -37,32 +39,22 @@ function AdminHeader() {
     )
 }
 
-function AdminLayoutContent({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const isLoginPage = pathname === '/admin/login';
-
-  // If there's no session, we assume it's the login page being rendered.
-  // The middleware handles redirecting away from login if a session exists.
-  if (isLoginPage) {
-    return <>{children}</>;
-  }
-
-  // If a session exists, render the full admin layout with the header.
-  return (
-    <div>
-      <AdminHeader />
-      <main>{children}</main>
-    </div>
-  )
-}
-
-
 export default function AdminLayout({ children }: { children: ReactNode }) {
-    // Note: The session check is now primarily handled by middleware.
-    // The provider wraps everything, but the header is conditional.
+    const pathname = usePathname();
+    const isLoginPage = pathname === '/admin/login';
+
+    // The EditModeProvider is essential for all admin pages.
+    // The middleware handles redirecting to/from the login page.
     return (
         <EditModeProvider>
-            <AdminLayoutContent>{children}</AdminLayoutContent>
+            {isLoginPage ? (
+                <main>{children}</main>
+            ) : (
+                <div>
+                    <AdminHeader />
+                    <main>{children}</main>
+                </div>
+            )}
         </EditModeProvider>
-    )
+    );
 }
