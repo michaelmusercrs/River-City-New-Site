@@ -40,6 +40,7 @@ const websiteImageSlots = [
     { label: "Cert - IKO CodePlus", value: "cert-iko-codeplus" },
     { label: "Cert - BBB", value: "cert-bbb" },
     { label: "Cert - Google Guaranteed", value: "cert-google" },
+    { label: "Cert - Boral", value: "cert-boral" },
 ];
 
 const blogImageSlots = blogPosts.map(post => ({
