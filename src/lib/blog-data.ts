@@ -26,7 +26,7 @@ export const blogPosts: BlogPost[] = [
     "title": "5 Telltale Signs You Need a New Roof in Alabama",
     "date": "February 28, 2024",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-signs-you-need-a-new-roof.png",
     "data_ai_hint": "damaged roof",
     "excerpt": "Learn to spot the early warnings of roof failure, from curling shingles to granules in your gutters, before major damage occurs.",
     "content": "A failing roof can lead to costly water damage. Recognizing the warning signs early can save you thousands in repairs. As experienced local roofers, we encourage homeowners to look for curling or buckling shingles, cracked flashing around chimneys, and missing shingles after a storm. One of the most common signs we see is finding shingle granules in the gutters. If your roof is over 20 years old or you see any of these signs, it's time to call us for a free, no-obligation inspection. We work with all insurance companies and can help guide you through the claims process if storm damage is found."
