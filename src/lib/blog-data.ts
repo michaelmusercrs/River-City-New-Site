@@ -146,7 +146,7 @@ export const blogPosts: BlogPost[] = [
     "title": "A Homeowner's Guide to Emergency Roof Repair",
     "date": "August 24, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-emergency-roof-repair-guide.png",
     "data_ai_hint": "emergency kit",
     "excerpt": "A storm has damaged your roof. What should you do first? Here are the immediate steps to take.",
     "content": "After a severe storm, your safety is the top priority. Once the storm has passed and it's safe, assess the damage from the ground. Look for missing shingles, fallen branches, or other visible issues. If you have an active leak, place a bucket underneath to contain the water and prevent further interior damage. **Do not go on the roof yourself.** A wet roof is extremely dangerous. Call us immediately at 256-274-8530. We are available 24/7 for emergencies. Our team can quickly dispatch to perform temporary repairs, like tarping, to protect your home from further damage until a permanent, safe repair can be scheduled."
