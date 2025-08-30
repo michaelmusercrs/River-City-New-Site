@@ -46,7 +46,7 @@ export const blogPosts: BlogPost[] = [
     "title": "How Different Weather Conditions Affect Your Roof",
     "date": "January 25, 2024",
     "author": "Maria Garcia",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-how-weather-affects-your-roof.jpg",
     "data_ai_hint": "stormy weather",
     "excerpt": "From scorching sun to heavy snow, understand how the elements impact your roof's integrity.",
     "content": "Your roof is your home's first line of defense against the elements. Intense sun can cause materials to dry out and crack. Heavy rain can exploit any existing weaknesses, leading to leaks. High winds can lift and remove shingles, while hailstorms can cause significant impact damage. Understanding your local climate and choosing materials designed to withstand it is crucial for a long-lasting, effective roofing system."
