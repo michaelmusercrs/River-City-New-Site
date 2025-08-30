@@ -30,15 +30,15 @@ firebase login:list || true
 echo "== Hosting clone =="
 # Clone latest deployed version from SRC to TGT
 firebase use "$SRC_PROJ"
-firebase hosting:clone "${SRC_SITE}:${SRC_CH}" "${TGT_SITE}:${TGT_CH}" --project "$SRC_PROJ"
+firebase hosting:clone "\${SRC_SITE}:\${SRC_CH}" "\${TGT_SITE}:\${TGT_CH}" --project "$SRC_PROJ"
 
 echo "== Firestore export =="
 gcloud config set project "$SRC_PROJ"
-gcloud firestore export "gs://${SRC_BUCKET}/${EXPORT_PREFIX}" --database="(default)"
+gcloud firestore export "gs://\${SRC_BUCKET}/\${EXPORT_PREFIX}" --database="(default)"
 
 echo "== Firestore import =="
 gcloud config set project "$TGT_PROJ"
-gcloud firestore import "gs://${SRC_BUCKET}/${EXPORT_PREFIX}" --database="(default)"
+gcloud firestore import "gs://\${SRC_BUCKET}/\${EXPORT_PREFIX}" --database="(default)"
 
 echo "== Auth users export/import =="
 firebase use "$SRC_PROJ"
@@ -48,7 +48,7 @@ firebase auth:import /tmp/users.json --project "$TGT_PROJ"
 
 echo "== Storage copy =="
 # Copy all objects between buckets (recursive, parallel)
-gsutil -m cp -R "gs://${SRC_BUCKET}/*" "gs://${TGT_BUCKET}/"
+gsutil -m cp -R "gs://\${SRC_BUCKET}/*" "gs://\${TGT_BUCKET}/"
 
 echo "Done."
 `;
@@ -57,7 +57,7 @@ export default function DeploymentScriptPage() {
     const { toast } = useToast();
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(deploymentScript);
+        navigator.clipboard.writeText(deploymentScript.replace(/\\\$/g, '$')); // Remove escapes before copying
         toast({
             title: "Copied to clipboard!",
             description: "The deployment script has been copied to your clipboard.",
