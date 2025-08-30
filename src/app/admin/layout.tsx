@@ -9,7 +9,6 @@ import type { ReactNode } from 'react';
 import { EditModeProvider, useEditMode } from '@/hooks/use-edit-mode';
 import { Edit } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { cookies } from 'next/headers';
 
 
 function AdminHeader() {
