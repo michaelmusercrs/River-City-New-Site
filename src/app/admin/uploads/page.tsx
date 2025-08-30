@@ -37,8 +37,7 @@ const websiteImageSlots = [
     { label: "Services - LeafX Gutter", value: "service-leafx" },
     { label: "Cert - Owens Corning", value: "cert-owens-corning" },
     { label: "Cert - IKO", value: "cert-iko" },
-    { label: "Cert - Boral", value: "cert-boral" },
-    { label: "Cert - Boral Steel", value: "cert-boral-steel" },
+    { label: "Cert - IKO CodePlus", value: "cert-iko-codeplus" },
     { label: "Cert - BBB", value: "cert-bbb" },
     { label: "Cert - Google Guaranteed", value: "cert-google" },
 ];
