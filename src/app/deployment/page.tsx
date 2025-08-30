@@ -100,7 +100,7 @@ if [[ "$ACTION" == "storage" || "$ACTION" == "all" ]]; then
     echo "== Storage Copy =="
     check_var "SRC_BUCKET"
     check_var "TGT_BUCKET"
-    echo "Copying from gs://\${SRC_BUCKET} to gs://\${TGT_BUCKET}..."
+    echo "Copying from gs://\${SRC_BUCKET} to gs://\${TGT_BUCKET}/..."
     gsutil -m cp -R "gs://\${SRC_BUCKET}/*" "gs://\${TGT_BUCKET}/"
     echo "=================="
 fi
@@ -235,3 +235,5 @@ export default function DeploymentScriptPage() {
     </div>
   );
 }
+
+    
