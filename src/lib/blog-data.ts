@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
     "title": "DIY vs. Calling River City: A Cost-Benefit Analysis",
     "date": "January 5, 2024",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-diy-vs-professional-roof-repair.png",
     "data_ai_hint": "roofing tools",
     "excerpt": "Considering a DIY roof fix? We break down when it's safe to do it yourself and when you absolutely must call in the pros.",
     "content": "While fixing a single loose shingle might seem like a simple weekend task, most roofing work is best left to licensed and insured professionals. Roofing is a dangerous job that requires specialized safety equipment and years of training. Our team at River City can accurately diagnose underlying issues a homeowner might miss, like hidden water damage or improper flashing. An improper repair can void your roof's warranty and often leads to more significant, costly damage down the road. In almost every case, the cost of a professional repair is a smart investment in your safety and your home's long-term health."

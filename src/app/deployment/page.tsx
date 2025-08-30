@@ -109,15 +109,15 @@ echo "Done."
 `;
 
 const envFileContent = `
-# Source Firebase Project Details
-SOURCE_PROJECT_ID=
-SOURCE_SITE_ID=
-SOURCE_BUCKET=
+# Source Firebase Project Details (Production)
+SOURCE_PROJECT_ID=prod-project-12345
+SOURCE_SITE_ID=prod-project-12345
+SOURCE_BUCKET=prod-project-12345.appspot.com
 
-# Target Firebase Project Details
-TARGET_PROJECT_ID=
-TARGET_SITE_ID=
-TARGET_BUCKET=
+# Target Firebase Project Details (Staging)
+TARGET_PROJECT_ID=staging-project-67890
+TARGET_SITE_ID=staging-project-67890
+TARGET_BUCKET=staging-project-67890.appspot.com
 
 # Action to perform: hosting | firestore | auth | storage | all
 DO=all
@@ -152,7 +152,7 @@ export default function DeploymentScriptPage() {
                         <ol className="list-decimal list-inside space-y-2 mt-2">
                             <li>Save the script below as a file, for example, <code>clone.sh</code>. Make it executable with <code>chmod +x clone.sh</code>.</li>
                             <li>Create a file named <code>.env</code> in the same directory as your script.</li>
-                            <li>Copy the content from the ".env File Example" card into your <code>.env</code> file and fill in your project details.</li>
+                            <li>Copy the content from the ".env File Example" card into your <code>.env</code> file and fill in your **actual** project details.</li>
                             <li>Run the script from your terminal: <code>./clone.sh</code>.</li>
                         </ol>
                       </AlertDescription>
