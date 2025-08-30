@@ -126,7 +126,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Busting Common Roofing Myths",
     "date": "September 21, 2023",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-common-roofing-myths.jpeg",
     "data_ai_hint": "question mark",
     "excerpt": "Can you just put new shingles over old ones? We debunk this and other common misconceptions.",
     "content": "There are many myths in the roofing world. One common one is that you can simply layer new shingles over old ones. While this is sometimes possible, it's often a bad idea as it can hide underlying deck problems and add excess weight to your roof structure. Another myth is that any small leak is a simple fix. In reality, a leak can be a sign of a much larger, systemic issue. Always get a professional opinion to avoid costly mistakes."
