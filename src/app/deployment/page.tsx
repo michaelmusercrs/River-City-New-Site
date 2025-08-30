@@ -4,10 +4,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Editor } from '@monaco-editor/react';
 import { Button } from '@/components/ui/button';
-import { Copy } from 'lucide-react';
+import { Copy, Terminal } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal } from 'lucide-react';
 
 const deploymentScript = `#!/usr/bin/env bash
 
@@ -128,7 +127,7 @@ export default function DeploymentScriptPage() {
     const { toast } = useToast();
 
     const handleCopy = (content: string, title: string) => {
-        navigator.clipboard.writeText(content.replace(/\\\$/g, '$')); // Remove escapes before copying
+        navigator.clipboard.writeText(content);
         toast({
             title: "Copied to clipboard!",
             description: `The ${title} has been copied to your clipboard.`,
@@ -182,7 +181,7 @@ export default function DeploymentScriptPage() {
                             height="60vh"
                             language="shell"
                             theme="vs-dark"
-                            value={deploymentScript.replace(/\\\$/g, '$')}
+                            value={deploymentScript}
                             options={{
                                 readOnly: true,
                                 domReadOnly: true,
