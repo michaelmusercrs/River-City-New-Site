@@ -99,6 +99,10 @@ export default function FileUploadPage() {
     handleFormSubmit(formData);
   }
 
+  const handleTabChange = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="container mx-auto py-12">
         <div className="w-full max-w-2xl mx-auto">
@@ -113,7 +117,7 @@ export default function FileUploadPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Tabs defaultValue="slots">
+                    <Tabs defaultValue="slots" onValueChange={handleTabChange}>
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="slots"><ImageIcon className="mr-2"/> Website Slots</TabsTrigger>
                             <TabsTrigger value="ai"><Sparkles className="mr-2"/> Smart Upload</TabsTrigger>
