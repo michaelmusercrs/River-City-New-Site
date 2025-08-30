@@ -5,24 +5,9 @@ import { teamMembers as getAllTeamMembers, teamCategories } from '@/lib/team-dat
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import fs from 'fs';
-import path from 'path';
-import { Badge } from '@/components/ui/badge';
 
-// Force the page to be dynamically rendered
+// Force the page to be dynamically rendered to ensure fresh data
 export const revalidate = 0;
-
-function getProfileImage(slug: string): string | null {
-  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-  const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-  for (const ext of extensions) {
-    const imagePath = path.join(uploadDir, `${slug}.${ext}`);
-    if (fs.existsSync(imagePath)) {
-      return `/uploads/${slug}.${ext}`;
-    }
-  }
-  return null;
-}
 
 export default async function ManageProfilesPage() {
   const allMembers = await getAllTeamMembers();
@@ -62,7 +47,7 @@ export default async function ManageProfilesPage() {
                       </thead>
                       <tbody>
                         {membersInCategory.map((member) => {
-                          const profileImage = member.profileImage || getProfileImage(member.slug);
+                          const profileImage = member.profileImage;
                           return (
                             <tr key={member.slug} className="border-b last:border-0">
                               <td className="p-4 text-center text-muted-foreground font-bold">{member.displayOrder}</td>
