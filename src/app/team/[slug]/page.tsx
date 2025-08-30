@@ -22,6 +22,7 @@ import { ReviewCard } from '@/components/ReviewCard';
 import { Badge } from '@/components/ui/badge';
 import type { TeamMember } from '@/lib/team-data-client';
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 
 
 async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
@@ -58,17 +59,19 @@ async function generateQrCodeDataUrl(vCard: string) {
 }
 
 
-export default function TeamMemberPage({ params }: { params: { slug:string } }) {
+export default function TeamMemberPage() {
+  const params = useParams();
+  const slug = params.slug as string;
   const [member, setMember] = useState<TeamMember | undefined>(undefined);
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
-  const [memberReviews, setMemberReviews] = useState(reviews.filter(r => r.teamMemberSlugs?.includes(params.slug)));
+  const [memberReviews, setMemberReviews] = useState(reviews.filter(r => r.teamMemberSlugs?.includes(slug)));
   const [clickCount, setClickCount] = useState(0);
   const [showGame, setShowGame] = useState(false);
   
   useEffect(() => {
     const fetchMemberData = async () => {
-      const memberData = getTeamMemberBySlug(params.slug);
+      const memberData = getTeamMemberBySlug(slug);
       if (memberData) {
         setMember(memberData);
 
@@ -96,8 +99,10 @@ export default function TeamMemberPage({ params }: { params: { slug:string } }) 
         }
       }
     };
-    fetchMemberData();
-  }, [params.slug]);
+    if (slug) {
+        fetchMemberData();
+    }
+  }, [slug]);
 
 
   const handleNameClick = () => {
