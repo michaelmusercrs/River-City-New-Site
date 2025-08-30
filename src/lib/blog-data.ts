@@ -86,7 +86,7 @@ export const blogPosts: BlogPost[] = [
     "title": "More Than Just Rain: The Crucial Role of Gutters",
     "date": "November 18, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-the-role-of-gutters.png",
     "data_ai_hint": "house gutters leaf guard",
     "excerpt": "Discover how a properly functioning gutter system protects your roof, foundation, and landscaping.",
     "content": "Gutters are the unsung heroes of your home's exterior. Their primary job is to channel water away from your roof and foundation. Without them, rainwater would erode the soil around your foundation, leading to cracks and structural instability. Clogged or damaged gutters can cause water to back up onto the roof, leading to rot and leaks. We offer both seamless gutter replacement and premium LeafX gutter protection systems to keep your gutters clean and functioning properly year-round."
