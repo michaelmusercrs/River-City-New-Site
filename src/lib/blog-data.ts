@@ -166,7 +166,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Roof Cleaning 101: Moss, Algae, and Stains",
     "date": "July 27, 2023",
     "author": "Maria Garcia",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-roof-cleaning-101.jpeg",
     "data_ai_hint": "clean roof",
     "excerpt": "Those dark streaks on your roof aren't just ugly; they can cause damage. Learn how to clean your roof safely.",
     "content": "The black streaks often seen on roofs are a type of algae that feeds on the limestone filler in asphalt shingles. Moss can also grow, trapping moisture against the roof surface and leading to deterioration. While it's tempting to pressure wash these away, this can damage the shingles. A gentle cleaning with a specific roof cleaning solution is the safest and most effective method. For heavy growth or steep roofs, it's always best to hire a professional."
