@@ -1,4 +1,5 @@
 
+
 'use server';
 
 import { writeFile, readFile, stat, mkdir, unlink } from 'fs/promises';
@@ -20,7 +21,7 @@ async function pathExists(path: string) {
 
 // Helper to find an existing image for a slug/slot, trying multiple extensions
 function findExistingImage(directory: string, name: string): string | null {
-    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico'];
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
         // Use synchronous check here as it's a simple, one-off check on the server
@@ -66,7 +67,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
     const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
-    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'pdf', 'doc', 'docx'];
     if (!allowedExtensions.includes(extension)) {
         return { success: false, message: `Invalid file type. Please upload one of: ${allowedExtensions.join(', ')}` };
     }

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useRef, useMemo } from 'react';
@@ -153,7 +154,7 @@ export default function FileUploadPage() {
                                         </div>
                                         <div className="space-y-2">
                                             <Label htmlFor="slot-file">Image File</Label>
-                                            <Input id="slot-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg, image/gif, image/webp" />
+                                            <Input id="slot-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,.pdf,.doc,.docx" />
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -169,7 +170,7 @@ export default function FileUploadPage() {
                                     <CardContent className="pt-6 space-y-4">
                                          <div className="space-y-2">
                                             <Label htmlFor="ai-file">Image for AI Classification</Label>
-                                            <Input id="ai-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg, image/gif, image/webp" />
+                                            <Input id="ai-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,.pdf,.doc,.docx" />
                                         </div>
                                         <div className="space-y-2">
                                             <Label htmlFor="prompt">AI Prompt (Optional)</Label>
