@@ -41,6 +41,7 @@ const websiteImageSlots = [
     { label: "Cert - BBB", value: "cert-bbb" },
     { label: "Cert - Google Guaranteed", value: "cert-google" },
     { label: "Cert - Boral", value: "cert-boral" },
+    { label: "Cert - PROCAT", value: "cert-procat" },
 ];
 
 const blogImageSlots = blogPosts.map(post => ({

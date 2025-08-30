@@ -14,6 +14,8 @@ const certifications = [
     { name: "IKO CodePlus Certified", href: "/iko-codeplus", imageSlot: "cert-iko-codeplus" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" },
     { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", imageSlot: "cert-google" },
+    { name: "Boral", href: "#", imageSlot: "cert-boral" },
+    { name: "PROCAT", href: "#", imageSlot: "cert-procat" },
 ];
 
 function getStaticImage(imageSlot: string): string {
@@ -117,7 +119,7 @@ export default function AboutPage() {
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Certifications & Partnerships
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center justify-center max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center justify-center max-w-6xl mx-auto">
             {certifications.map(cert => {
               const certImage = getStaticImage(cert.imageSlot);
               return (
