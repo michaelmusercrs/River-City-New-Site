@@ -96,7 +96,7 @@ export const blogPosts: BlogPost[] = [
     "title": "How to Prepare Your Roof for the Winter Months",
     "date": "November 2, 2023",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-preparing-your-roof-for-winter.jpg",
     "data_ai_hint": "snowy roof",
     "excerpt": "A pre-winter checkup is your best defense against ice dams, heavy snow loads, and winter leaks.",
     "content": "Winter can be tough on your roof. Before the first snowfall, it’s essential to have it inspected. This includes cleaning out gutters to prevent ice dams, which occur when melted snow refreezes at the edge of the roof and blocks proper drainage. Check for and repair any loose or damaged shingles, and ensure your attic has proper insulation and ventilation. These steps can prevent major headaches when the temperatures drop."
