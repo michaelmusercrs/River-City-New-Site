@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Choosing the Right Roofing Material For Your North Alabama Home",
     "date": "March 15, 2024",
     "author": "Chris Muse",
-    "image": "/uploads/blog-choosing-the-right-roofing-material.webp",
+    "image": "/uploads/blog-choosing-the-right-roofing-material.png",
     "data_ai_hint": "roofing materials",
     "excerpt": "From classic asphalt shingles to durable metal roofing, we help you navigate the best options for our local climate.",
     "content": "When it comes to protecting your home here in North Alabama, the right roofing material is crucial. Your roof has to stand up to our hot summers, heavy rains, and the occasional hailstorm. At River City Roofing Solutions, we work with top manufacturers like Owens Corning and IKO to provide materials that offer the best blend of durability, aesthetics, and value. Whether you're considering traditional asphalt shingles that fit any budget or a long-lasting metal roof for ultimate protection, we'll walk you through the pros and cons to find the perfect fit for your home."
