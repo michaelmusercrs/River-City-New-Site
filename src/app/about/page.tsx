@@ -11,6 +11,7 @@ import path from 'path';
 const certifications = [
     { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors/contractor-profile/226982", imageSlot: "cert-owens-corning" },
     { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" },
+    { name: "IKO CodePlus Certified", href: "/iko-codeplus", imageSlot: "cert-iko-codeplus" },
     { name: "Boral Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral" },
     { name: "Boral Steel Roofing Partner", href: "https://www.westlakebldg.com/boral-roofing", imageSlot: "cert-boral-steel" },
     { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" },
@@ -118,11 +119,11 @@ export default function AboutPage() {
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Certifications & Partnerships
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 items-center justify-center max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center justify-center max-w-6xl mx-auto">
             {certifications.map(cert => {
               const certImage = getStaticImage(cert.imageSlot);
               return (
-              <Link key={cert.name} href={cert.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
+              <Link key={cert.name} href={cert.href} target={cert.href.startsWith('http') ? '_blank' : '_self'} rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
                   <Image
                       src={certImage}
                       alt={cert.name}
