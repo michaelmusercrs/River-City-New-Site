@@ -116,7 +116,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Integrating Solar Panels with Your Roof",
     "date": "October 5, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-benefits-of-solar-panels.png",
     "data_ai_hint": "solar panels",
     "excerpt": "Thinking about going solar? Here’s what you need to know about installing panels on your roof.",
     "content": "Solar panels are a great way to reduce your energy bills and your carbon footprint. Before installation, it’s crucial to ensure your roof is in good condition and can support the weight of the panels. A roof with at least 10-15 years of life left is ideal. The installation process involves mounting a racking system and attaching the panels, always ensuring that all penetrations are properly sealed to prevent leaks. Consulting with both a roofing expert and a solar installer is the best way to ensure a successful project."

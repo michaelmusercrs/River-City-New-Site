@@ -7,7 +7,7 @@ import { join } from 'path';
 import { revalidatePath } from 'next/cache';
 import { classifyImage } from '@/ai/flows/classify-image-flow';
 import { teamMembers as clientTeamMembers } from '@/lib/team-data-client';
-import { blogPosts } from '@/lib/blog-data';
+import { blogPosts, type BlogPost } from '@/lib/blog-data';
 
 // Helper function to check if a file/directory exists
 async function pathExists(path: string) {
@@ -34,23 +34,23 @@ function findExistingImage(directory: string, name: string): string | null {
 
 
 // Helper function to update a data file (like blog-data.ts)
-async function updateDataFile(filePath: string, variableName: string, updatedData: any[]) {
-    const originalContent = await readFile(filePath, 'utf-8');
-    const stringifiedData = JSON.stringify(updatedData, null, 2);
-    // This regex is designed to be more robust
-    const regex = new RegExp(`(export const ${variableName}: [a-zA-Z<>_\\s]+\\[\\] =) ([\\s\\S]*?);`, 's');
-    
-    if (regex.test(originalContent)) {
-        const newContent = originalContent.replace(regex, `$1 ${stringifiedData};`);
-        await writeFile(filePath, newContent, 'utf-8');
-    } else {
-        console.warn(`Could not find variable declaration for "${variableName}" in ${filePath}. File not updated.`);
-        // Fallback for safety, though less ideal
-        const fallbackRegex = new RegExp(`(export const ${variableName})`, 's');
-        if(!fallbackRegex.test(originalContent)){
-           throw new Error(`Could not find variable declaration for "${variableName}" in ${filePath}`);
-        }
-    }
+async function updateDataFile(filePath: string, updatedData: BlogPost[]) {
+    const fileContent = `
+export interface BlogPost {
+  slug: string;
+  title: string;
+  date: string;
+  author: string;
+  image: string;
+  data_ai_hint: string;
+  content: string;
+  excerpt: string;
+}
+
+export const blogPosts: BlogPost[] = ${JSON.stringify(updatedData, null, 2)};
+`.trim();
+
+    await writeFile(filePath, fileContent, 'utf-8');
 }
 
 // Main consolidated upload action
@@ -105,7 +105,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
                 const updatedBlogPosts = [...blogPosts];
                 updatedBlogPosts[postIndex].image = publicPath;
                 const blogDataPath = join(process.cwd(), 'src', 'lib', 'blog-data.ts');
-                await updateDataFile(blogDataPath, 'blogPosts', updatedBlogPosts);
+                await updateDataFile(blogDataPath, updatedBlogPosts);
                 revalidatePath('/blog');
                 revalidatePath(`/blog/${slug}`);
             } else {
@@ -168,3 +168,4 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     return { success: false, message: 'An unknown error occurred during file upload.' };
   }
 }
+
