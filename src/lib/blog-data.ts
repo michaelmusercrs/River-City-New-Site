@@ -1,4 +1,3 @@
-
 export interface BlogPost {
   slug: string;
   title: string;
@@ -136,7 +135,7 @@ export const blogPosts: BlogPost[] = [
     "title": "The Overlooked Importance of Attic Ventilation",
     "date": "September 7, 2023",
     "author": "Maria Garcia",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-attic-ventilation-importance.png",
     "data_ai_hint": "house attic",
     "excerpt": "Proper ventilation is crucial for your roof's health and your home's energy efficiency.",
     "content": "A well-ventilated attic helps regulate the temperature and moisture levels in your home. In the summer, it allows hot air to escape, reducing the load on your air conditioning system. In the winter, it helps prevent moisture buildup that can lead to mold, mildew, and rot. Proper ventilation also prevents the formation of ice dams by keeping the roof deck cool. A balance of intake and exhaust vents is key to an effective system."
@@ -176,7 +175,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Modern Solutions for Flat and Low-Slope Roofs",
     "date": "July 13, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-flat-roof-solutions.png",
     "data_ai_hint": "flat roof",
     "excerpt": "Flat roofs have unique challenges. Explore modern materials like TPO, EPDM, and PVC roofing.",
     "content": "Flat roofs require a continuous, waterproof membrane to prevent leaks, as they don't shed water like pitched roofs. Modern materials like TPO (Thermoplastic Olefin) and EPDM (Ethylene Propylene Diene Monomer) offer excellent durability and resistance to the elements. These materials come in large rolls, minimizing seams where leaks could occur. They are a significant improvement over traditional tar and gravel roofs, offering better longevity and performance."
@@ -196,7 +195,7 @@ export const blogPosts: BlogPost[] = [
     "title": "An Introduction to Green and Living Roofs",
     "date": "June 15, 2023",
     "author": "Maria Garcia",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/blog-green-roofs-explained.png",
     "data_ai_hint": "green roof",
     "excerpt": "A green roof is more than just a garden in the sky. Learn about the environmental and financial benefits.",
     "content": "A green roof, or living roof, is a roof partially or completely covered with vegetation planted over a waterproofing membrane. They provide numerous benefits, including improved stormwater management, better insulation for the building, and the creation of a habitat for wildlife. They can also extend the life of the roof membrane by protecting it from UV radiation. While a significant investment, green roofs are a beautiful and sustainable choice for the right building."
