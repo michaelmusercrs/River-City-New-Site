@@ -47,11 +47,11 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
         <EditModeProvider>
             <Header />
-            <BitcoinPayButton />
+            {/* <BitcoinPayButton /> */}
             <main className="flex-grow">
               {children}
             </main>
-            <Chatbot />
+            {/* <Chatbot /> */}
             <Footer />
             <Toaster />
         </EditModeProvider>
