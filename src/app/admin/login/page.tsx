@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
                 name="password"
                 type="password"
                 required
-                defaultValue="password"
+                defaultValue="Mouse!3325"
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>

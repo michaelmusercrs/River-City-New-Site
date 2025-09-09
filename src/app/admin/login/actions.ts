@@ -11,7 +11,7 @@ export async function login(formData: FormData) {
   // WARNING: This is a temporary and insecure login mechanism.
   // In a production environment, you should use a secure authentication provider
   // like Firebase Authentication and store user sessions properly.
-  if (username === 'admin' && password === 'password') {
+  if (username === 'admin' && password === 'Mouse!3325') {
     cookies().set('session', 'true', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
