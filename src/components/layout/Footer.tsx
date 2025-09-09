@@ -60,12 +60,6 @@ export default function Footer() {
             <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
               <Link href="/privacy-policy">Privacy Policy</Link>
             </Button>
-             <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
-              <Link href="/deployment">Deployment Script</Link>
-            </Button>
-            <Button asChild variant="link" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
-              <Link href="/admin">not here</Link>
-            </Button>
           </div>
         </div>
       </div>
