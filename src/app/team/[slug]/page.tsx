@@ -63,7 +63,6 @@ export default function TeamMemberPage() {
   const params = useParams();
   const slug = params.slug as string;
   const [member, setMember] = useState<TeamMember | undefined>(undefined);
-  const [profileImage, setProfileImage] = useState<string | null>(null);
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
   const [memberReviews, setMemberReviews] = useState(reviews.filter(r => r.teamMemberSlugs?.includes(slug)));
   const [clickCount, setClickCount] = useState(0);
@@ -74,20 +73,6 @@ export default function TeamMemberPage() {
       const memberData = getTeamMemberBySlug(slug);
       if (memberData) {
         setMember(memberData);
-
-        const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-        let foundImage: string | null = null;
-        for (const ext of extensions) {
-            const imagePath = `/uploads/${memberData.slug}.${ext}`;
-            try {
-                const res = await fetch(imagePath, { method: 'HEAD' });
-                if (res.ok) {
-                    foundImage = imagePath;
-                    break;
-                }
-            } catch (e) { /* ignore */ }
-        }
-        setProfileImage(foundImage);
 
         if (memberData.phone && memberData.altEmail) {
             const host = window.location.host;
@@ -127,6 +112,8 @@ export default function TeamMemberPage() {
     );
   }
 
+  const profileImage = member.profileImage;
+
   const GameComponent = () => (
      <div className="mt-6">
       <Link href={member.gameUrl!} target="_blank" title="Play a Game!">
@@ -158,7 +145,7 @@ export default function TeamMemberPage() {
                   <CardContent className="pt-6 flex flex-col items-center text-center">
                       <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
                           {profileImage ? (
-                            <AvatarImage src={profileImage} alt={member.name} className="object-cover" />
+                            <AvatarImage src={`${profileImage}?t=${new Date().getTime()}`} alt={member.name} className="object-cover" />
                           ) : (
                             <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
                           )}
@@ -267,3 +254,5 @@ export default function TeamMemberPage() {
     </div>
   );
 }
+
+    
