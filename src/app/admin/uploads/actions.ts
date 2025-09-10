@@ -20,12 +20,11 @@ async function pathExists(path: string) {
 }
 
 // Helper to find an existing image for a slug/slot, trying multiple extensions
-function findExistingImage(directory: string, name: string): string | null {
+async function findExistingImage(directory: string, name: string): Promise<string | null> {
     const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico'];
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
-        // Use synchronous check here as it's a simple, one-off check on the server
-        if (require('fs').existsSync(fullPath)) {
+        if (await pathExists(fullPath)) {
             return fullPath;
         }
     }
@@ -86,7 +85,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         let targetDir = uploadDir;
         
         // Remove old image if it exists with a different extension
-        const oldImageFullPath = findExistingImage(uploadDir, imageSlot);
+        const oldImageFullPath = await findExistingImage(uploadDir, imageSlot);
         if (oldImageFullPath) {
             await unlink(oldImageFullPath);
         }
@@ -168,4 +167,5 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     return { success: false, message: 'An unknown error occurred during file upload.' };
   }
 }
+
 
