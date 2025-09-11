@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles, Image as ImageIcon, User } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { uploadFile } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { blogPosts } from '@/lib/blog-data';
+import { teamMembers } from '@/lib/team-data-client';
 
 type UploadResult = {
   fileName: string;
@@ -26,7 +27,6 @@ type UploadResult = {
 };
 
 const websiteImageSlots = [
-    { label: "General", value: "general-purpose" },
     { label: "Main Logo (Header/Footer)", value: "main-logo" },
     { label: "Homepage Hero Image", value: "hero-main" },
     { label: "Homepage About Teaser", value: "about-teaser" },
@@ -48,6 +48,11 @@ const websiteImageSlots = [
 const blogImageSlots = blogPosts.map(post => ({
     label: post.title,
     value: `blog-${post.slug}`
+}));
+
+const teamProfileSlots = teamMembers.map(member => ({
+    label: member.name,
+    value: `profile-${member.slug}`
 }));
 
 
@@ -115,7 +120,7 @@ export default function FileUploadPage() {
                         File Uploads
                     </CardTitle>
                     <CardDescription>
-                        Use this page to upload images. Use "Website Slots" for specific images like logos or page banners, and "Smart Upload" for general project photos.
+                        Use "Website Slots" for specific images like logos, page banners, or team photos. Use "Smart Upload" for general project photos.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -135,9 +140,15 @@ export default function FileUploadPage() {
                                                 <SelectTrigger>
                                                     <SelectValue placeholder="Select a destination for the image..." />
                                                 </SelectTrigger>
-                                                <SelectContent>
+                                                <SelectContent className="max-h-96">
                                                     <SelectGroup>
-                                                        <SelectLabel>Website Images</SelectLabel>
+                                                        <SelectLabel><User className="inline-block h-4 w-4 mr-2"/>Team Member Profiles</SelectLabel>
+                                                        {teamProfileSlots.map(slot => (
+                                                            <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
+                                                        ))}
+                                                    </SelectGroup>
+                                                    <SelectGroup>
+                                                        <SelectLabel><ImageIcon className="inline-block h-4 w-4 mr-2"/>Website Images</SelectLabel>
                                                         {websiteImageSlots.map(slot => (
                                                             <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
                                                         ))}

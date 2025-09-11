@@ -6,7 +6,7 @@ import { writeFile, readFile, stat, mkdir, unlink } from 'fs/promises';
 import { join } from 'path';
 import { revalidatePath } from 'next/cache';
 import { classifyImage } from '@/ai/flows/classify-image-flow';
-import { teamMembers as serverTeamMembers } from '@/lib/team-data'; // Use server-side data fetch
+import { dataDirectory, clearTeamMembersCache, type TeamMember } from '@/lib/team-data';
 import { blogPosts, type BlogPost } from '@/lib/blog-data';
 
 // Helper function to check if a file/directory exists
@@ -83,9 +83,35 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         let filename: string;
         let publicPath: string;
         let targetDir = uploadDir;
+        let slotName = imageSlot;
         
-        // Remove old image if it exists with a different extension
-        const oldImageFullPath = await findExistingImage(uploadDir, imageSlot);
+        // Handle Team Member profile images specifically
+        if (imageSlot.startsWith('profile-')) {
+            const slug = imageSlot.replace('profile-', '');
+            slotName = slug; // The base filename for the member is their slug
+            const memberFilePath = join(dataDirectory, `${slug}.json`);
+
+            if (!await pathExists(memberFilePath)) {
+                 return { success: false, message: `Team member with slug '${slug}' not found.` };
+            }
+            
+            const oldImageFullPath = await findExistingImage(uploadDir, slotName);
+            if (oldImageFullPath) {
+                await unlink(oldImageFullPath);
+            }
+
+            publicPath = `/uploads/${slotName}.${extension}`;
+            const memberData = JSON.parse(await readFile(memberFilePath, 'utf-8')) as TeamMember;
+            memberData.profileImage = publicPath;
+            await writeFile(memberFilePath, JSON.stringify(memberData, null, 2), 'utf-8');
+            clearTeamMembersCache();
+
+            revalidatePath('/team', 'layout');
+            revalidatePath(`/team/${slug}`, 'page');
+            revalidatePath('/admin/profiles', 'layout');
+        }
+
+        const oldImageFullPath = await findExistingImage(uploadDir, slotName);
         if (oldImageFullPath) {
             await unlink(oldImageFullPath);
         }
@@ -111,8 +137,8 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
                  return { success: false, message: `Blog post with slug '${slug}' not found.` };
             }
         } else {
-             // Covers other website slots e.g. 'about-owners'
-            filename = `${imageSlot}.${extension}`;
+             // Covers other website slots e.g. 'about-owners' and the new profile slots
+            filename = `${slotName}.${extension}`;
             publicPath = `/uploads/${filename}`;
         }
         
@@ -128,7 +154,6 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     
     // --- AI-based Classification for general images ---
     const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
-    const allMembers = await serverTeamMembers(); // Use server-side data
     const classification = await classifyImage({
       photoDataUri: dataUri,
       prompt: prompt,
@@ -145,7 +170,6 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         message = `AI classified image as QR code. Saved to ${publicPath}. You can now use this path.`;
     } else {
        // All other types are treated as general/project photos.
-       // The AI is now instructed not to classify team photos as 'general'
        finalFilename = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
        publicPath = `/uploads/${finalFilename}`;
        message = `AI classified image as general/project photo. Saved to ${publicPath}. Use the 'Website Image Slots' tab for specific updates.`;
