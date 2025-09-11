@@ -45,7 +45,7 @@ export default function Footer() {
             <h3 className="font-headline text-lg font-semibold mb-2">Follow Us</h3>
             <div className="flex justify-center md:justify-start space-x-4">
               {socialLinks.map((social) => (
-                <Link key={social.name} href={social.href} passHref>
+                <Link key={social.name} href={social.href} passHref target="_blank" rel="noopener noreferrer">
                   <Button variant="ghost" size="icon" aria-label={social.name}>
                     <social.icon className="h-5 w-5 text-muted-foreground hover:text-primary transition-colors" />
                   </Button>
