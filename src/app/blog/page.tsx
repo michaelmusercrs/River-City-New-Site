@@ -24,12 +24,10 @@ export default function BlogPage() {
               <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-2">
                 <div className="w-full h-56 relative">
                   <Image
-                    src={post.image || 'https://placehold.co/400x250.png'}
+                    src={post.image || `https://picsum.photos/seed/${post.slug}/400/250`}
                     alt={post.title}
-                    width={400}
-                    height={250}
+                    fill
                     className="w-full h-full object-cover"
-                    
                   />
                 </div>
                 <CardHeader>

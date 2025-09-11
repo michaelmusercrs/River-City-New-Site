@@ -1,3 +1,4 @@
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -105,7 +106,7 @@ export const blogPosts: BlogPost[] = [
     "title": "What to Expect During Your River City Roof Replacement",
     "date": "October 19, 2023",
     "author": "Chris Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/roof-construction.png",
     "data_ai_hint": "roof construction",
     "excerpt": "From tear-off to final inspection, we walk you through our professional and efficient roof replacement process.",
     "content": "A full roof replacement is a significant undertaking, but at River City Roofing Solutions, we’ve refined our process to be as smooth and stress-free as possible for you. Here’s what you can expect: First, our production manager will coordinate the delivery of top-quality materials and a dumpster. Our crew then carefully protects your landscaping and property. We tear off the old roofing, inspect the underlying wood deck for any rot or damage, and replace it as needed. Next, we install a complete, modern roofing system—from underlayment and flashing to the shingles themselves. The process can be noisy, but our professional team works efficiently and performs a meticulous cleanup at the end of each day. We finish with a final inspection to ensure everything meets our high standards and is backed by our 5-year workmanship warranty."
@@ -155,7 +156,7 @@ export const blogPosts: BlogPost[] = [
     "title": "How to Choose the Right Roofing Contractor in North Alabama",
     "date": "August 10, 2023",
     "author": "Michael Muse",
-    "image": "https://placehold.co/1200x600.png",
+    "image": "/uploads/roofer-handshake.png",
     "data_ai_hint": "roofer handshake",
     "excerpt": "Finding a trustworthy, local contractor is the most important step. Here are the questions you need to ask.",
     "content": "Choosing the right contractor is as important as the materials you select. Here are key things to look for: First, ensure they are fully licensed and insured in Alabama. This protects you from liability. Second, look for a contractor with a strong local reputation and check their reviews on Google and the BBB. Third, ask for a detailed, written estimate that clearly outlines the scope of work, materials, timeline, and costs. A trustworthy contractor like River City Roofing Solutions will be transparent, communicative, and never pressure you. With over 40 years of combined experience and thousands of roofs inspected right here in North Alabama, we have built our business on honesty and integrity. We're proud of our work and stand behind it with a 5-year workmanship warranty."

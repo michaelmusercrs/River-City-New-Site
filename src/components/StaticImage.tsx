@@ -2,38 +2,28 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
 import imageData from '@/lib/placeholder-images.json';
 import { cn } from '@/lib/utils';
+import type { ComponentProps } from 'react';
 
 type ImageKeys = keyof typeof imageData;
 
-interface StaticImageProps {
+interface StaticImageProps extends Omit<ComponentProps<typeof Image>, 'src' | 'alt'> {
   imageSlot: ImageKeys;
   alt: string;
-  width?: number;
-  height?: number;
-  fill?: boolean;
-  className?: string;
-  [key: string]: any;
 }
 
-const placeholderImage = 'https://placehold.co/600x400.png';
-
-export default function StaticImage({ imageSlot, alt, width, height, fill = false, className, ...props }: StaticImageProps) {
-  const [imgSrc, setImgSrc] = useState(imageData[imageSlot]?.src || placeholderImage);
+export default function StaticImage({ imageSlot, alt, className, ...props }: StaticImageProps) {
+  const imageInfo = imageData[imageSlot];
+  
+  // Use the src from the JSON file, or a fallback if it's missing.
+  const src = imageInfo?.src ?? `https://picsum.photos/seed/${imageSlot}/600/400`;
 
   return (
     <Image
-      src={imgSrc}
+      src={src}
       alt={alt}
-      width={fill ? undefined : width}
-      height={fill ? undefined : height}
-      fill={fill}
       className={cn(className)}
-      onError={() => {
-        setImgSrc(placeholderImage);
-      }}
       {...props}
     />
   );

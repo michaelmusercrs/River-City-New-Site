@@ -58,11 +58,12 @@ function BlogHeroImage({ post }: { post: BlogPost }) {
         <div className="relative h-[50vh] w-full flex items-center justify-center text-center text-white group">
           <div className="absolute inset-0 bg-black/60 z-10" />
           <Image
-              src={`${post.image || 'https://placehold.co/1920x600.png'}?t=${new Date().getTime()}`}
+              src={`${post.image || `https://picsum.photos/seed/${post.slug}/1920/600`}`}
               alt={post.title}
               fill
               className="absolute inset-0 z-0 w-full h-full object-cover"
               key={post.image}
+              priority
           />
           <div className="z-20 container mx-auto px-4">
               <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter mb-4">
@@ -120,7 +121,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   <div className="border rounded-lg overflow-hidden h-full transition-all duration-300 hover:border-primary/50 transform hover:-translate-y-1">
                     <div className="w-full h-40 relative">
                        <Image 
-                        src={related.image || `https://placehold.co/400x200.png`} 
+                        src={related.image || `https://picsum.photos/seed/${related.slug}/400/200`} 
                         alt={related.title} 
                         fill
                         className="w-full h-full object-cover"
