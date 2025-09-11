@@ -99,8 +99,9 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
             if (oldImageFullPath) {
                 await unlink(oldImageFullPath);
             }
-
-            publicPath = `/uploads/${slotName}.${extension}`;
+            
+            filename = `${slotName}.${extension}`;
+            publicPath = `/uploads/${filename}`;
             const memberData = JSON.parse(await readFile(memberFilePath, 'utf-8')) as TeamMember;
             memberData.profileImage = publicPath;
             await writeFile(memberFilePath, JSON.stringify(memberData, null, 2), 'utf-8');
@@ -109,6 +110,14 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
             revalidatePath('/team', 'layout');
             revalidatePath(`/team/${slug}`, 'page');
             revalidatePath('/admin/profiles', 'layout');
+             const path = join(targetDir, filename);
+            await writeFile(path, buffer);
+            
+            const message = `Successfully updated the profile image for: ${memberData.name}.`;
+            revalidatePath('/', 'layout'); // Revalidate all pages to be safe
+            
+            console.log(`File uploaded for slot '${imageSlot}' to ${path}`);
+            return { success: true, path: publicPath, message };
         }
 
         const oldImageFullPath = await findExistingImage(uploadDir, slotName);
