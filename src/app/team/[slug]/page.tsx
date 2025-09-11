@@ -23,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import type { TeamMember } from '@/lib/team-data-client';
 import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
+import StaticImage from '@/components/StaticImage';
 
 
 async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
@@ -97,7 +98,7 @@ export default function TeamMemberPage() {
     );
   }
 
-  const profileImage = member.profileImage;
+  const profileImageSlot = `profile-${member.slug}`;
 
   return (
     <div>
@@ -113,10 +114,10 @@ export default function TeamMemberPage() {
               <Card className="bg-card">
                   <CardContent className="pt-6 flex flex-col items-center text-center">
                       <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
-                          {profileImage ? (
-                            <AvatarImage src={`${profileImage}?t=${new Date().getTime()}`} alt={member.name} className="object-cover" />
+                          {member.profileImage ? (
+                            <StaticImage imageSlot={profileImageSlot as any} alt={member.name} className="object-cover w-full h-full" width={192} height={192} />
                           ) : (
-                            <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
+                             <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
                           )}
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>

@@ -71,5 +71,21 @@
   "iko-class4-hail": {
     "src": "/uploads/iko-class4-hail.png",
     "hint": "severe storm hail"
+  },
+  "profile-brendon": {
+    "src": "/uploads/brendon.png",
+    "hint": "brendon profile"
+  },
+  "profile-sara-hill": {
+    "src": "/uploads/sara-hill.png",
+    "hint": "sara hill profile"
+  },
+  "profile-destin": {
+    "src": "/uploads/destin.png",
+    "hint": "destin profile"
+  },
+  "profile-aaron": {
+    "src": "/uploads/aaron.png",
+    "hint": "aaron profile"
   }
 }

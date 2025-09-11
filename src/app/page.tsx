@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { blogPosts } from '@/lib/blog-data';
 import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck } from 'lucide-react';
 import LoadingScreen from '@/components/LoadingScreen';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
@@ -52,6 +52,8 @@ export default function Home() {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const generalReviews = reviews.filter(r => !r.teamMemberSlugs || r.teamMemberSlugs.length === 0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
 
 
   useEffect(() => {
@@ -72,6 +74,30 @@ export default function Home() {
     return () => clearInterval(interval);
   }, [loading]);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleVideoEnd = () => {
+      if (!hasPlayedOnce) {
+        video.pause();
+        setHasPlayedOnce(true);
+      }
+    };
+    
+    // Play once and stop logic
+    video.addEventListener('ended', handleVideoEnd);
+
+    // Ensure it plays on load
+    video.play().catch(error => {
+      console.error("Video autoplay failed:", error);
+    });
+    
+    return () => {
+      video.removeEventListener('ended', handleVideoEnd);
+    };
+  }, [hasPlayedOnce]);
+
   if (loading) {
     return <LoadingScreen />;
   }
@@ -79,15 +105,20 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[70vh] w-full flex items-center justify-center text-center text-white">
+      <section className="relative h-[70vh] w-full flex items-center justify-center text-center text-white overflow-hidden">
         <div className="absolute inset-0 bg-black/60 z-10" />
-        <StaticImage
-          imageSlot="hero-main"
-          alt="Modern house roof"
-          fill
-          className="absolute inset-0 z-0 w-full h-full object-cover"
-          priority
-        />
+        <video
+          ref={videoRef}
+          className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
+          autoPlay
+          muted
+          loop={!hasPlayedOnce}
+          playsInline
+        >
+          {/* To use your own video, upload it to public/ and change the src below */}
+          <source src="/uploads/hero-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
         <div className="z-20 container mx-auto px-4">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
             Your Local Roofing Professionals

@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Globe } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { TeamMember } from '@/lib/team-data-client';
+import StaticImage from '@/components/StaticImage';
 
 export default function TeamPage() {
   const [members, setMembers] = useState<TeamMember[]>([]);
@@ -50,14 +51,14 @@ export default function TeamPage() {
             <h2 className="font-headline text-3xl font-bold mb-8 text-center md:text-left border-b pb-4">{category}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {membersInCategory.map((member) => {
-                  const profileImage = member.profileImage;
+                  const profileImageSlot = `profile-${member.slug}`;
                   return (
                     <Link key={member.slug} href={`/team/${member.slug}`} className="group">
                       <Card className="text-center bg-card transform transition-all duration-300 hover:scale-105 hover:border-primary/50 flex flex-col h-full">
                         <CardContent className="pt-6 flex flex-col items-center flex-grow">
                           <Avatar className="w-32 h-32 mx-auto mb-4 border-4 border-primary/50">
-                             {profileImage ? (
-                                <AvatarImage src={`${profileImage}?t=${new Date().getTime()}`} alt={member.name} className="object-cover" />
+                             {member.profileImage ? (
+                                <StaticImage imageSlot={profileImageSlot as any} alt={member.name} className="object-cover w-full h-full" width={128} height={128} />
                               ) : (
                                 <AvatarImage src="https://placehold.co/128x128.png" alt={member.name} className="object-cover" />
                               )}
