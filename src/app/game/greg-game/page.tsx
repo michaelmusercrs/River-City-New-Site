@@ -6,6 +6,7 @@ const GregGamePage = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameStatusRef = useRef<HTMLDivElement>(null);
   const highScoresRef = useRef<HTMLDivElement>(null);
+  const gameLoopId = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,26 +39,22 @@ const GregGamePage = () => {
     shingleImg.src = 'https://placehold.co/20x20/2ecc71/FFFFFF?text=S';
 
     function drawPlayer() {
-      if (!ctx) return;
       ctx.drawImage(playerImg, player.x, player.y, player.width, player.height);
     }
 
     function drawNails() {
-      if (!ctx) return;
       nails.forEach(nail => {
         ctx.drawImage(nailImg, nail.x, nail.y, nail.width, nail.height);
       });
     }
 
     function drawShingles() {
-      if (!ctx) return;
       shingles.forEach(shingle => {
         ctx.drawImage(shingleImg, shingle.x, shingle.y, shingle.width, shingle.height);
       });
     }
 
     function drawScore() {
-      if (!ctx) return;
       ctx.fillStyle = 'white';
       ctx.font = '20px Arial';
       ctx.fillText('Shingles Laid: ' + score, 10, 30);
@@ -81,8 +78,8 @@ const GregGamePage = () => {
 
       nails.forEach(nail => (nail.y += NAIL_SPEED));
       shingles.forEach(shingle => (shingle.y += NAIL_SPEED / 2));
-      nails = nails.filter(nail => nail.y < BOARD_SIZE * TILE_SIZE);
-      shingles = shingles.filter(shingle => shingle.y < BOARD_SIZE * TILE_SIZE);
+      nails = nails.filter(nail => nail.y < canvas!.height);
+      shingles = shingles.filter(shingle => shingle.y < canvas!.height);
 
       shingles.forEach((shingle, index) => {
         if (player.x < shingle.x + shingle.width &&
@@ -105,7 +102,6 @@ const GregGamePage = () => {
     }
 
     function draw() {
-      if (!ctx) return;
       ctx.clearRect(0, 0, canvas!.width, canvas!.height);
       ctx.fillStyle = '#2c3e50';
       ctx.fillRect(0, 0, canvas!.width, canvas!.height);
@@ -119,7 +115,7 @@ const GregGamePage = () => {
       update(timestamp);
       draw();
       if (!gameOver) {
-        requestAnimationFrame(gameLoop);
+        gameLoopId.current = requestAnimationFrame(gameLoop);
       }
     }
 
@@ -162,14 +158,18 @@ const GregGamePage = () => {
         lastShingleTime = 0;
         keys = {};
         if (gameStatusRef.current) gameStatusRef.current.innerHTML = '';
-        requestAnimationFrame(gameLoop);
+        if(gameLoopId.current) cancelAnimationFrame(gameLoopId.current);
+        gameLoopId.current = requestAnimationFrame(gameLoop);
     }
     
     const newGameBtn = document.getElementById('newGameBtn');
     if(newGameBtn) newGameBtn.addEventListener('click', resetGame);
+    
+    const handleKeyDown = (e: KeyboardEvent) => (keys[e.key] = true);
+    const handleKeyUp = (e: KeyboardEvent) => (keys[e.key] = false);
 
-    window.addEventListener('keydown', e => (keys[e.key] = true));
-    window.addEventListener('keyup', e => (keys[e.key] = false));
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
 
     let allImages = [playerImg, nailImg, shingleImg];
     let loadedCount = 0;
@@ -177,17 +177,17 @@ const GregGamePage = () => {
       img.onload = () => {
         loadedCount++;
         if (loadedCount === allImages.length) {
-          requestAnimationFrame(gameLoop);
+          gameLoopId.current = requestAnimationFrame(gameLoop);
         }
       };
     });
      displayHighScores();
      
-     // Cleanup event listeners
      return () => {
         if(newGameBtn) newGameBtn.removeEventListener('click', resetGame);
-        window.removeEventListener('keydown', e => (keys[e.key] = true));
-        window.removeEventListener('keyup', e => (keys[e.key] = false));
+        window.removeEventListener('keydown', handleKeyDown);
+        window.removeEventListener('keyup', handleKeyUp);
+        if(gameLoopId.current) cancelAnimationFrame(gameLoopId.current);
      }
   }, []);
 

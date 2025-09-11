@@ -7,6 +7,7 @@ const RickGamePage = () => {
     const instructionsRef = useRef<HTMLDivElement>(null);
     const startButtonRef = useRef<HTMLButtonElement>(null);
     const statsRef = useRef<HTMLDivElement>(null);
+    const animationFrameId = useRef<number | null>(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -34,18 +35,16 @@ const RickGamePage = () => {
         let currentJob: any = null;
         let gameOver = false;
         let gameStarted = false;
-        let animationFrameId: number;
 
         const truckImg = new Image();
         truckImg.src = "https://placehold.co/40x25/3498db/FFFFFF?text=TRK";
 
         function draw() {
-            if (!ctx) return;
+            if (!ctx || !canvas) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = '#2c3e50';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Draw warehouse
             ctx.fillStyle = "#95a5a6";
             ctx.fillRect(warehouse.x, warehouse.y, warehouse.w, warehouse.h);
             ctx.fillStyle = "white";
@@ -53,7 +52,6 @@ const RickGamePage = () => {
             ctx.textAlign = "center";
             ctx.fillText(warehouse.name, warehouse.x + warehouse.w / 2, warehouse.y - 5);
 
-            // Draw suppliers
             suppliers.forEach(s => {
                 ctx.fillStyle = s.color;
                 ctx.fillRect(s.x, s.y, s.w, s.h);
@@ -63,7 +61,6 @@ const RickGamePage = () => {
                 ctx.fillText(`Stock: ${s.stock}`, s.x + s.w / 2, s.y + s.h + 15);
             });
 
-            // Draw trucks
             trucks.forEach(t => {
                 ctx.drawImage(truckImg, t.x, t.y, 40, 25);
                 if (t.cargo) {
@@ -77,6 +74,7 @@ const RickGamePage = () => {
         }
 
         function updateStats() {
+            if(!stats) return;
             stats.innerHTML = `
                 Money: <span style="color: #2ecc71">$${money}</span> |
                 Score: <span style="color: #f1c40f">${score}</span> |
@@ -93,7 +91,6 @@ const RickGamePage = () => {
         function update(deltaTime: number) {
             if (!gameStarted || gameOver) return;
 
-            // Move trucks
             trucks.forEach((t, i) => {
                 const target = t.target;
                 const dx = target.x - t.x;
@@ -104,11 +101,11 @@ const RickGamePage = () => {
                     if (t.target === warehouse) {
                         if (t.cargo) inventory[t.cargo as keyof typeof inventory]++;
                         trucks.splice(i, 1);
-                    } else { // at supplier
-                        t.target = warehouse; // Send back to warehouse
+                    } else { 
+                        t.target = warehouse;
                         t.cargo = target.name;
                         t.color = target.color;
-                        money -= 50; // Fuel cost
+                        money -= 50;
                     }
                 } else {
                     t.x += (dx / dist) * 2;
@@ -116,7 +113,6 @@ const RickGamePage = () => {
                 }
             });
             
-            // Replenish suppliers
             suppliers.forEach(s => {
                 s.timer += deltaTime;
                 if (s.timer > 5000) {
@@ -125,9 +121,8 @@ const RickGamePage = () => {
                 }
             });
 
-            // Handle jobs
             jobTimer += deltaTime;
-            if (jobTimer > 10000) { // New job every 10s
+            if (jobTimer > 10000) { 
                 jobTimer = 0;
                 if (!currentJob) {
                     const type = suppliers[Math.floor(Math.random() * suppliers.length)].name;
@@ -150,8 +145,8 @@ const RickGamePage = () => {
             draw();
         }
 
-        function handleClick(e: MouseEvent) {
-            if (!gameStarted || gameOver) return;
+        const handleClick = (e: MouseEvent) => {
+            if (!gameStarted || gameOver || !canvas) return;
             const rect = canvas.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
@@ -159,7 +154,7 @@ const RickGamePage = () => {
             suppliers.forEach(s => {
                 if (mouseX > s.x && mouseX < s.x + s.w && mouseY > s.y && mouseY < s.y + s.h) {
                     if (s.stock > 0 && money >= 150) {
-                        money -= 150; // Truck dispatch cost
+                        money -= 150;
                         trucks.push({ x: warehouse.x + warehouse.w/2, y: warehouse.y + warehouse.h/2, target: s });
                         s.stock--;
                     }
@@ -172,14 +167,14 @@ const RickGamePage = () => {
             const deltaTime = timestamp - (lastTime || timestamp);
             lastTime = timestamp;
             update(deltaTime);
-            animationFrameId = requestAnimationFrame(gameLoop);
+            animationFrameId.current = requestAnimationFrame(gameLoop);
         }
         
-        function startGame() {
+        const startGame = () => {
             gameStarted = true;
-            instructions.style.display = "none";
+            if (instructions) instructions.style.display = "none";
             lastTime = performance.now();
-            animationFrameId = requestAnimationFrame(gameLoop);
+            animationFrameId.current = requestAnimationFrame(gameLoop);
         }
 
         startButton.addEventListener('click', startGame);
@@ -190,9 +185,9 @@ const RickGamePage = () => {
         }
 
         return () => {
-            canvas.removeEventListener('click', handleClick);
-            startButton.removeEventListener('click', startGame);
-            cancelAnimationFrame(animationFrameId);
+            if(canvas) canvas.removeEventListener('click', handleClick);
+            if(startButton) startButton.removeEventListener('click', startGame);
+            if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
         }
     }, []);
 

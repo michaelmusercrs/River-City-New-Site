@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 
 const ChrisGamePage = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationFrameId = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -80,25 +81,16 @@ const ChrisGamePage = () => {
       lastTime = timestamp;
       update(deltaTime);
       draw();
-      requestAnimationFrame(gameLoop);
+      animationFrameId.current = requestAnimationFrame(gameLoop);
     }
 
-    mapImage.onload = () => {
-      lastTime = performance.now();
-      requestAnimationFrame(gameLoop);
-    };
-
-    function getMousePos(evt: MouseEvent) {
-      const rect = canvas!.getBoundingClientRect();
-      return {
-        x: evt.clientX - rect.left,
-        y: evt.clientY - rect.top
+    const handleClick = (e: MouseEvent) => {
+      if (gameOver || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const pos = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
       };
-    }
-
-    function handleClick(e: MouseEvent) {
-      if (gameOver) return;
-      const pos = getMousePos(e);
 
       let clickedOnFranchise = false;
       for (const loc of locations) {
@@ -119,11 +111,19 @@ const ChrisGamePage = () => {
         locations.push({ x: pos.x, y: pos.y, level: 1, incomeTimer: 0 });
       }
     }
+    
+    mapImage.onload = () => {
+        lastTime = performance.now();
+        animationFrameId.current = requestAnimationFrame(gameLoop);
+    };
 
-    canvas!.addEventListener('click', handleClick);
+    canvas.addEventListener('click', handleClick);
     
     return () => {
-        canvas!.removeEventListener('click', handleClick);
+        canvas.removeEventListener('click', handleClick);
+        if(animationFrameId.current) {
+            cancelAnimationFrame(animationFrameId.current);
+        }
     }
 
   }, []);
