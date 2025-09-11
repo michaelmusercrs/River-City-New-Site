@@ -12,7 +12,8 @@ export async function login(formData: FormData) {
   // In a production environment, you should use a secure authentication provider
   // like Firebase Authentication and store user sessions properly.
   if (username === 'admin' && password === 'Mouse!3325') {
-    cookies().set('session', 'true', {
+    const cookieStore = cookies();
+    await cookieStore.set('session', 'true', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       maxAge: 60 * 60 * 24 * 7, // One week
@@ -26,6 +27,7 @@ export async function login(formData: FormData) {
 }
 
 export async function logout() {
-  cookies().delete('session');
+  const cookieStore = cookies();
+  await cookieStore.delete('session');
   redirect('/admin/login');
 }
