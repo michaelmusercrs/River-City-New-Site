@@ -1,37 +1,25 @@
 
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Award, ShieldCheck, Users, CheckCircle, ArrowRight, Tv } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { teamMembers } from '@/lib/team-data';
-import fs from 'fs';
-import path from 'path';
+import StaticImage from '@/components/StaticImage';
+
 
 const certifications = [
-    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors/contractor-profile/226982", imageSlot: "cert-owens-corning" },
-    { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" },
-    { name: "IKO CodePlus Certified", href: "/iko-codeplus", imageSlot: "cert-iko-codeplus" },
-    { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" },
-    { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", imageSlot: "cert-google" },
-    { name: "Boral", href: "#", imageSlot: "cert-boral" },
-    { name: "PROCAT", href: "#", imageSlot: "cert-procat" },
+    { name: "Owens Corning Preferred Contractor", href: "https://www.owenscorning.com/en-us/roofing/contractors/contractor-profile/226982", imageSlot: "cert-owens-corning" as const },
+    { name: "IKO RoofPro Craftsman Premier", href: "https://contractorfinder.iko.com/contractors/river-city-roofing-solutions-35593-decatur-al", imageSlot: "cert-iko" as const },
+    { name: "IKO CodePlus Certified", href: "/iko-codeplus", imageSlot: "cert-iko-codeplus" as const },
+    { name: "Better Business Bureau", href: "https://www.bbb.org/us/al/decatur/profile/roofing-contractors/river-city-roofing-solutions-inc-0513-900240387", imageSlot: "cert-bbb" as const },
+    { name: "Google Guaranteed", href: "https://g.page/r/CWoJVwNCCeSeEAE/review", imageSlot: "cert-google" as const },
+    { name: "Boral", href: "#", imageSlot: "cert-boral" as const },
+    { name: "PROCAT", href: "#", imageSlot: "cert-procat" as const },
 ];
 
-function getStaticImage(imageSlot: string): string {
-  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-  for (const ext of extensions) {
-    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${imageSlot}.${ext}`);
-    if (fs.existsSync(imagePath)) {
-      return `/uploads/${imageSlot}.${ext}`;
-    }
-  }
-  return `https://placehold.co/150x80.png`;
-}
-
-
 export default function AboutPage() {
-  const ownersImage = getStaticImage('about-owners');
   
   return (
     <div className="container mx-auto px-4 py-16">
@@ -67,8 +55,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="order-1 md:order-2">
-            <Image
-              src={ownersImage}
+            <StaticImage
+              imageSlot="about-owners"
               alt="Owners Michael and Chris Muse"
               width={600}
               height={700}
@@ -121,11 +109,10 @@ export default function AboutPage() {
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center justify-center max-w-6xl mx-auto">
             {certifications.map(cert => {
-              const certImage = getStaticImage(cert.imageSlot);
               return (
               <Link key={cert.name} href={cert.href} target={cert.href.startsWith('http') ? '_blank' : '_self'} rel="noopener noreferrer" className="group flex flex-col items-center text-center gap-4 transition-transform duration-300 hover:scale-105">
-                  <Image
-                      src={certImage}
+                  <StaticImage
+                      imageSlot={cert.imageSlot}
                       alt={cert.name}
                       width={150}
                       height={80}

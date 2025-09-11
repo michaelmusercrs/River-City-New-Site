@@ -1,30 +1,31 @@
 
+'use client';
+
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { teamMembers, teamCategories } from '@/lib/team-data';
+import { teamMembers as allMembers, teamCategories } from '@/lib/team-data-client';
 import Link from 'next/link';
-import fs from 'fs';
-import path from 'path';
 import { Badge } from '@/components/ui/badge';
 import { Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { TeamMember } from '@/lib/team-data-client';
 
-function getProfileImage(slug: string): string | null {
-  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-  const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-  for (const ext of extensions) {
-    const imagePath = path.join(uploadDir, `${slug}.${ext}`);
-    if (fs.existsSync(imagePath)) {
-      return `/uploads/${slug}.${ext}`;
-    }
-  }
-  return null;
-}
+export default function TeamPage() {
+  const [members, setMembers] = useState<TeamMember[]>([]);
 
-export default async function TeamPage() {
-  const allMembers = await teamMembers();
-  const memberImages = new Map(
-    allMembers.map(member => [member.slug, member.profileImage || getProfileImage(member.slug)])
-  );
+  useEffect(() => {
+    // In a client component, we can directly use the imported data.
+    // The data is available as soon as the component mounts.
+    const sortedMembers = [...allMembers].sort((a, b) => {
+      const categoryA = teamCategories.indexOf(a.category);
+      const categoryB = teamCategories.indexOf(b.category);
+      if (categoryA !== categoryB) {
+        return categoryA - categoryB;
+      }
+      return a.displayOrder - b.displayOrder;
+    });
+    setMembers(sortedMembers);
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -38,7 +39,7 @@ export default async function TeamPage() {
       </section>
 
       {teamCategories.map((category) => {
-        const membersInCategory = allMembers
+        const membersInCategory = members
             .filter((member) => member.category === category)
             .sort((a, b) => a.displayOrder - b.displayOrder);
             
@@ -49,7 +50,7 @@ export default async function TeamPage() {
             <h2 className="font-headline text-3xl font-bold mb-8 text-center md:text-left border-b pb-4">{category}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {membersInCategory.map((member) => {
-                  const profileImage = memberImages.get(member.slug);
+                  const profileImage = member.profileImage;
                   return (
                     <Link key={member.slug} href={`/team/${member.slug}`} className="group">
                       <Card className="text-center bg-card transform transition-all duration-300 hover:scale-105 hover:border-primary/50 flex flex-col h-full">

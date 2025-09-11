@@ -1,0 +1,75 @@
+
+{
+  "about-owners": {
+    "src": "/uploads/about-owners.jpg",
+    "hint": "company owners"
+  },
+  "hero-main": {
+    "src": "/uploads/hero-main.jpg",
+    "hint": "modern house roof"
+  },
+  "about-teaser": {
+    "src": "/uploads/about-teaser.jpg",
+    "hint": "team working"
+  },
+  "service-residential": {
+    "src": "/uploads/service-residential.png",
+    "hint": "suburban house roof"
+  },
+  "service-commercial": {
+    "src": "/uploads/service-commercial.png",
+    "hint": "commercial building roof"
+  },
+  "service-storm": {
+    "src": "/uploads/service-storm.png",
+    "hint": "storm damaged roof"
+  },
+  "service-chimney": {
+    "src": "/uploads/service-chimney.png",
+    "hint": "chimney with cap"
+  },
+  "service-leafx": {
+    "src": "/uploads/service-leafx.png",
+    "hint": "gutter with leaf guard"
+  },
+  "cert-owens-corning": {
+    "src": "/uploads/cert-owens-corning.png",
+    "hint": "Owens Corning logo"
+  },
+  "cert-iko": {
+    "src": "/uploads/cert-iko.png",
+    "hint": "IKO logo"
+  },
+  "cert-iko-codeplus": {
+    "src": "/uploads/cert-iko-codeplus.png",
+    "hint": "IKO CodePlus logo"
+  },
+  "cert-bbb": {
+    "src": "/uploads/cert-bbb.png",
+    "hint": "Better Business Bureau"
+  },
+  "cert-google": {
+    "src": "/uploads/cert-google.png",
+    "hint": "Google Guaranteed logo"
+  },
+  "cert-boral": {
+    "src": "/uploads/cert-boral.png",
+    "hint": "Boral logo"
+  },
+  "cert-procat": {
+    "src": "/uploads/cert-procat.png",
+    "hint": "PROCAT logo"
+  },
+  "iko-codeplus-logo": {
+    "src": "/uploads/iko-codeplus-logo.png",
+    "hint": "iko logo"
+  },
+  "iko-class3-hail": {
+    "src": "/uploads/iko-class3-hail.png",
+    "hint": "hail on roof"
+  },
+  "iko-class4-hail": {
+    "src": "/uploads/iko-class4-hail.png",
+    "hint": "severe storm hail"
+  }
+}

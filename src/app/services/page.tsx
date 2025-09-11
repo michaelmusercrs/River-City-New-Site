@@ -1,48 +1,38 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Wrench, Home, Layers, ShieldCheck, Wind, CheckCircle } from 'lucide-react';
-import Image from 'next/image';
-import fs from 'fs';
-import path from 'path';
+import StaticImage from '@/components/StaticImage';
 
 const services = [
   {
     title: 'Residential Roof Replacement',
     icon: Home,
-    imageSlot: 'service-residential',
+    imageSlot: 'service-residential' as const,
     description: 'A new roof is one of the most important investments for your home. We use only the highest quality materials from trusted manufacturers, ensuring your new roof is durable, beautiful, and built to last. Our expert team will guide you through material selection, from classic asphalt shingles to modern metal roofing, to find the perfect fit for your home\'s style and budget.',
   },
   {
     title: 'Commercial Roofing',
     icon: Layers,
-    imageSlot: 'service-commercial',
+    imageSlot: 'service-commercial' as const,
     description: 'We provide comprehensive roofing solutions for commercial properties, including flat and low-slope roofs. Our expertise covers TPO, EPDM, and modified bitumen systems. We understand the unique demands of commercial roofing, focusing on long-term performance, energy efficiency, and minimal disruption to your business operations.',
   },
   {
     title: 'Storm & Hail Damage Repair',
     icon: Wrench,
-    imageSlot: 'service-storm',
+    imageSlot: 'service-storm' as const,
     description: 'After a storm hits, quick and reliable repair is crucial. Our rapid-response team specializes in identifying and repairing storm, wind, and hail damage. We provide thorough inspections, work with all insurance carriers to document damage for claims, and perform expert repairs to restore the integrity of your roof.',
   },
   {
     title: 'Chimney Services',
     icon: Wind,
-    imageSlot: 'service-chimney',
+    imageSlot: 'service-chimney' as const,
     description: 'Protect your chimney from water, debris, and animals with our professional chimney cap installation and replacement services. A proper cap prevents costly flue damage and improves your home\'s safety.',
   },
 ];
 
-function getStaticImage(imageSlot: string): string {
-  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-  for (const ext of extensions) {
-    const imagePath = path.join(process.cwd(), 'public', 'uploads', `${imageSlot}.${ext}`);
-    if (fs.existsSync(imagePath)) {
-      return `/uploads/${imageSlot}.${ext}`;
-    }
-  }
-  return `https://placehold.co/600x400.png`;
-}
 
 export default function ServicesPage() {
   return (
@@ -58,12 +48,11 @@ export default function ServicesPage() {
 
       <section className="space-y-20">
         {services.map((service, index) => {
-          const serviceImage = getStaticImage(service.imageSlot);
           return (
           <div key={service.title} className="grid md:grid-cols-2 gap-12 items-center">
             <div className={`order-1 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'} relative w-full h-64 md:h-auto md:aspect-video`}>
-              <Image
-                src={serviceImage}
+              <StaticImage
+                imageSlot={service.imageSlot}
                 alt={service.title}
                 width={600}
                 height={400}
@@ -86,8 +75,8 @@ export default function ServicesPage() {
          {/* LeafX Gutter Section */}
         <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-1 md:order-2 relative w-full h-64 md:h-auto md:aspect-video">
-                <Image
-                src={getStaticImage('service-leafx')}
+                <StaticImage
+                imageSlot='service-leafx'
                 alt="LeafX Gutter Protection"
                 width={600}
                 height={400}

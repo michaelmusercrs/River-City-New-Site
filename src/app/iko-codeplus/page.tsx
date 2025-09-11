@@ -1,10 +1,12 @@
 
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CheckCircle, ShieldCheck, Zap, Award } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import StaticImage from '@/components/StaticImage';
 
 const class3Benefits = [
   "Withstands hail up to 1.5 inches in diameter.",
@@ -27,12 +29,11 @@ export default function IkoCodePlusPage() {
       {/* Hero Section */}
       <section className="text-center mb-16">
          <div className="flex justify-center mb-6">
-            <Image 
-                src="https://placehold.co/200x100.png" 
+            <StaticImage 
+                imageSlot="iko-codeplus-logo"
                 alt="IKO CodePlus Logo" 
                 width={200}
                 height={100}
-                data-ai-hint="iko logo"
                 className="object-contain"
             />
          </div>
@@ -75,10 +76,9 @@ export default function IkoCodePlusPage() {
                             ))}
                         </ul>
                          <div className="relative w-full h-64 mt-6 rounded-lg overflow-hidden">
-                           <Image 
-                                src="https://placehold.co/800x400.png"
+                           <StaticImage 
+                                imageSlot="iko-class3-hail"
                                 alt="Class 3 Hail Impact Demonstration"
-                                data-ai-hint="hail on roof"
                                 fill
                                 className="object-cover"
                            />
@@ -107,10 +107,9 @@ export default function IkoCodePlusPage() {
                             ))}
                         </ul>
                          <div className="relative w-full h-64 mt-6 rounded-lg overflow-hidden">
-                           <Image 
-                                src="https://placehold.co/800x400.png"
+                           <StaticImage 
+                                imageSlot="iko-class4-hail"
                                 alt="Class 4 Hail Impact Demonstration"
-                                data-ai-hint="severe storm hail"
                                 fill
                                 className="object-cover"
                            />
