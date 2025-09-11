@@ -21,7 +21,7 @@ import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
 import { Badge } from '@/components/ui/badge';
 import type { TeamMember } from '@/lib/team-data-client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
 
 
@@ -44,49 +44,45 @@ END:VCARD`;
     return vCard;
 }
 
-async function generateQrCodeDataUrl(vCard: string) {
-    try {
-        return await QRCode.toDataURL(vCard, {
-            errorCorrectionLevel: 'H',
-            type: 'image/png',
-            margin: 1,
-        });
-    } catch (err) {
-        console.error(err);
-        return null;
-    }
-}
-
 
 export default function TeamMemberPage() {
   const params = useParams();
   const slug = params.slug as string;
   const [member, setMember] = useState<TeamMember | undefined>(undefined);
-  const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
-  const [memberReviews, setMemberReviews] = useState(reviews.filter(r => r.teamMemberSlugs?.includes(slug)));
+  const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(slug));
   const [clickCount, setClickCount] = useState(0);
   const [showGame, setShowGame] = useState(false);
   
   useEffect(() => {
-    const fetchMemberData = async () => {
-      const memberData = getTeamMemberBySlug(slug);
-      if (memberData) {
-        setMember(memberData);
+    const memberData = getTeamMemberBySlug(slug);
+    if (memberData) {
+      setMember(memberData);
+    }
+  }, [slug]);
 
-        if (memberData.phone && memberData.altEmail) {
-            const host = window.location.host;
-            const protocol = window.location.protocol;
-            const profileUrl = `${protocol}//${host}/team/${memberData.slug}`;
-            const vCardData = await generateVCard(memberData.name, memberData.position, memberData.altEmail, profileUrl, profileUrl);
-            const qrUrl = await generateQrCodeDataUrl(vCardData);
-            setQrCodeDataUrl(qrUrl);
+  useEffect(() => {
+    const generateAndDrawQrCode = async () => {
+      if (isQrDialogOpen && member?.phone && member?.altEmail && canvasRef.current) {
+        try {
+          const host = window.location.host;
+          const protocol = window.location.protocol;
+          const profileUrl = `${protocol}//${host}/team/${member.slug}`;
+          const vCardData = await generateVCard(member.name, member.position, member.phone, member.altEmail, profileUrl);
+          await QRCode.toCanvas(canvasRef.current, vCardData, {
+            errorCorrectionLevel: 'H',
+            width: 256,
+            margin: 1,
+          });
+        } catch (err) {
+          console.error('Failed to generate QR code:', err);
         }
       }
     };
-    if (slug) {
-        fetchMemberData();
-    }
-  }, [slug]);
+    generateAndDrawQrCode();
+  }, [isQrDialogOpen, member]);
 
 
   const handleNameClick = () => {
@@ -191,8 +187,8 @@ export default function TeamMemberPage() {
                         </>
                       )}
                       
-                      {qrCodeDataUrl && (
-                          <Dialog>
+                      {member.phone && member.altEmail && (
+                          <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
                               <DialogTrigger asChild>
                                    <Button variant="outline" className="mt-4 w-full">
                                       <QrCode className="mr-2 h-5 w-5"/>
@@ -207,7 +203,7 @@ export default function TeamMemberPage() {
                                       </DialogDescription>
                                   </DialogHeader>
                                   <div className="flex justify-center p-4">
-                                      <Image src={qrCodeDataUrl} alt={`QR Code for ${member.name}`} width={256} height={256} />
+                                      <canvas ref={canvasRef} />
                                   </div>
                               </DialogContent>
                           </Dialog>
@@ -252,6 +248,5 @@ export default function TeamMemberPage() {
       )}
     </div>
   );
-}
 
     
