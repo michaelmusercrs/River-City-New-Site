@@ -49,7 +49,6 @@ async function generateQrCodeDataUrl(vCard: string) {
         return await QRCode.toDataURL(vCard, {
             errorCorrectionLevel: 'H',
             type: 'image/png',
-            quality: 0.92,
             margin: 1,
         });
     } catch (err) {
