@@ -1,6 +1,3 @@
-
-'use client';
-
 import { blogPosts, BlogPost } from '@/lib/blog-data';
 import { notFound, useRouter } from 'next/navigation';
 import { Calendar, User, Upload } from 'lucide-react';
@@ -93,8 +90,13 @@ function BlogHeroImage({ post }: { post: BlogPost }) {
     )
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getPostBySlug(params.slug);
+interface PageProps {
+    params: Promise<{ slug: string }>;
+}
+
+export default async function BlogPostPage({ params }: PageProps) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
 
   if (!post) {
     notFound();
