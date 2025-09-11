@@ -76,13 +76,14 @@ const chatFlow = ai.defineFlow(
     const {history, message} = input;
     const { systemPrompt, contextParts } = await getTrainingContext();
     
-    const prompt = [...contextParts, { text: message }];
+    const parts = [
+      { text: systemPrompt },
+      ...history.map(({ content, role }) => ({ text: `${role}: ${content}` })),
+      ...contextParts,
+      { text: message },
+    ];
 
-    const {output} = await ai.generate({
-      system: systemPrompt,
-      history: history,
-      prompt: prompt,
-    });
+    const { output } = await ai.generate(parts);
 
     return output.text;
   }
