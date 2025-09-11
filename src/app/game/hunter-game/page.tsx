@@ -1,250 +1,184 @@
 
 "use client"
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 
 const HunterGamePage = () => {
   const gameBoardRef = useRef<HTMLDivElement>(null);
-  const leakCounterRef = useRef<HTMLSpanElement>(null);
-  const timerRef = useRef<HTMLSpanElement>(null);
-  const gameStatusRef = useRef<HTMLDivElement>(null);
   const highScoresRef = useRef<HTMLDivElement>(null);
+  
+  const BOARD_SIZE = 10;
+  const LEAK_COUNT = 10;
+  const roofingTerms = ['🔨', '🪜', '📐', '⚒️', '🔧', '📏', '🧰', '🎯', '⭐', '🏆', '💎', '🎪', '🌟', '🔷', '🔶', '🏅'];
+
+  const [board, setBoard] = useState<any[][]>([]);
+  const [gameState, setGameState] = useState('playing');
+  const [leaksLeft, setLeaksLeft] = useState(LEAK_COUNT);
+  const [timer, setTimer] = useState('000');
+  const [gameStatus, setGameStatus] = useState('');
+  const [highScores, setHighScores] = useState<{name: string, time: number}[]>([]);
+  
+  const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const startTimeRef = useRef<number | null>(null);
+  const revealedCountRef = useRef(0);
+
+  const displayHighScores = useCallback(() => {
+    const scores = JSON.parse(localStorage.getItem('roofSweepScores') || '[]');
+    setHighScores(scores);
+  }, []);
+
+  const initGame = useCallback(() => {
+    setGameState('playing');
+    revealedCountRef.current = 0;
+    setLeaksLeft(LEAK_COUNT);
+    startTimeRef.current = null;
+    if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+    timerIntervalRef.current = null;
+    setTimer('000');
+    setGameStatus('');
+
+    const newBoard = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null).map(() => ({
+      isLeak: false,
+      isRevealed: false,
+      isFlagged: false,
+      neighborLeaks: 0,
+      content: roofingTerms[Math.floor(Math.random() * roofingTerms.length)]
+    })));
+
+    let leaksPlaced = 0;
+    while (leaksPlaced < LEAK_COUNT) {
+      const row = Math.floor(Math.random() * BOARD_SIZE);
+      const col = Math.floor(Math.random() * BOARD_SIZE);
+      if (!newBoard[row][col].isLeak) {
+        newBoard[row][col].isLeak = true;
+        leaksPlaced++;
+      }
+    }
+
+    for (let i = 0; i < BOARD_SIZE; i++) {
+      for (let j = 0; j < BOARD_SIZE; j++) {
+        if (!newBoard[i][j].isLeak) {
+          let count = 0;
+          for (let ni = i - 1; ni <= i + 1; ni++) {
+            for (let nj = j - 1; nj <= j + 1; nj++) {
+              if (ni >= 0 && ni < BOARD_SIZE && nj >= 0 && nj < BOARD_SIZE && newBoard[ni][nj].isLeak) {
+                count++;
+              }
+            }
+          }
+          newBoard[i][j].neighborLeaks = count;
+        }
+      }
+    }
+    setBoard(newBoard);
+    displayHighScores();
+  }, [displayHighScores]);
 
   useEffect(() => {
-    const gameBoard = gameBoardRef.current;
-    const leakCounterEl = leakCounterRef.current;
-    const timerEl = timerRef.current;
-    const gameStatusEl = gameStatusRef.current;
-    const highScoresEl = highScoresRef.current;
-
-    if (!gameBoard || !leakCounterEl || !timerEl || !gameStatusEl || !highScoresEl) return;
-
-    const BOARD_SIZE = 10;
-    const LEAK_COUNT = 10;
-
-    let board: any[][] = [];
-    let gameState = 'playing';
-    let revealedCount = 0;
-    let flaggedCount = 0;
-    let startTime: number | null = null;
-    let timerInterval: NodeJS.Timeout | null = null;
-
-    const roofingTerms = ['🔨', '🪜', '📐', '⚒️', '🔧', '📏', '🧰', '🎯', '⭐', '🏆', '💎', '🎪', '🌟', '🔷', '🔶', '🏅'];
-
-    function initGame() {
-      gameState = 'playing';
-      revealedCount = 0;
-      flaggedCount = 0;
-      startTime = null;
-
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-
-      timerEl.textContent = '000';
-      gameStatusEl.textContent = '';
-      leakCounterEl.textContent = String(LEAK_COUNT);
-
-      board = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null).map(() => ({
-        isLeak: false,
-        isRevealed: false,
-        isFlagged: false,
-        neighborLeaks: 0,
-        content: roofingTerms[Math.floor(Math.random() * roofingTerms.length)]
-      })));
-
-      let leaksPlaced = 0;
-      while (leaksPlaced < LEAK_COUNT) {
-        const row = Math.floor(Math.random() * BOARD_SIZE);
-        const col = Math.floor(Math.random() * BOARD_SIZE);
-        if (!board[row][col].isLeak) {
-          board[row][col].isLeak = true;
-          leaksPlaced++;
-        }
-      }
-
-      for (let i = 0; i < BOARD_SIZE; i++) {
-        for (let j = 0; j < BOARD_SIZE; j++) {
-          if (!board[i][j].isLeak) {
-            board[i][j].neighborLeaks = countNeighborLeaks(i, j);
-          }
-        }
-      }
-      renderBoard();
-      displayHighScores();
-    }
-
-    function countNeighborLeaks(row: number, col: number) {
-      let count = 0;
-      for (let i = row - 1; i <= row + 1; i++) {
-        for (let j = col - 1; j <= col + 1; j++) {
-          if (i >= 0 && i < BOARD_SIZE && j >= 0 && j < BOARD_SIZE) {
-            if (board[i][j].isLeak) count++;
-          }
-        }
-      }
-      return count;
-    }
-
-    function renderBoard() {
-      gameBoard.innerHTML = '';
-      gameBoard.style.gridTemplateColumns = `repeat(${BOARD_SIZE}, 1fr)`;
-
-      for (let i = 0; i < BOARD_SIZE; i++) {
-        for (let j = 0; j < BOARD_SIZE; j++) {
-          const cell = document.createElement('div');
-          cell.className = 'cell';
-          cell.dataset.row = String(i);
-          cell.dataset.col = String(j);
-          const cellData = board[i][j];
-
-          if (cellData.isFlagged) {
-            cell.classList.add('flagged');
-            cell.textContent = '🚩';
-          } else if (cellData.isRevealed) {
-            cell.classList.add('revealed');
-            if (cellData.isLeak) {
-              cell.classList.add('leak');
-              cell.textContent = '💧';
-            } else if (cellData.neighborLeaks > 0) {
-              cell.classList.add(`number-${cellData.neighborLeaks}`);
-              cell.textContent = String(cellData.neighborLeaks);
-            } else {
-              cell.textContent = cellData.content;
-            }
-          }
-
-          cell.addEventListener('click', handleCellClick);
-          cell.addEventListener('contextmenu', handleRightClick);
-          gameBoard.appendChild(cell);
-        }
-      }
-    }
-
-    function handleCellClick(e: MouseEvent) {
-      if (gameState !== 'playing') return;
-      const target = e.target as HTMLDivElement;
-      const row = parseInt(target.dataset.row!);
-      const col = parseInt(target.dataset.col!);
-      const cellData = board[row][col];
-      if (cellData.isFlagged || cellData.isRevealed) return;
-
-      if (!startTime) {
-        startTime = Date.now();
-        startTimer();
-      }
-      if (cellData.isLeak) {
-        revealAllLeaks();
-        gameState = 'lost';
-        gameStatusEl.textContent = '💧 OH NO! You hit a roof leak! Job failed! 💧';
-        gameStatusEl.className = 'game-status lose';
-        if (timerInterval) clearInterval(timerInterval);
-      } else {
-        revealCell(row, col);
-        checkWin();
-      }
-    }
-
-    function handleRightClick(e: MouseEvent) {
-      e.preventDefault();
-      if (gameState !== 'playing') return;
-      const target = e.target as HTMLDivElement;
-      const row = parseInt(target.dataset.row!);
-      const col = parseInt(target.dataset.col!);
-      const cellData = board[row][col];
-      if (cellData.isRevealed) return;
-      cellData.isFlagged = !cellData.isFlagged;
-      flaggedCount += cellData.isFlagged ? 1 : -1;
-      leakCounterEl.textContent = String(LEAK_COUNT - flaggedCount);
-      renderBoard();
-    }
-
-    function revealCell(row: number, col: number) {
-      if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) return;
-      const cellData = board[row][col];
-      if (cellData.isRevealed || cellData.isFlagged) return;
-
-      cellData.isRevealed = true;
-      revealedCount++;
-      if (cellData.neighborLeaks === 0 && !cellData.isLeak) {
-        for (let i = row - 1; i <= row + 1; i++) {
-          for (let j = col - 1; j <= col + 1; j++) {
-            if (i !== row || j !== col) {
-              revealCell(i, j);
-            }
-          }
-        }
-      }
-      renderBoard();
-    }
-
-    function revealAllLeaks() {
-      board.forEach(row => row.forEach(cell => {
-        if (cell.isLeak) cell.isRevealed = true;
-      }));
-      renderBoard();
-    }
-
-    function checkWin() {
-        const totalSafeCells = BOARD_SIZE * BOARD_SIZE - LEAK_COUNT;
-        if (revealedCount === totalSafeCells) {
-            gameState = 'won';
-            gameStatusEl.textContent = '🎉 EXCELLENT WORK! Roof inspection complete! 🎉';
-            gameStatusEl.className = 'game-status win';
-            if (timerInterval) clearInterval(timerInterval);
-            const finalTime = Math.floor((Date.now() - (startTime || 0)) / 1000);
-            
-            setTimeout(() => {
-                const playerName = prompt(`You won in ${finalTime} seconds! Enter your name for the leaderboard:`, "Hunter");
-                if (playerName) {
-                    addHighScore(playerName, finalTime);
-                }
-            }, 100);
-        }
-    }
-
-    function addHighScore(name: string, time: number) {
-        const highScores = JSON.parse(localStorage.getItem('roofSweepScores') || '[]');
-        highScores.push({ name, time });
-        highScores.sort((a: any, b: any) => a.time - b.time);
-        localStorage.setItem('roofSweepScores', JSON.stringify(highScores.slice(0, 10)));
-        displayHighScores();
-    }
-    
-    function displayHighScores() {
-        const highScores = JSON.parse(localStorage.getItem('roofSweepScores') || '[]');
-        highScoresEl.innerHTML = '<h3>🏆 High Scores (Fastest Times)</h3>';
-        if (highScores.length === 0) {
-            highScoresEl.innerHTML += '<p>No scores yet. Be the first!</p>';
-        } else {
-            const ol = document.createElement('ol');
-            highScores.forEach((score: any) => {
-                const li = document.createElement('li');
-                li.textContent = `${score.name} - ${score.time} seconds`;
-                ol.appendChild(li);
-            });
-            highScoresEl.appendChild(ol);
-        }
-    }
-
-    function startTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        const elapsed = Math.floor((Date.now() - (startTime || 0)) / 1000);
-        timerEl.textContent = elapsed.toString().padStart(3, '0');
-      }, 1000);
-    }
-    
-    document.getElementById('newGameBtn')?.addEventListener('click', initGame);
-
     initGame();
+    const newGameButton = document.getElementById('newGameBtn');
+    newGameButton?.addEventListener('click', initGame);
 
     return () => {
-        if(timerInterval) clearInterval(timerInterval);
-        document.getElementById('newGameBtn')?.removeEventListener('click', initGame);
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      newGameButton?.removeEventListener('click', initGame);
+    };
+  }, [initGame]);
+
+  const addHighScore = (name: string, time: number) => {
+    const scores = JSON.parse(localStorage.getItem('roofSweepScores') || '[]');
+    scores.push({ name, time });
+    scores.sort((a: any, b: any) => a.time - b.time);
+    localStorage.setItem('roofSweepScores', JSON.stringify(scores.slice(0, 10)));
+    displayHighScores();
+  };
+
+  const checkWin = useCallback((newRevealedCount: number) => {
+    const totalSafeCells = BOARD_SIZE * BOARD_SIZE - LEAK_COUNT;
+    if (newRevealedCount === totalSafeCells) {
+      setGameState('won');
+      setGameStatus('🎉 EXCELLENT WORK! Roof inspection complete! 🎉');
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      const finalTime = Math.floor((Date.now() - (startTimeRef.current || 0)) / 1000);
+      
+      setTimeout(() => {
+        const playerName = prompt(`You won in ${finalTime} seconds! Enter your name for the leaderboard:`, "Hunter");
+        if (playerName) {
+          addHighScore(playerName, finalTime);
+        }
+      }, 100);
+    }
+  }, [addHighScore]);
+
+  const revealCell = useCallback((row: number, col: number, currentBoard: any[][]) => {
+      if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) return currentBoard;
+      const cellData = currentBoard[row][col];
+      if (cellData.isRevealed || cellData.isFlagged) return currentBoard;
+
+      let newRevealedCount = revealedCountRef.current;
+      const updatedBoard = JSON.parse(JSON.stringify(currentBoard));
+
+      const reveal = (r: number, c: number) => {
+          if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return;
+          const cell = updatedBoard[r][c];
+          if (cell.isRevealed || cell.isFlagged) return;
+          
+          cell.isRevealed = true;
+          newRevealedCount++;
+          if (cell.neighborLeaks === 0 && !cell.isLeak) {
+              for (let i = r - 1; i <= r + 1; i++) {
+                  for (let j = c - 1; j <= c + 1; j++) {
+                      if (i !== r || j !== c) {
+                          reveal(i, j);
+                      }
+                  }
+              }
+          }
+      }
+
+      reveal(row, col);
+      revealedCountRef.current = newRevealedCount;
+      checkWin(newRevealedCount);
+      return updatedBoard;
+  }, [checkWin]);
+
+
+  const handleCellClick = (row: number, col: number) => {
+    if (gameState !== 'playing') return;
+    const cellData = board[row][col];
+    if (cellData.isFlagged || cellData.isRevealed) return;
+
+    if (!startTimeRef.current) {
+      startTimeRef.current = Date.now();
+      timerIntervalRef.current = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - (startTimeRef.current || 0)) / 1000);
+        setTimer(elapsed.toString().padStart(3, '0'));
+      }, 1000);
     }
 
-  }, []);
+    if (cellData.isLeak) {
+      setGameState('lost');
+      setGameStatus('💧 OH NO! You hit a roof leak! Job failed! 💧');
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      const newBoard = board.map(r => r.map(c => c.isLeak ? { ...c, isRevealed: true } : c));
+      setBoard(newBoard);
+    } else {
+      const newBoard = revealCell(row, col, board);
+      setBoard(newBoard);
+    }
+  };
+  
+  const handleRightClick = (e: React.MouseEvent, row: number, col: number) => {
+      e.preventDefault();
+      if (gameState !== 'playing') return;
+      const cellData = board[row][col];
+      if (cellData.isRevealed) return;
+      
+      const newBoard = [...board];
+      newBoard[row][col].isFlagged = !newBoard[row][col].isFlagged;
+      setBoard(newBoard);
+      
+      setLeaksLeft(prev => prev + (newBoard[row][col].isFlagged ? -1 : 1));
+  };
 
   return (
     <>
@@ -286,24 +220,55 @@ const HunterGamePage = () => {
         <div className="game-controls">
           <div className="control-group">
             <span>💧 Leaks Left</span>
-            <span className="counter" ref={leakCounterRef}>10</span>
+            <span className="counter">{leaksLeft}</span>
           </div>
           <button id="newGameBtn">New Roof Job</button>
           <div className="control-group">
             <span>⏱️ Time</span>
-            <span className="counter" ref={timerRef}>000</span>
+            <span className="counter">{timer}</span>
           </div>
         </div>
-        <div className="game-board" ref={gameBoardRef}></div>
-        <div className="game-status" ref={gameStatusRef}></div>
+        <div className="game-board" ref={gameBoardRef} style={{ gridTemplateColumns: `repeat(${BOARD_SIZE}, 1fr)` }}>
+            {board.map((row, i) =>
+                row.map((cellData, j) => (
+                    <div
+                        key={`${i}-${j}`}
+                        className={`cell 
+                            ${cellData.isRevealed ? 'revealed' : ''} 
+                            ${cellData.isFlagged ? 'flagged' : ''}
+                            ${cellData.isRevealed && cellData.isLeak ? 'leak' : ''}
+                            ${cellData.isRevealed && cellData.neighborLeaks > 0 ? `number-${cellData.neighborLeaks}` : ''}
+                        `}
+                        onClick={() => handleCellClick(i, j)}
+                        onContextMenu={(e) => handleRightClick(e, i, j)}
+                    >
+                        {cellData.isFlagged ? '🚩' : cellData.isRevealed ? (cellData.isLeak ? '💧' : (cellData.neighborLeaks > 0 ? cellData.neighborLeaks : cellData.content)) : ''}
+                    </div>
+                ))
+            )}
+        </div>
+        <div className={`game-status ${gameState === 'won' ? 'win' : gameState === 'lost' ? 'lose' : ''}`}>{gameStatus}</div>
         <div className="legend">
           <h3>Roofing Guide:</h3>
           <p><strong>Left Click:</strong> Inspect area • <strong>Right Click:</strong> Mark potential leak with 🚩</p>
         </div>
-        <div className="high-scores" ref={highScoresRef}></div>
+        <div className="high-scores" ref={highScoresRef}>
+           <h3>🏆 High Scores (Fastest Times)</h3>
+           {highScores.length === 0 ? (
+                <p>No scores yet. Be the first!</p>
+           ) : (
+                <ol>
+                    {highScores.map((score, index) => (
+                        <li key={index}>{`${score.name} - ${score.time} seconds`}</li>
+                    ))}
+                </ol>
+           )}
+        </div>
       </div>
     </>
   );
 };
 
 export default HunterGamePage;
+
+    
