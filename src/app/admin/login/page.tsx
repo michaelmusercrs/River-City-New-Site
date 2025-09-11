@@ -1,48 +1,29 @@
-
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { login } from './actions';
 
 export default function AdminLoginPage() {
   const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setLoading(true);
-    setError(null);
-    
-    try {
-      const formData = new FormData(event.currentTarget);
-      const result = await login(formData);
-
-      if (result && !result.success) {
-        setError(result.message);
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: result.message,
-        });
-      }
-      // a successful login will redirect via the server action
-    } catch (e) {
-      setError('An unexpected error occurred.');
-       toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'An unexpected error occurred.',
-        });
-    } finally {
-      setLoading(false);
+  useEffect(() => {
+    const errorMessage = searchParams.get('error');
+    if (errorMessage) {
+      setError(errorMessage);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: errorMessage,
+      });
     }
-  };
+  }, [searchParams, toast]);
 
   return (
     <div className="container mx-auto flex items-center justify-center min-h-[calc(100vh-10rem)] py-12">
@@ -52,7 +33,7 @@ export default function AdminLoginPage() {
           <CardDescription>Enter your credentials to access the dashboard.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form action="/api/login" method="POST" className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="username">Username</Label>
               <Input
@@ -74,8 +55,8 @@ export default function AdminLoginPage() {
                 defaultValue="Mouse!3325"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Logging in...' : 'Login'}
+            <Button type="submit" className="w-full">
+              Login
             </Button>
             {error && <p className="text-sm font-medium text-destructive">{error}</p>}
           </form>
