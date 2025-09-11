@@ -7,6 +7,27 @@ const GregGamePage = () => {
   const gameStatusRef = useRef<HTMLDivElement>(null);
   const highScoresRef = useRef<HTMLDivElement>(null);
   const gameLoopId = useRef<number | null>(null);
+  
+  // Game state and assets can be managed with refs to avoid re-renders on every change
+  const playerRef = useRef({ x: 0, y: 0, width: 35, height: 35 });
+  const nailsRef = useRef<{ x: number, y: number, width: number, height: number }[]>([]);
+  const shinglesRef = useRef<{ x: number, y: number, width: number, height: number }[]>([]);
+  const scoreRef = useRef(0);
+  const gameOverRef = useRef(false);
+  const lastNailTimeRef = useRef(0);
+  const lastShingleTimeRef = useRef(0);
+  const keysRef = useRef<{ [key: string]: boolean }>({});
+  
+  const playerImg = useRef(new Image());
+  const nailImg = useRef(new Image());
+  const shingleImg = useRef(new Image());
+
+  const TILE_SIZE = 40;
+  const BOARD_SIZE = 15;
+  const PLAYER_SPEED = 4;
+  const NAIL_SPEED = 6;
+  const NAIL_INTERVAL = 1500; //ms
+  const SHINGLE_INTERVAL = 1000; //ms
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -15,83 +36,102 @@ const GregGamePage = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const TILE_SIZE = 40;
-    const BOARD_SIZE = 15;
-    const PLAYER_SPEED = 4;
-    const NAIL_SPEED = 6;
-    const NAIL_INTERVAL = 1500; //ms
-    const SHINGLE_INTERVAL = 1000; //ms
+    playerImg.current.src = 'https://placehold.co/35x35/3498db/FFFFFF?text=YOU';
+    nailImg.current.src = 'https://placehold.co/10x20/c0392b/FFFFFF?text=N';
+    shingleImg.current.src = 'https://placehold.co/20x20/2ecc71/FFFFFF?text=S';
 
-    let player = { x: BOARD_SIZE * TILE_SIZE / 2, y: BOARD_SIZE * TILE_SIZE - TILE_SIZE, width: 35, height: 35 };
-    let nails: { x: number, y: number, width: number, height: number }[] = [];
-    let shingles: { x: number, y: number, width: number, height: number }[] = [];
-    let score = 0;
-    let gameOver = false;
-    let lastNailTime = 0;
-    let lastShingleTime = 0;
-    let keys: { [key: string]: boolean } = {};
+    const drawPlayer = (c: CanvasRenderingContext2D) => {
+        const player = playerRef.current;
+        c.drawImage(playerImg.current, player.x, player.y, player.width, player.height);
+    };
 
-    const playerImg = new Image();
-    playerImg.src = 'https://placehold.co/35x35/3498db/FFFFFF?text=YOU';
-    const nailImg = new Image();
-    nailImg.src = 'https://placehold.co/10x20/c0392b/FFFFFF?text=N';
-    const shingleImg = new Image();
-    shingleImg.src = 'https://placehold.co/20x20/2ecc71/FFFFFF?text=S';
+    const drawNails = (c: CanvasRenderingContext2D) => {
+        nailsRef.current.forEach(nail => {
+            c.drawImage(nailImg.current, nail.x, nail.y, nail.width, nail.height);
+        });
+    };
 
-    function drawPlayer() {
-      ctx.drawImage(playerImg, player.x, player.y, player.width, player.height);
-    }
+    const drawShingles = (c: CanvasRenderingContext2D) => {
+        shinglesRef.current.forEach(shingle => {
+            c.drawImage(shingleImg.current, shingle.x, shingle.y, shingle.width, shingle.height);
+        });
+    };
 
-    function drawNails() {
-      nails.forEach(nail => {
-        ctx.drawImage(nailImg, nail.x, nail.y, nail.width, nail.height);
-      });
-    }
+    const drawScore = (c: CanvasRenderingContext2D) => {
+        c.fillStyle = 'white';
+        c.font = '20px Arial';
+        c.fillText('Shingles Laid: ' + scoreRef.current, 10, 30);
+    };
 
-    function drawShingles() {
-      shingles.forEach(shingle => {
-        ctx.drawImage(shingleImg, shingle.x, shingle.y, shingle.width, shingle.height);
-      });
-    }
+    const displayHighScores = () => {
+        if (!highScoresRef.current) return;
+        try {
+            const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
+            let scoresHTML = '<h3>Top 10 Shingle Slayers</h3><ol>';
+            highScores.forEach((s: any) => {
+                scoresHTML += `<li>${s.name}: ${s.score}</li>`;
+            });
+            scoresHTML += '</ol>';
+            highScoresRef.current.innerHTML = scoresHTML;
+        } catch (e) {
+            console.error("Failed to parse high scores from localStorage", e);
+            highScoresRef.current.innerHTML = '<h3>Top 10 Shingle Slayers</h3><p>Could not load scores.</p>';
+        }
+    };
+    
+    const endGame = () => {
+        if (gameOverRef.current) return;
+        gameOverRef.current = true;
+        if (gameStatusRef.current) {
+            gameStatusRef.current.innerHTML = `<h2>Game Over!</h2><p>Your Score: ${scoreRef.current}</p><p>You hit a nail! Better luck next time.</p>`;
+        }
 
-    function drawScore() {
-      ctx.fillStyle = 'white';
-      ctx.font = '20px Arial';
-      ctx.fillText('Shingles Laid: ' + score, 10, 30);
-    }
+        const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
+        const playerName = prompt('Game Over! Enter your name for the leaderboard:', 'Roofer');
+
+        if (playerName) {
+            highScores.push({ name: playerName, score: scoreRef.current });
+            highScores.sort((a: any, b: any) => b.score - a.score);
+            localStorage.setItem('shingleSlayerScores', JSON.stringify(highScores.slice(0, 10)));
+        }
+        displayHighScores();
+    };
+
 
     function update(timestamp: number) {
-      if (gameOver) return;
+      if (gameOverRef.current || !canvas) return;
 
+      const keys = keysRef.current;
+      const player = playerRef.current;
       if (keys['ArrowLeft'] && player.x > 0) player.x -= PLAYER_SPEED;
       if (keys['ArrowRight'] && player.x < (BOARD_SIZE * TILE_SIZE) - player.width) player.x += PLAYER_SPEED;
 
-      if (timestamp - lastNailTime > NAIL_INTERVAL) {
-        nails.push({ x: Math.random() * (BOARD_SIZE * TILE_SIZE), y: -20, width: 10, height: 20 });
-        lastNailTime = timestamp;
+      if (timestamp - lastNailTimeRef.current > NAIL_INTERVAL) {
+        nailsRef.current.push({ x: Math.random() * (BOARD_SIZE * TILE_SIZE), y: -20, width: 10, height: 20 });
+        lastNailTimeRef.current = timestamp;
       }
 
-      if (timestamp - lastShingleTime > SHINGLE_INTERVAL) {
-        shingles.push({ x: Math.random() * (BOARD_SIZE * TILE_SIZE), y: -20, width: 20, height: 20 });
-        lastShingleTime = timestamp;
+      if (timestamp - lastShingleTimeRef.current > SHINGLE_INTERVAL) {
+        shinglesRef.current.push({ x: Math.random() * (BOARD_SIZE * TILE_SIZE), y: -20, width: 20, height: 20 });
+        lastShingleTimeRef.current = timestamp;
       }
 
-      nails.forEach(nail => (nail.y += NAIL_SPEED));
-      shingles.forEach(shingle => (shingle.y += NAIL_SPEED / 2));
-      nails = nails.filter(nail => nail.y < canvas!.height);
-      shingles = shingles.filter(shingle => shingle.y < canvas!.height);
+      nailsRef.current.forEach(nail => (nail.y += NAIL_SPEED));
+      shinglesRef.current.forEach(shingle => (shingle.y += NAIL_SPEED / 2));
+      nailsRef.current = nailsRef.current.filter(nail => nail.y < canvas.height);
+      shinglesRef.current = shinglesRef.current.filter(shingle => shingle.y < canvas.height);
 
-      shingles.forEach((shingle, index) => {
+      shinglesRef.current.forEach((shingle, index) => {
         if (player.x < shingle.x + shingle.width &&
           player.x + player.width > shingle.x &&
           player.y < shingle.y + shingle.height &&
           player.y + player.height > shingle.y) {
-          shingles.splice(index, 1);
-          score++;
+          shinglesRef.current.splice(index, 1);
+          scoreRef.current++;
         }
       });
 
-      nails.forEach(nail => {
+      nailsRef.current.forEach(nail => {
         if (player.x < nail.x + nail.width &&
           player.x + player.width > nail.x &&
           player.y < nail.y + nail.height &&
@@ -102,61 +142,38 @@ const GregGamePage = () => {
     }
 
     function draw() {
-      ctx.clearRect(0, 0, canvas!.width, canvas!.height);
-      ctx.fillStyle = '#2c3e50';
-      ctx.fillRect(0, 0, canvas!.width, canvas!.height);
-      drawPlayer();
-      drawNails();
-      drawShingles();
-      drawScore();
+      const c = canvasRef.current?.getContext('2d');
+      if (!c || !canvas) return;
+      
+      c.clearRect(0, 0, canvas.width, canvas.height);
+      c.fillStyle = '#2c3e50';
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      drawPlayer(c);
+      drawNails(c);
+      drawShingles(c);
+      drawScore(c);
     }
 
     function gameLoop(timestamp: number) {
       update(timestamp);
       draw();
-      if (!gameOver) {
+      if (!gameOverRef.current) {
         gameLoopId.current = requestAnimationFrame(gameLoop);
       }
     }
 
-    function endGame() {
-        if (gameOver) return;
-        gameOver = true;
-        if(gameStatusRef.current) {
-            gameStatusRef.current.innerHTML = `<h2>Game Over!</h2><p>Your Score: ${score}</p><p>You hit a nail! Better luck next time.</p>`;
-        }
+    const resetGame = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
 
-        const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
-        const playerName = prompt('Game Over! Enter your name for the leaderboard:', 'Roofer');
-
-        if (playerName) {
-            highScores.push({ name: playerName, score });
-            highScores.sort((a: any, b: any) => b.score - a.score);
-            localStorage.setItem('shingleSlayerScores', JSON.stringify(highScores.slice(0, 10)));
-        }
-        displayHighScores();
-    }
-
-    function displayHighScores() {
-        if (!highScoresRef.current) return;
-        const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
-        let scoresHTML = '<h3>Top 10 Shingle Slayers</h3><ol>';
-        highScores.forEach((s: any) => {
-            scoresHTML += `<li>${s.name}: ${s.score}</li>`;
-        });
-        scoresHTML += '</ol>';
-        highScoresRef.current.innerHTML = scoresHTML;
-    }
-
-    function resetGame() {
-        player = { x: BOARD_SIZE * TILE_SIZE / 2, y: BOARD_SIZE * TILE_SIZE - TILE_SIZE, width: 35, height: 35 };
-        nails = [];
-        shingles = [];
-        score = 0;
-        gameOver = false;
-        lastNailTime = 0;
-        lastShingleTime = 0;
-        keys = {};
+        playerRef.current = { x: BOARD_SIZE * TILE_SIZE / 2, y: BOARD_SIZE * TILE_SIZE - TILE_SIZE, width: 35, height: 35 };
+        nailsRef.current = [];
+        shinglesRef.current = [];
+        scoreRef.current = 0;
+        gameOverRef.current = false;
+        lastNailTimeRef.current = 0;
+        lastShingleTimeRef.current = 0;
+        keysRef.current = {};
         if (gameStatusRef.current) gameStatusRef.current.innerHTML = '';
         if(gameLoopId.current) cancelAnimationFrame(gameLoopId.current);
         gameLoopId.current = requestAnimationFrame(gameLoop);
@@ -165,23 +182,29 @@ const GregGamePage = () => {
     const newGameBtn = document.getElementById('newGameBtn');
     if(newGameBtn) newGameBtn.addEventListener('click', resetGame);
     
-    const handleKeyDown = (e: KeyboardEvent) => (keys[e.key] = true);
-    const handleKeyUp = (e: KeyboardEvent) => (keys[e.key] = false);
+    const handleKeyDown = (e: KeyboardEvent) => (keysRef.current[e.key] = true);
+    const handleKeyUp = (e: KeyboardEvent) => (keysRef.current[e.key] = false);
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    let allImages = [playerImg, nailImg, shingleImg];
+    let allImages = [playerImg.current, nailImg.current, shingleImg.current];
     let loadedCount = 0;
-    allImages.forEach(img => {
-      img.onload = () => {
+    const startGameOnLoad = () => {
         loadedCount++;
         if (loadedCount === allImages.length) {
-          gameLoopId.current = requestAnimationFrame(gameLoop);
+            resetGame();
         }
-      };
+    };
+    allImages.forEach(img => {
+      if(img.complete) {
+          startGameOnLoad();
+      } else {
+          img.onload = startGameOnLoad;
+      }
     });
-     displayHighScores();
+
+    displayHighScores();
      
      return () => {
         if(newGameBtn) newGameBtn.removeEventListener('click', resetGame);
