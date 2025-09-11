@@ -6,7 +6,7 @@ import { writeFile, readFile, stat, mkdir, unlink } from 'fs/promises';
 import { join } from 'path';
 import { revalidatePath } from 'next/cache';
 import { classifyImage } from '@/ai/flows/classify-image-flow';
-import { teamMembers as clientTeamMembers } from '@/lib/team-data-client';
+import { teamMembers as serverTeamMembers } from '@/lib/team-data'; // Use server-side data fetch
 import { blogPosts, type BlogPost } from '@/lib/blog-data';
 
 // Helper function to check if a file/directory exists
@@ -128,7 +128,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     
     // --- AI-based Classification for general images ---
     const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
-    const allMembers = clientTeamMembers;
+    const allMembers = await serverTeamMembers(); // Use server-side data
     const classification = await classifyImage({
       photoDataUri: dataUri,
       prompt: prompt,
@@ -167,5 +167,3 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     return { success: false, message: 'An unknown error occurred during file upload.' };
   }
 }
-
-
