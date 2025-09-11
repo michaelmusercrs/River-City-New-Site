@@ -196,6 +196,7 @@ export default function EditProfileForm() {
   const [proofreadData, setProofreadData] = useState<ProofreadTextOutput | null>(null);
   
   useEffect(() => {
+    // Correctly fetch data on the client side after the component mounts
     const initialMember = getTeamMemberBySlug(slug);
     setMember(initialMember);
     setInitialLoad(false);
