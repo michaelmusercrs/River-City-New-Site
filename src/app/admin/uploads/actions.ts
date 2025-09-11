@@ -66,7 +66,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
     const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
-    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'pdf', 'doc', 'docx'];
+    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'pdf', 'doc', 'docx', 'mp4'];
     if (!allowedExtensions.includes(extension)) {
         return { success: false, message: `Invalid file type. Please upload one of: ${allowedExtensions.join(', ')}` };
     }
