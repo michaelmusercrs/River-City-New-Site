@@ -179,7 +179,7 @@ export default function ManageReviewsPage() {
                                     <AlertDialogHeader>
                                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                                         <AlertDialogDescription>This will permanently delete the review from your website.</AlertDialogDescription>
-                                    </Aler tDialogHeader>
+                                    </AlertDialogHeader>
                                     <AlertDialogFooter>
                                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                                         <AlertDialogAction onClick={() => handleDelete(review.id)}>Delete</AlertDialogAction>
