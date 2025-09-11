@@ -3,7 +3,6 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { logout } from './login/actions';
 import { usePathname } from 'next/navigation';
 import { useEditMode } from '@/hooks/use-edit-mode';
 import { Edit } from 'lucide-react';
@@ -33,7 +32,7 @@ export default function AdminHeader() {
                         <Edit className="h-4 w-4"/>
                         {isEditMode ? 'Disable Edit Mode' : 'Enable Edit Mode'}
                     </Button>
-                    <form action={logout}>
+                    <form action="/api/logout" method="POST">
                         <Button type="submit" variant="outline">Logout</Button>
                     </form>
                 </div>
