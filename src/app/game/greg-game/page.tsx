@@ -10,10 +10,7 @@ const GregGamePage = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gameStatus = gameStatusRef.current;
-    if (!gameStatus) return;
-    const highScoresEl = highScoresRef.current;
-    if (!highScoresEl) return;
+    
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -129,7 +126,9 @@ const GregGamePage = () => {
     function endGame() {
         if (gameOver) return;
         gameOver = true;
-        gameStatus.innerHTML = `<h2>Game Over!</h2><p>Your Score: ${score}</p><p>You hit a nail! Better luck next time.</p>`;
+        if(gameStatusRef.current) {
+            gameStatusRef.current.innerHTML = `<h2>Game Over!</h2><p>Your Score: ${score}</p><p>You hit a nail! Better luck next time.</p>`;
+        }
 
         const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
         const playerName = prompt('Game Over! Enter your name for the leaderboard:', 'Roofer');
@@ -143,13 +142,14 @@ const GregGamePage = () => {
     }
 
     function displayHighScores() {
+        if (!highScoresRef.current) return;
         const highScores = JSON.parse(localStorage.getItem('shingleSlayerScores') || '[]');
         let scoresHTML = '<h3>Top 10 Shingle Slayers</h3><ol>';
         highScores.forEach((s: any) => {
             scoresHTML += `<li>${s.name}: ${s.score}</li>`;
         });
         scoresHTML += '</ol>';
-        highScoresEl.innerHTML = scoresHTML;
+        highScoresRef.current.innerHTML = scoresHTML;
     }
 
     function resetGame() {
@@ -161,11 +161,12 @@ const GregGamePage = () => {
         lastNailTime = 0;
         lastShingleTime = 0;
         keys = {};
-        gameStatus.innerHTML = '';
+        if (gameStatusRef.current) gameStatusRef.current.innerHTML = '';
         requestAnimationFrame(gameLoop);
     }
     
-    document.getElementById('newGameBtn')?.addEventListener('click', resetGame);
+    const newGameBtn = document.getElementById('newGameBtn');
+    if(newGameBtn) newGameBtn.addEventListener('click', resetGame);
 
     window.addEventListener('keydown', e => (keys[e.key] = true));
     window.addEventListener('keyup', e => (keys[e.key] = false));
@@ -181,6 +182,13 @@ const GregGamePage = () => {
       };
     });
      displayHighScores();
+     
+     // Cleanup event listeners
+     return () => {
+        if(newGameBtn) newGameBtn.removeEventListener('click', resetGame);
+        window.removeEventListener('keydown', e => (keys[e.key] = true));
+        window.removeEventListener('keyup', e => (keys[e.key] = false));
+     }
   }, []);
 
   return (
