@@ -50,11 +50,6 @@ const blogImageSlots = blogPosts.map(post => ({
     value: `blog-${post.slug}`
 }));
 
-const teamProfileSlots = teamMembers.map(member => ({
-    label: member.name,
-    value: `profile-${member.slug}`
-}));
-
 
 export default function FileUploadPage() {
   const { toast } = useToast();
@@ -120,7 +115,7 @@ export default function FileUploadPage() {
                         File Uploads
                     </CardTitle>
                     <CardDescription>
-                        Use "Website Slots" for specific images like logos, page banners, or team photos. Use "Smart Upload" for general project photos.
+                        Use "Website Slots" for specific images like logos or page banners. Use "Smart Upload" for general project photos. To manage team member photos, please go to the "Manage Profiles" page.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -141,12 +136,6 @@ export default function FileUploadPage() {
                                                     <SelectValue placeholder="Select a destination for the image..." />
                                                 </SelectTrigger>
                                                 <SelectContent className="max-h-96">
-                                                    <SelectGroup>
-                                                        <SelectLabel><User className="inline-block h-4 w-4 mr-2"/>Team Member Profiles</SelectLabel>
-                                                        {teamProfileSlots.map(slot => (
-                                                            <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
-                                                        ))}
-                                                    </SelectGroup>
                                                     <SelectGroup>
                                                         <SelectLabel><ImageIcon className="inline-block h-4 w-4 mr-2"/>Website Images</SelectLabel>
                                                         {websiteImageSlots.map(slot => (
