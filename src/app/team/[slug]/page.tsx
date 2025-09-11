@@ -2,7 +2,7 @@
 'use client';
 
 import { getTeamMemberBySlug } from '@/lib/team-data-client';
-import { Phone, Mail, ArrowLeft, QrCode, Globe, Award, Sparkles } from 'lucide-react';
+import { Phone, Mail, ArrowLeft, QrCode, Globe, Award } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -53,8 +53,6 @@ export default function TeamMemberPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const memberReviews = reviews.filter(r => r.teamMemberSlugs?.includes(slug));
-  const [clickCount, setClickCount] = useState(0);
-  const [showGame, setShowGame] = useState(false);
   
   useEffect(() => {
     const memberData = getTeamMemberBySlug(slug);
@@ -84,14 +82,6 @@ export default function TeamMemberPage() {
     generateAndDrawQrCode();
   }, [isQrDialogOpen, member]);
 
-
-  const handleNameClick = () => {
-    const newClickCount = clickCount + 1;
-    setClickCount(newClickCount);
-    if (newClickCount >= 5) {
-      setShowGame(true);
-    }
-  };
   
   if (!member) {
     return (
@@ -108,22 +98,6 @@ export default function TeamMemberPage() {
   }
 
   const profileImage = member.profileImage;
-
-  const GameComponent = () => (
-     <div className="mt-6">
-      <Link href={member.gameUrl!} target="_blank" title="Play a Game!">
-        <Card className="bg-primary/10 border-primary/50 hover:bg-primary/20 transition-all cursor-pointer animate-in fade-in zoom-in-95">
-            <CardHeader className="flex-row items-center gap-4">
-                <Sparkles className="h-10 w-10 text-primary" />
-                <div>
-                    <h3 className="font-headline text-xl font-bold text-primary">Secret Unlocked!</h3>
-                    <p className="text-muted-foreground text-sm">You found a secret game. Click here to play!</p>
-                </div>
-            </CardHeader>
-        </Card>
-      </Link>
-    </div>
-  );
 
   return (
     <div>
@@ -146,14 +120,9 @@ export default function TeamMemberPage() {
                           )}
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
-                      <h1 className="font-headline text-4xl font-bold cursor-pointer" onClick={handleNameClick} title="What could happen?">{member.name}</h1>
+                      <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
                       <p className="text-primary font-semibold text-xl mt-1">{member.position}</p>
-                       {member.gameUrl ? (
-                             <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3 hover:bg-primary/20 transition-colors cursor-pointer" onClick={handleNameClick}>
-                                <Award className="h-4 w-4" />
-                                {member.category}
-                            </Badge>
-                       ) : member.category === 'Regional Partner' && member.region ? (
+                       {member.category === 'Regional Partner' && member.region ? (
                              <Badge variant="secondary" className="mt-4 flex items-center gap-2 text-base py-1 px-3">
                                 <Globe className="h-4 w-4" />
                                 {member.region} Partner (Launching {member.launchDate})
@@ -228,8 +197,6 @@ export default function TeamMemberPage() {
                     </p>
                  )}
               </div>
-              
-              {showGame && member.gameUrl && <GameComponent />}
           </div>
         </div>
       </div>
