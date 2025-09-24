@@ -63,6 +63,10 @@ export function NominateGoatForm() {
                         </div>
                          <p className="text-xs text-muted-foreground">Note: File upload is not yet functional. This is a placeholder.</p>
                     </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="nominatorEmail">Your Email</Label>
+                        <Input id="nominatorEmail" name="nominatorEmail" type="email" placeholder="your.email@example.com" required />
+                    </div>
                      <div className="space-y-2">
                         <Label htmlFor="nominatorName">Your Name (Optional)</Label>
                         <Input id="nominatorName" name="nominatorName" placeholder="Your name" />
@@ -73,4 +77,3 @@ export function NominateGoatForm() {
         </Card>
     );
 }
-
