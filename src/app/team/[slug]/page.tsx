@@ -23,8 +23,6 @@ import { Badge } from '@/components/ui/badge';
 import type { TeamMember } from '@/lib/team-data-client';
 import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
-import StaticImage from '@/components/StaticImage';
-
 
 async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
     const nameParts = name.split(' ');
@@ -98,8 +96,6 @@ export default function TeamMemberPage() {
     );
   }
 
-  const profileImageSlot = `profile-${member.slug}`;
-
   return (
     <div>
       <div className="container mx-auto px-4 py-16">
@@ -115,7 +111,7 @@ export default function TeamMemberPage() {
                   <CardContent className="pt-6 flex flex-col items-center text-center">
                       <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
                           {member.profileImage ? (
-                            <StaticImage imageSlot={profileImageSlot as any} alt={member.name} className="object-cover w-full h-full" width={192} height={192} />
+                            <AvatarImage src={member.profileImage} alt={member.name} className="object-cover w-full h-full" />
                           ) : (
                             <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
                           )}
@@ -217,5 +213,3 @@ export default function TeamMemberPage() {
     </div>
   );
 }
-
-    
