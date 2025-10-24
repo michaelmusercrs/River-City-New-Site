@@ -6,19 +6,19 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get('session')?.value
   const { pathname } = request.nextUrl
 
-  // Regex to match all paths under /admin/ except /admin/login itself
-  const isAdminSubPath = /^\/admin\/(?!login($|\/)).*$/;
+  const isLoginPage = pathname === '/admin/login';
+  const isAdminPath = pathname.startsWith('/admin');
 
-  // If there's no session and the user tries to access a protected admin page,
-  // redirect them to the login page.
-  if (!session && isAdminSubPath.test(pathname)) {
-    return NextResponse.redirect(new URL('/admin/login', request.url))
+  // If there's no session and the user tries to access any admin page
+  // that ISN'T the login page, redirect them to login.
+  if (!session && isAdminPath && !isLoginPage) {
+    return NextResponse.redirect(new URL('/admin/login', request.url));
   }
 
-  // If there is a session and the user tries to access the login page,
+  // If there IS a session and the user tries to access the login page,
   // redirect them to the admin dashboard.
-  if (session && pathname === '/admin/login') {
-    return NextResponse.redirect(new URL('/admin', request.url))
+  if (session && isLoginPage) {
+    return NextResponse.redirect(new URL('/admin', request.url));
   }
 
   // Allow the request to proceed otherwise
@@ -26,6 +26,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Match all admin routes, including the root /admin page.
+  // Match all admin routes.
   matcher: ['/admin/:path*'],
 }
