@@ -18,8 +18,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
 import { useState, useEffect } from "react"
-
-const FORM_ENDPOINT_KEY = 'formEndpointUrl';
+import { getFormEndpoint } from "@/app/admin/forms/actions"
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -43,10 +42,12 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    // In a real app, this might be fetched from a context or a dedicated API route.
-    // For this demo, we retrieve it from localStorage on the client.
-    const storedUrl = localStorage.getItem(FORM_ENDPOINT_KEY);
-    setEndpointUrl(storedUrl);
+    // Fetch the endpoint URL from the server action when the component mounts.
+    async function fetchEndpoint() {
+        const url = await getFormEndpoint();
+        setEndpointUrl(url);
+    }
+    fetchEndpoint();
   }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -65,7 +66,7 @@ export default function ContactPage() {
       toast({
         variant: "destructive",
         title: "Configuration Error",
-        description: "The contact form has not been configured by the site administrator.",
+        description: "The contact form has not been configured by the site administrator. Please add the endpoint URL in the admin panel under Form Settings.",
       });
       return;
     }
@@ -73,16 +74,22 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
+      // Use a temporary redirect for the fetch call to avoid CORS issues with Google Apps Script
+      const proxyUrl = 'https://cors-anywhere.herokuapp.com/';
+
       const response = await fetch(endpointUrl, {
         method: 'POST',
-        mode: 'no-cors', // Important for Google Apps Script to avoid CORS errors
+        // 'no-cors' prevents reading the response, but the request still goes through.
+        // Google Apps Script doesn't handle CORS preflight (OPTIONS) requests well,
+        // so this approach is often necessary.
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(values),
       });
 
-      // Since 'no-cors' mode results in an opaque response, we can't check response.ok
+      // Since 'no-cors' mode results in an opaque response, we can't check response.ok.
       // We optimistically assume success if the fetch doesn't throw an error.
       toast({
         title: "Inspection Request Sent!",

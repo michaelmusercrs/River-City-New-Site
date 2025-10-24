@@ -10,32 +10,40 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Save } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
-
-const FORM_ENDPOINT_KEY = 'formEndpointUrl';
+import { getFormEndpoint, saveFormEndpoint } from './actions';
 
 export default function FormSettingsPage() {
     const { toast } = useToast();
     const [endpointUrl, setEndpointUrl] = useState('');
     const [saving, setSaving] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // In a real app, this would be fetched from a secure database.
-        // For this demo, we use localStorage for simplicity.
-        const storedUrl = localStorage.getItem(FORM_ENDPOINT_KEY);
-        if (storedUrl) {
-            setEndpointUrl(storedUrl);
+        async function fetchEndpoint() {
+            const url = await getFormEndpoint();
+            if (url) {
+                setEndpointUrl(url);
+            }
+            setLoading(false);
         }
+        fetchEndpoint();
     }, []);
 
     const handleSave = async () => {
         setSaving(true);
-        // Simulate saving to a database/localStorage
-        await new Promise(resolve => setTimeout(resolve, 500));
-        localStorage.setItem(FORM_ENDPOINT_KEY, endpointUrl);
-        toast({
-            title: 'Settings Saved',
-            description: 'Your contact form endpoint has been updated.',
-        });
+        const result = await saveFormEndpoint(endpointUrl);
+        if (result.success) {
+            toast({
+                title: 'Settings Saved',
+                description: result.message,
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: result.message,
+            });
+        }
         setSaving(false);
     };
 
@@ -67,19 +75,25 @@ export default function FormSettingsPage() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        <div className="space-y-2">
-                            <Label htmlFor="endpoint-url">Form Endpoint URL</Label>
-                            <Input
-                                id="endpoint-url"
-                                value={endpointUrl}
-                                onChange={(e) => setEndpointUrl(e.target.value)}
-                                placeholder="https://script.google.com/macros/s/..."
-                            />
-                        </div>
-                        <Button onClick={handleSave} disabled={saving || !endpointUrl}>
-                            {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                            Save Settings
-                        </Button>
+                        {loading ? (
+                            <Loader2 className="h-6 w-6 animate-spin" />
+                        ) : (
+                            <>
+                                <div className="space-y-2">
+                                    <Label htmlFor="endpoint-url">Form Endpoint URL</Label>
+                                    <Input
+                                        id="endpoint-url"
+                                        value={endpointUrl}
+                                        onChange={(e) => setEndpointUrl(e.target.value)}
+                                        placeholder="https://script.google.com/macros/s/..."
+                                    />
+                                </div>
+                                <Button onClick={handleSave} disabled={saving || !endpointUrl}>
+                                    {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                                    Save Settings
+                                </Button>
+                            </>
+                        )}
                     </CardContent>
                 </Card>
             </div>
