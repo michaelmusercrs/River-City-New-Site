@@ -1,30 +1,40 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Save } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Link from 'next/link';
+
+const FORM_ENDPOINT_KEY = 'formEndpointUrl';
 
 export default function FormSettingsPage() {
     const { toast } = useToast();
-    const [formspreeUrl, setFormspreeUrl] = useState('');
+    const [endpointUrl, setEndpointUrl] = useState('');
     const [saving, setSaving] = useState(false);
 
-    // In a real app, this data would be fetched from a database.
-    // We're just using local state for now.
+    useEffect(() => {
+        // In a real app, this would be fetched from a secure database.
+        // For this demo, we use localStorage for simplicity.
+        const storedUrl = localStorage.getItem(FORM_ENDPOINT_KEY);
+        if (storedUrl) {
+            setEndpointUrl(storedUrl);
+        }
+    }, []);
 
     const handleSave = async () => {
         setSaving(true);
-        // Simulate saving to a database
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        console.log('Saving Formspree URL:', formspreeUrl);
+        // Simulate saving to a database/localStorage
+        await new Promise(resolve => setTimeout(resolve, 500));
+        localStorage.setItem(FORM_ENDPOINT_KEY, endpointUrl);
         toast({
             title: 'Settings Saved',
-            description: 'Your contact form settings have been updated.',
+            description: 'Your contact form endpoint has been updated.',
         });
         setSaving(false);
     };
@@ -36,35 +46,43 @@ export default function FormSettingsPage() {
                     Form Settings
                 </h1>
                 <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-                    Configure where form submissions are sent.
+                    Configure where your website's form submissions are sent.
                 </p>
             </section>
 
-            <Card className="max-w-2xl mx-auto">
-                <CardHeader>
-                    <CardTitle>Contact Form</CardTitle>
-                    <CardDescription>
-                        To receive email notifications from your contact form, create a free account at
-                        <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline"> Formspree.io</a>,
-                        create a new form, and paste the endpoint URL below. You can configure forwarding to multiple emails in your Formspree dashboard.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="formspree-url">Formspree Endpoint URL</Label>
-                        <Input
-                            id="formspree-url"
-                            value={formspreeUrl}
-                            onChange={(e) => setFormspreeUrl(e.target.value)}
-                            placeholder="https://formspree.io/f/your_unique_id"
-                        />
-                    </div>
-                    <Button onClick={handleSave} disabled={saving}>
-                        {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                        Save Settings
-                    </Button>
-                </CardContent>
-            </Card>
+            <div className="max-w-2xl mx-auto space-y-8">
+                <Alert>
+                    <AlertTitle>How This Works</AlertTitle>
+                    <AlertDescription>
+                        To securely receive emails from your contact form, you need an endpoint URL. We recommend using a Google Apps Script for a free and robust solution that integrates with your Google account.
+                        Find step-by-step instructions on the <Link href="/admin/deployment" className="font-bold text-primary hover:underline">Deployment Instructions</Link> page.
+                    </AlertDescription>
+                </Alert>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Contact Form Endpoint</CardTitle>
+                        <CardDescription>
+                            Paste your Google Apps Script web app URL below. All submissions from the contact form will be sent to this endpoint.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="endpoint-url">Form Endpoint URL</Label>
+                            <Input
+                                id="endpoint-url"
+                                value={endpointUrl}
+                                onChange={(e) => setEndpointUrl(e.target.value)}
+                                placeholder="https://script.google.com/macros/s/..."
+                            />
+                        </div>
+                        <Button onClick={handleSave} disabled={saving || !endpointUrl}>
+                            {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                            Save Settings
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     );
 }

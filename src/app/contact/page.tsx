@@ -16,7 +16,10 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
-import { Phone, Mail, MapPin } from "lucide-react"
+import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
+import { useState, useEffect } from "react"
+
+const FORM_ENDPOINT_KEY = 'formEndpointUrl';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -36,6 +39,15 @@ const formSchema = z.object({
 
 export default function ContactPage() {
   const { toast } = useToast()
+  const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    // In a real app, this might be fetched from a context or a dedicated API route.
+    // For this demo, we retrieve it from localStorage on the client.
+    const storedUrl = localStorage.getItem(FORM_ENDPOINT_KEY);
+    setEndpointUrl(storedUrl);
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,13 +60,46 @@ export default function ContactPage() {
     },
   })
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values)
-    toast({
-      title: "Inspection Request Sent!",
-      description: "Thank you for reaching out. We will get back to you shortly.",
-    })
-    form.reset()
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!endpointUrl) {
+      toast({
+        variant: "destructive",
+        title: "Configuration Error",
+        description: "The contact form has not been configured by the site administrator.",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(endpointUrl, {
+        method: 'POST',
+        mode: 'no-cors', // Important for Google Apps Script to avoid CORS errors
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      });
+
+      // Since 'no-cors' mode results in an opaque response, we can't check response.ok
+      // We optimistically assume success if the fetch doesn't throw an error.
+      toast({
+        title: "Inspection Request Sent!",
+        description: "Thank you for reaching out. We will get back to you shortly.",
+      });
+      form.reset();
+
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: "There was a problem sending your message. Please try again later or contact us directly.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -169,7 +214,10 @@ export default function ContactPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" size="lg" className="w-full font-bold">Submit Request</Button>
+              <Button type="submit" size="lg" className="w-full font-bold" disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isSubmitting ? "Submitting..." : "Submit Request"}
+              </Button>
             </form>
           </Form>
         </div>

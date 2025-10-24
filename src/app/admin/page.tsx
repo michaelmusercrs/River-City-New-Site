@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Upload, FileText, Users, Star, Bot, Award, Mail } from 'lucide-react';
+import { Upload, FileText, Users, Star, Bot, Award, Mail, BarChart } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
@@ -11,7 +11,7 @@ export default function AdminDashboardPage() {
           Admin Dashboard
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Manage your website's content from one place.
+          Manage your website's content and settings from one place.
         </p>
       </section>
       
@@ -104,6 +104,32 @@ export default function AdminDashboardPage() {
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground">Configure contact form and other submission settings.</p>
+            </CardContent>
+            </Card>
+        </Link>
+         <Link href="/admin/analytics">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <BarChart className="h-8 w-8 text-primary" />
+                <CardTitle>Analytics</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">View website traffic and user engagement.</p>
+            </CardContent>
+            </Card>
+        </Link>
+        <Link href="/admin/deployment">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <Terminal className="h-8 w-8 text-primary" />
+                <CardTitle>Deployment</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Instructions for deploying and cloning your project.</p>
             </CardContent>
             </Card>
         </Link>

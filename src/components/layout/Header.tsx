@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
   { href: "/team", label: "Meet The Team" },
+  { href: "/goat", label: "Goat" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
