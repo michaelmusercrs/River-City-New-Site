@@ -1,4 +1,3 @@
-
 export interface BlogPost {
   slug: string;
   title: string;
@@ -106,7 +105,7 @@ export const blogPosts: BlogPost[] = [
     "title": "What to Expect During Your River City Roof Replacement",
     "date": "October 19, 2023",
     "author": "Chris Muse",
-    "image": "/uploads/blog-what-to-expect-during-roof-replacement.png",
+    "image": "/uploads/blog-what-to-expect-during-roof-replacement.jpg",
     "data_ai_hint": "roof construction",
     "excerpt": "From tear-off to final inspection, we walk you through our professional and efficient roof replacement process.",
     "content": "A full roof replacement is a significant undertaking, but at River City Roofing Solutions, we’ve refined our process to be as smooth and stress-free as possible for you. Here’s what you can expect: First, our production manager will coordinate the delivery of top-quality materials and a dumpster. Our crew then carefully protects your landscaping and property. We tear off the old roofing, inspect the underlying wood deck for any rot or damage, and replace it as needed. Next, we install a complete, modern roofing system—from underlayment and flashing to the shingles themselves. The process can be noisy, but our professional team works efficiently and performs a meticulous cleanup at the end of each day. We finish with a final inspection to ensure everything meets our high standards and is backed by our 5-year workmanship warranty."
@@ -212,4 +211,3 @@ export const blogPosts: BlogPost[] = [
     "content": "Roof pitch refers to the steepness of a roof, expressed as a ratio of the roof's vertical rise to its horizontal span. For example, a 4/12 pitch means the roof rises 4 inches for every 12 inches of horizontal run. The pitch is a critical factor in determining which roofing materials can be used. Lower-pitched roofs require materials more resistant to standing water, while very steep roofs present installation and maintenance challenges. Understanding your roof's pitch is key to making informed decisions about its care."
   }
 ];
-

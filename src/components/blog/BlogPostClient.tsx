@@ -7,8 +7,23 @@ import { useEditMode } from "@/hooks/use-edit-mode";
 import { useToast } from "@/hooks/use-toast";
 import { uploadFile } from "@/app/admin/uploads/actions";
 import { Button } from "@/components/ui/button";
-import { Upload } from "lucide-react";
+import { Upload, User, Calendar } from "lucide-react";
 import Image from "next/image";
+
+function BlogHeroHeader({ post }: { post: BlogPost }) {
+    return (
+        <div className="flex justify-center items-center space-x-4 text-lg text-white">
+            <div className="flex items-center gap-2">
+                <User className="h-5 w-5" />
+                <span>{post.author}</span>
+            </div>
+            <div className="flex items-center gap-2">
+                <Calendar className="h-5 w-5" />
+                <span>{post.date}</span>
+            </div>
+        </div>
+    )
+}
 
 // This component now contains all the client-side logic that was in the page.
 function BlogHeroImage({ post }: { post: BlogPost }) {
@@ -61,6 +76,7 @@ function BlogHeroImage({ post }: { post: BlogPost }) {
               <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter mb-4">
                   {post.title}
               </h1>
+              <BlogHeroHeader post={post} />
           </div>
           {isEditMode && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

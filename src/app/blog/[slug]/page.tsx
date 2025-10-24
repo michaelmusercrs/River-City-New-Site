@@ -1,6 +1,5 @@
 import { blogPosts, BlogPost } from '@/lib/blog-data';
 import { notFound } from 'next/navigation';
-import { Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import BlogPostClient from "@/components/blog/BlogPostClient";
@@ -9,24 +8,6 @@ function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
 
-// This is now a pure Server Component.
-function BlogHeroHeader({ post }: { post: BlogPost }) {
-    return (
-        <div className="z-20 container mx-auto px-4">
-            {/* Title is now rendered by the client component */}
-            <div className="flex justify-center items-center space-x-4 text-lg text-white">
-                <div className="flex items-center gap-2">
-                    <User className="h-5 w-5" />
-                    <span>{post.author}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Calendar className="h-5 w-5" />
-                    <span>{post.date}</span>
-                </div>
-            </div>
-        </div>
-    )
-}
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -49,9 +30,6 @@ export default async function BlogPostPage({ params }: PageProps) {
       
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-3xl mx-auto">
-           <div className="relative z-20 -mt-40 mb-12">
-               <BlogHeroHeader post={post} />
-           </div>
           <div className="prose prose-lg dark:prose-invert prose-p:text-muted-foreground prose-headings:font-headline prose-headings:text-foreground">
             <p className="lead text-xl text-muted-foreground mb-8">{post.excerpt}</p>
             <p>{post.content}</p>
