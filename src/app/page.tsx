@@ -158,14 +158,18 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative w-full h-64 md:h-full aspect-video md:aspect-auto">
-              <StaticImage
-                imageSlot="about-teaser"
-                alt="Our team at work"
-                width={600}
-                height={400}
-                className="rounded-lg shadow-xl object-cover w-full h-full"
-              />
+            <div className="relative w-full aspect-video rounded-lg shadow-xl overflow-hidden">
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+              >
+                {/* To use your own video, upload it to public/uploads and change the src below */}
+                <source src="/uploads/hero-video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
             <div>
               <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">Your Trusted Local Roofers</h2>
@@ -255,5 +259,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
