@@ -7,15 +7,16 @@ import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SheetTitle } from "../ui/sheet";
+import { getGoatFeatureState } from "@/app/admin/goat/actions";
 
-const navLinks = [
+const baseNavLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
   { href: "/team", label: "Meet The Team" },
-  { href: "/goat", label: "Goat" },
+  // Goat link will be added dynamically
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -39,6 +40,28 @@ const NavLink = ({ href, label, onClick }: { href: string; label: string; onClic
 
 export default function Header() {
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const [navLinks, setNavLinks] = useState(baseNavLinks);
+
+  useEffect(() => {
+    async function fetchFeatureStates() {
+      const goatState = await getGoatFeatureState();
+      
+      let newNavLinks = [...baseNavLinks];
+      const goatLink = { href: "/goat", label: "Goat" };
+      const teamLinkIndex = newNavLinks.findIndex(link => link.href === "/team");
+
+      if (goatState.isEnabled) {
+        // Insert "Goat" link after "Meet The Team"
+        if (teamLinkIndex !== -1) {
+          newNavLinks.splice(teamLinkIndex + 1, 0, goatLink);
+        } else {
+           newNavLinks.push(goatLink); // fallback
+        }
+      }
+      setNavLinks(newNavLinks);
+    }
+    fetchFeatureStates();
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
