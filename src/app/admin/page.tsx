@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Upload, FileText, Users, Star, Bot } from 'lucide-react';
+import { Upload, FileText, Users, Star, Bot, Award, Mail } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
@@ -78,6 +78,32 @@ export default function AdminDashboardPage() {
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground">Update the chatbot's knowledge and instructions.</p>
+            </CardContent>
+            </Card>
+        </Link>
+         <Link href="/admin/goat">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <Award className="h-8 w-8 text-primary" />
+                <CardTitle>Goat of the Week</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Manage nominations and voting for the weekly challenge.</p>
+            </CardContent>
+            </Card>
+        </Link>
+        <Link href="/admin/forms">
+            <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                <Mail className="h-8 w-8 text-primary" />
+                <CardTitle>Form Settings</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Configure contact form and other submission settings.</p>
             </CardContent>
             </Card>
         </Link>

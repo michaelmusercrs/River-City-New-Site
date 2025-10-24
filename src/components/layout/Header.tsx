@@ -17,7 +17,6 @@ const navLinks = [
   { href: "/team", label: "Meet The Team" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
-  { href: "/goat/nominate", label: "Goat" },
 ];
 
 const NavLink = ({ href, label, onClick }: { href: string; label: string; onClick?: () => void }) => {
