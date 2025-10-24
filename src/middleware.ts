@@ -26,6 +26,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Match all admin routes.
-  matcher: ['/admin/:path*'],
+  // Match all admin routes, including the root /admin page.
+  matcher: ['/admin/:path*', '/admin'],
 }
