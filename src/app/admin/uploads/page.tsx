@@ -29,7 +29,8 @@ type UploadResult = {
 const websiteImageSlots = [
     { label: "Main Logo (Header/Footer)", value: "main-logo" },
     { label: "Homepage Hero Image", value: "hero-main" },
-    { label: "Homepage About Teaser", value: "about-teaser" },
+    { label: "Homepage About Teaser Image", value: "about-teaser" },
+    { label: "Homepage About Teaser (Video)", value: "about-teaser-video" },
     { label: "About Page - Owners", value: "about-owners" },
     { label: "Services - Residential", value: "service-residential" },
     { label: "Services - Commercial", value: "service-commercial" },
@@ -130,14 +131,14 @@ export default function FileUploadPage() {
                                 <Card className="bg-muted/50">
                                     <CardContent className="pt-6 space-y-4">
                                         <div className="space-y-2">
-                                            <Label htmlFor="imageSlot">Target Image Slot</Label>
+                                            <Label htmlFor="imageSlot">Target Slot</Label>
                                             <Select name="imageSlot" required>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select a destination for the image..." />
+                                                    <SelectValue placeholder="Select a destination for the file..." />
                                                 </SelectTrigger>
                                                 <SelectContent className="max-h-96">
                                                     <SelectGroup>
-                                                        <SelectLabel><ImageIcon className="inline-block h-4 w-4 mr-2"/>Website Images</SelectLabel>
+                                                        <SelectLabel><ImageIcon className="inline-block h-4 w-4 mr-2"/>Website Files</SelectLabel>
                                                         {websiteImageSlots.map(slot => (
                                                             <SelectItem key={slot.value} value={slot.value}>{slot.label}</SelectItem>
                                                         ))}
@@ -150,10 +151,10 @@ export default function FileUploadPage() {
                                                     </SelectGroup>
                                                 </SelectContent>
                                             </Select>
-                                            <p className="text-xs text-muted-foreground">Select where this image should be placed. This will overwrite any existing image in that slot.</p>
+                                            <p className="text-xs text-muted-foreground">Select where this file should be placed. This will overwrite any existing file in that slot.</p>
                                         </div>
                                         <div className="space-y-2">
-                                            <Label htmlFor="slot-file">Image File</Label>
+                                            <Label htmlFor="slot-file">File</Label>
                                             <Input id="slot-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,video/mp4,.pdf,.doc,.docx" />
                                         </div>
                                     </CardContent>
@@ -169,7 +170,7 @@ export default function FileUploadPage() {
                                 <Card className="bg-muted/50">
                                     <CardContent className="pt-6 space-y-4">
                                          <div className="space-y-2">
-                                            <Label htmlFor="ai-file">Image for AI Classification</Label>
+                                            <Label htmlFor="ai-file">File for AI Classification</Label>
                                             <Input id="ai-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,video/mp4,.pdf,.doc,.docx" />
                                         </div>
                                         <div className="space-y-2">

@@ -165,9 +165,9 @@ export default function Home() {
                 loop
                 muted
                 playsInline
+                key="/uploads/about-teaser-video.mp4" // Add key to force re-render on src change
               >
-                {/* To use your own video, upload it to public/uploads and change the src below */}
-                <source src="/uploads/hero-video.mp4" type="video/mp4" />
+                <source src="/uploads/about-teaser-video.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>

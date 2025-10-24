@@ -21,7 +21,7 @@ async function pathExists(path: string) {
 
 // Helper to find an existing image for a slug/slot, trying multiple extensions
 async function findExistingImage(directory: string, name: string): Promise<string | null> {
-    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico'];
+    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'mp4'];
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
         if (await pathExists(fullPath)) {
@@ -89,8 +89,11 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         if (oldImageFullPath) {
             await unlink(oldImageFullPath);
         }
-
-        if (imageSlot === 'main-logo') {
+        
+        if (imageSlot === 'about-teaser-video') {
+             filename = 'about-teaser-video.mp4';
+             publicPath = `/uploads/${filename}`;
+        } else if (imageSlot === 'main-logo') {
             filename = 'logo.png'; // Force png for consistency
             targetDir = publicDir;
             publicPath = `/${filename}`;
@@ -119,7 +122,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
         const path = join(targetDir, filename);
         await writeFile(path, buffer);
         
-        const message = `Successfully updated the image for: ${imageSlot}.`;
+        const message = `Successfully updated the file for: ${imageSlot}.`;
         revalidatePath('/', 'layout'); // Revalidate all pages to be safe
         
         console.log(`File uploaded for slot '${imageSlot}' to ${path}`);
