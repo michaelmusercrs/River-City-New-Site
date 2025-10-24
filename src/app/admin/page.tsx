@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Upload, FileText, Users, Star, Bot, Award, Mail, BarChart } from 'lucide-react';
+import { Upload, FileText, Users, Star, Bot, Award, Mail, BarChart, Terminal } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
