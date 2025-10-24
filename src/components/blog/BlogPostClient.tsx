@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { BlogPost } from "@/lib/blog-data";
 import { useEditMode } from "@/hooks/use-edit-mode";
 import { useToast } from "@/hooks/use-toast";
@@ -25,7 +25,6 @@ function BlogHeroHeader({ post }: { post: BlogPost }) {
     )
 }
 
-// This component now contains all the client-side logic that was in the page.
 function BlogHeroImage({ post }: { post: BlogPost }) {
     const { isEditMode } = useEditMode();
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -65,7 +64,7 @@ function BlogHeroImage({ post }: { post: BlogPost }) {
         <div className="relative h-[50vh] w-full flex items-center justify-center text-center text-white group">
           <div className="absolute inset-0 bg-black/60 z-10" />
           <Image
-              src={`${post.image || `https://picsum.photos/seed/${post.slug}/1920/600`}`}
+              src={post.image || `https://picsum.photos/seed/${post.slug}/1920/600`}
               alt={post.title}
               fill
               className="absolute inset-0 z-0 w-full h-full object-cover"
