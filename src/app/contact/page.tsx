@@ -74,14 +74,8 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
-      // Use a temporary redirect for the fetch call to avoid CORS issues with Google Apps Script
-      const proxyUrl = 'https://cors-anywhere.herokuapp.com/';
-
       const response = await fetch(endpointUrl, {
         method: 'POST',
-        // 'no-cors' prevents reading the response, but the request still goes through.
-        // Google Apps Script doesn't handle CORS preflight (OPTIONS) requests well,
-        // so this approach is often necessary.
         mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
