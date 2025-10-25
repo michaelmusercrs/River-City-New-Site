@@ -93,7 +93,7 @@ export default function DeploymentScriptPage() {
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
                             <li>**Crucially, update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain.**</li>
                             <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
-                            <li>Click "Deploy" > "New deployment". For "Select type," choose "Web app".</li>
+                            <li>Click "Deploy" &gt; "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
                             <li>Click "Deploy". You'll need to authorize the script's permissions.</li>
                             <li>Copy the **Web app URL** it gives you. Go to the "Form Settings" page in this admin panel, paste this URL into the endpoint field, and save.</li>
