@@ -52,12 +52,7 @@ export default function TeamPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {membersInCategory.map((member) => {
                   let imageSrc = member.profileImage;
-                  if (member.slug === 'chris-muse') {
-                      imageSrc = '/uploads/chris-muse.jpeg';
-                  } else if (member.slug === 'brendon') {
-                      imageSrc = '/uploads/brendon.jpg';
-                  }
-
+                  
                   return (
                     <Link key={member.slug} href={`/team/${member.slug}`} className="group">
                       <Card className="text-center bg-card transform transition-all duration-300 hover:scale-105 hover:border-primary/50 flex flex-col h-full">

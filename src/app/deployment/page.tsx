@@ -127,11 +127,20 @@ export default function DeploymentScriptPage() {
     const { toast } = useToast();
 
     const handleCopy = (content: string, title: string) => {
+      try {
         navigator.clipboard.writeText(content);
         toast({
             title: "Copied to clipboard!",
             description: `The ${title} has been copied to your clipboard.`,
         });
+      } catch (err) {
+         toast({
+            variant: "destructive",
+            title: "Copy Failed",
+            description: "Could not copy to clipboard. Please copy the content manually.",
+        });
+        console.error("Failed to copy to clipboard:", err);
+      }
     };
 
   return (
@@ -235,5 +244,3 @@ export default function DeploymentScriptPage() {
     </div>
   );
 }
-
-    
