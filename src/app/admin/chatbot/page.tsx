@@ -8,7 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Loader2, Save, UploadCloud, FileText, Trash2 } from 'lucide-react';
+import { Loader2, Save, UploadCloud, FileText, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { getChatbotFeatureState, setChatbotFeatureState } from '@/app/admin/goat/actions';
 import {
   getChatbotPrompt,
   saveChatbotPrompt,
@@ -37,17 +39,23 @@ export default function ManageChatbotPage() {
   const [savingPrompt, setSavingPrompt] = useState(false);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isChatbotEnabled, setIsChatbotEnabled] = useState(false);
+  const [isLoadingToggle, setIsLoadingToggle] = useState(true);
 
   useEffect(() => {
     async function loadData() {
       setLoadingPrompt(true);
-      const [promptData, filesData] = await Promise.all([
+      setIsLoadingToggle(true);
+      const [promptData, filesData, chatbotState] = await Promise.all([
         getChatbotPrompt(),
-        getTrainingFiles()
+        getTrainingFiles(),
+        getChatbotFeatureState()
       ]);
       setPrompt(promptData);
       setTrainingFiles(filesData);
+      setIsChatbotEnabled(chatbotState.isEnabled);
       setLoadingPrompt(false);
+      setIsLoadingToggle(false);
     }
     loadData();
   }, []);
@@ -90,6 +98,25 @@ export default function ManageChatbotPage() {
     }
   }
 
+  const handleToggle = async (checked: boolean) => {
+    setIsChatbotEnabled(checked);
+    const result = await setChatbotFeatureState(checked);
+    if (result.success) {
+      toast({
+        title: 'Success',
+        description: result.message,
+      });
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: result.message,
+      });
+      // Revert state on failure
+      setIsChatbotEnabled(!checked);
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-12">
@@ -97,37 +124,62 @@ export default function ManageChatbotPage() {
           Train Chatbot
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Update the chatbot's knowledge base and core instructions.
+          Update the chatbot's knowledge base, core instructions, and visibility.
         </p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Chatbot Core Prompt</CardTitle>
-            <CardDescription>
-              This is the main set of instructions the chatbot follows. Define its personality, key information, and rules here.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {loadingPrompt ? (
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            ) : (
-              <div className="space-y-4">
-                <Textarea
-                  value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
-                  className="min-h-[400px] font-mono text-sm"
-                  placeholder="Enter the chatbot's system prompt..."
-                />
-                <Button onClick={handleSavePrompt} disabled={savingPrompt}>
-                  {savingPrompt ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                  Save Prompt
-                </Button>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <div className="space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Chatbot Visibility</CardTitle>
+                    <CardDescription>Use this toggle to show or hide the chatbot from the public website.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {isLoadingToggle ? (
+                        <Loader2 className="h-6 w-6 animate-spin"/>
+                    ) : (
+                        <div className="flex items-center space-x-2">
+                            <Switch
+                                id="chatbot-feature-toggle"
+                                checked={isChatbotEnabled}
+                                onCheckedChange={handleToggle}
+                            />
+                            <Label htmlFor="chatbot-feature-toggle" className="flex items-center gap-2">
+                                {isChatbotEnabled ? <Eye className="h-4 w-4"/> : <EyeOff className="h-4 w-4"/>}
+                                {isChatbotEnabled ? 'Visible to Public' : 'Hidden from Public'}
+                            </Label>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Chatbot Core Prompt</CardTitle>
+                <CardDescription>
+                  This is the main set of instructions the chatbot follows. Define its personality, key information, and rules here.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {loadingPrompt ? (
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                ) : (
+                  <div className="space-y-4">
+                    <Textarea
+                      value={prompt}
+                      onChange={(e) => setPrompt(e.target.value)}
+                      className="min-h-[400px] font-mono text-sm"
+                      placeholder="Enter the chatbot's system prompt..."
+                    />
+                    <Button onClick={handleSavePrompt} disabled={savingPrompt}>
+                      {savingPrompt ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                      Save Prompt
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+        </div>
 
         <div className="space-y-8">
           <Card>

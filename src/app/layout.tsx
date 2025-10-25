@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import Chatbot from '@/components/Chatbot';
 import { EditModeProvider } from '@/hooks/use-edit-mode';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import { getChatbotFeatureState } from '@/app/admin/goat/actions';
 
 export const metadata: Metadata = {
   title: 'River City Roofing Solutions',
@@ -32,11 +33,13 @@ export const metadata: Metadata = {
   ]
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { isEnabled: isChatbotEnabled } = await getChatbotFeatureState();
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -52,7 +55,7 @@ export default function RootLayout({
             <main className="flex-grow">
               {children}
             </main>
-            <Chatbot />
+            {isChatbotEnabled && <Chatbot />}
             <Footer />
             <Toaster />
         </EditModeProvider>

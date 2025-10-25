@@ -85,6 +85,6 @@ const chatFlow = ai.defineFlow(
 
     const { output } = await ai.generate(parts);
 
-    return output.text;
+    return output?.text ?? "I'm sorry, I'm having trouble thinking of a response right now. Please try asking in a different way.";
   }
 );
