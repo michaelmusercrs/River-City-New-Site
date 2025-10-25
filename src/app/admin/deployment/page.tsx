@@ -9,56 +9,54 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const deploymentScript = `
+var TO_ADDRESSES = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
+var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE"; // Optional: Replace with your Google Sheet ID
+var SHEET_NAME = "Submissions";
+var FORM_REDIRECT_URL = "https://YOUR_WEBSITE_DOMAIN/contact?submitted=true"; // IMPORTANT: Replace with your actual domain
+
 function doPost(e) {
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Submissions');
-    if (!sheet) {
-      sheet = SpreadsheetApp.getActiveSpreadsheet().insertSheet('Submissions');
-      // Set headers for the new sheet
-      sheet.appendRow(['Timestamp', 'Name', 'Email', 'Phone', 'Subject', 'Message']);
+    var mailData = e.parameter;
+    
+    // --- Send Email ---
+    var emailSubject = "New Website Contact Form Submission: " + mailData.subject;
+    var emailBody = "You have a new contact form submission:\\n\\n" +
+                    "Name: " + mailData.name + "\\n" +
+                    "Email: " + mailData.email + "\\n" +
+                    "Phone: " + (mailData.phone || 'N/A') + "\\n" +
+                    "Subject: " + mailData.subject + "\\n" +
+                    "Message:\\n" + mailData.message;
+    GmailApp.sendEmail(TO_ADDRESSES, emailSubject, emailBody);
+
+    // --- Save to Google Sheet (Optional) ---
+    if (SPREADSHEET_ID !== "YOUR_SPREADSHEET_ID_HERE") {
+      var spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+      var sheet = spreadsheet.getSheetByName(SHEET_NAME);
+      if (!sheet) {
+        sheet = spreadsheet.insertSheet(SHEET_NAME);
+        sheet.appendRow(['Timestamp', 'Name', 'Email', 'Phone', 'Subject', 'Message']);
+      }
+      sheet.appendRow([
+        new Date(),
+        mailData.name,
+        mailData.email,
+        mailData.phone,
+        mailData.subject,
+        mailData.message
+      ]);
     }
 
-    // Get data from the form submission event parameters
-    var name = e.parameter.name;
-    var email = e.parameter.email;
-    var phone = e.parameter.phone;
-    var subject = e.parameter.subject;
-    var message = e.parameter.message;
-    var timestamp = new Date();
-    
-    // Append the new submission to the sheet
-    sheet.appendRow([
-      timestamp,
-      name,
-      email,
-      phone,
-      subject,
-      message
-    ]);
-
-    // Send an email notification
-    var recipientEmails = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
-    var emailSubject = "New Website Contact Form Submission: " + subject;
-    var emailBody = "You have a new contact form submission:\\n\\n" +
-                    "Name: " + name + "\\n" +
-                    "Email: " + email + "\\n" +
-                    "Phone: " + (phone || 'N/A') + "\\n" +
-                    "Subject: " + subject + "\\n" +
-                    "Message:\\n" + message;
-                    
-    GmailApp.sendEmail(recipientEmails, emailSubject, emailBody);
-
-    // Return a success response
-    return ContentService
-      .createTextOutput(JSON.stringify({ 'result': 'success' }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // --- Redirect user to a thank you page ---
+    return HtmlService.createHtmlOutput(
+      "<script>window.top.location.href='" + FORM_REDIRECT_URL + "';</script>"
+    );
 
   } catch (error) {
     Logger.log(error.toString());
-    // Return an error response
-    return ContentService
-      .createTextOutput(JSON.stringify({ 'result': 'error', 'error': error.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // In case of error, redirect with an error flag
+    return HtmlService.createHtmlOutput(
+      "<script>window.top.location.href='" + FORM_REDIRECT_URL + "&error=true';</script>"
+    );
   }
 }
 `;
@@ -90,14 +88,15 @@ export default function DeploymentScriptPage() {
                       <AlertTitle>How to Use This Script</AlertTitle>
                       <AlertDescription>
                         <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project. You may also need to create a Google Sheet first to associate with the script.</li>
+                            <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project.</li>
+                            <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`).</li>
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
-                            <li>Click the "Deploy" button, select "New deployment".</li>
-                            <li>For "Select type," choose "Web app".</li>
+                            <li>**Crucially, update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain.**</li>
+                            <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
+                            <li>Click "Deploy" > "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
                             <li>Click "Deploy". You'll need to authorize the script's permissions.</li>
-                            <li>Copy the **Web app URL** it gives you.</li>
-                            <li>Go to the "Form Settings" page in this admin panel and paste this URL into the endpoint field and save. Your contact form is now live!</li>
+                            <li>Copy the **Web app URL** it gives you. Go to the "Form Settings" page in this admin panel, paste this URL into the endpoint field, and save.</li>
                         </ol>
                       </AlertDescription>
                     </Alert>
@@ -110,7 +109,7 @@ export default function DeploymentScriptPage() {
                         <div>
                             <CardTitle>Google Apps Script Code</CardTitle>
                             <CardDescription>
-                                Copy this code into your new Apps Script project. It's configured to email your two addresses and save to a spreadsheet.
+                                Copy this code into your new Apps Script project. It's configured to email you, save to a spreadsheet, and redirect the user.
                             </CardDescription>
                         </div>
                         <Button variant="outline" size="sm" onClick={() => handleCopy(deploymentScript, 'Google Apps Script')}>

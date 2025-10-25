@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast"
 import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { getFormEndpoint } from "@/app/admin/forms/actions"
+import { useSearchParams } from "next/navigation"
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -36,19 +37,28 @@ const formSchema = z.object({
   }),
 })
 
-export default function ContactPage() {
+function ContactForm() {
   const { toast } = useToast()
+  const searchParams = useSearchParams();
   const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    // Fetch the endpoint URL from the server action when the component mounts.
     async function fetchEndpoint() {
         const url = await getFormEndpoint();
         setEndpointUrl(url);
     }
     fetchEndpoint();
   }, []);
+
+  useEffect(() => {
+    if (searchParams.get('submitted') === 'true') {
+        toast({
+            title: "Inspection Request Sent!",
+            description: "Thank you for reaching out. We will get back to you shortly.",
+        });
+    }
+  }, [searchParams, toast]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,93 +71,33 @@ export default function ContactPage() {
     },
   })
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!endpointUrl) {
+  function onSubmit() {
+     if (!endpointUrl) {
       toast({
         variant: "destructive",
         title: "Configuration Error",
-        description: "The contact form has not been configured by the site administrator. Please add the endpoint URL in the admin panel under Form Settings.",
+        description: "The contact form has not been configured. Please set the endpoint URL in the admin panel.",
       });
+      // Prevent form submission if not configured
+      const formElement = document.getElementById('contact-form') as HTMLFormElement;
+      formElement.addEventListener('submit', (e) => e.preventDefault(), { once: true });
       return;
     }
-
     setIsSubmitting(true);
-
-    try {
-      // Use URLSearchParams to send as x-www-form-urlencoded
-      const formData = new URLSearchParams();
-      Object.entries(values).forEach(([key, value]) => {
-        formData.append(key, value);
-      });
-
-      const response = await fetch(endpointUrl, {
-        method: 'POST',
-        body: formData,
-      });
-
-      // Optimistically assume success. Google Apps Script with form data
-      // often doesn't return a CORS-friendly response, but the script executes.
-      toast({
-        title: "Inspection Request Sent!",
-        description: "Thank you for reaching out. We will get back to you shortly.",
-      });
-      form.reset();
-
-    } catch (error) {
-      console.error("Form submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "Submission Failed",
-        description: "There was a problem sending your message. Please try again later or contact us directly.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    // The form will now submit traditionally.
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      <section className="text-center mb-12">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold mb-4">
-          Get In Touch
-        </h1>
-        <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
-          Have a question or need an inspection? Fill out the form below or contact us directly. We're here to help.
-        </p>
-      </section>
-
-      <div className="grid md:grid-cols-2 gap-12">
-        <div className="bg-muted p-8 rounded-lg">
-          <h2 className="font-headline text-3xl font-bold mb-6">Contact Information</h2>
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <MapPin className="h-8 w-8 text-primary" />
-              <div>
-                <h3 className="font-semibold text-lg">Our Location</h3>
-                <p className="text-muted-foreground">3325 Central Pkwy SW, Decatur, AL 35603</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Mail className="h-8 w-8 text-primary" />
-              <div>
-                <h3 className="font-semibold text-lg">Email Us</h3>
-                <a href="mailto:office@rcrsal.com" className="text-muted-foreground hover:text-primary transition-colors">office@rcrsal.com</a>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Phone className="h-8 w-8 text-primary" />
-              <div>
-                <h3 className="font-semibold text-lg">Call Us</h3>
-                <a href="tel:256-274-8530" className="text-muted-foreground hover:text-primary transition-colors">(256) 274-8530</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-card p-8 rounded-lg border">
+      <div className="bg-card p-8 rounded-lg border">
           <h2 className="font-headline text-3xl font-bold mb-6">Request a Free Inspection</h2>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form
+              id="contact-form"
+              action={endpointUrl || ''}
+              method="POST"
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-6"
+            >
               <FormField
                 control={form.control}
                 name="name"
@@ -217,14 +167,58 @@ export default function ContactPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" size="lg" className="w-full font-bold" disabled={isSubmitting}>
+              <Button type="submit" size="lg" className="w-full font-bold" disabled={isSubmitting || !endpointUrl}>
                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {isSubmitting ? "Submitting..." : "Submit Request"}
               </Button>
+               {!endpointUrl && <p className="text-sm text-center text-destructive">Form is not configured. Please contact an administrator.</p>}
             </form>
           </Form>
         </div>
+  )
+}
+
+export default function ContactPage() {
+    return (
+     <div className="container mx-auto px-4 py-16">
+      <section className="text-center mb-12">
+        <h1 className="font-headline text-4xl md:text-5xl font-bold mb-4">
+          Get In Touch
+        </h1>
+        <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
+          Have a question or need an inspection? Fill out the form below or contact us directly. We're here to help.
+        </p>
+      </section>
+
+      <div className="grid md:grid-cols-2 gap-12">
+        <div className="bg-muted p-8 rounded-lg">
+          <h2 className="font-headline text-3xl font-bold mb-6">Contact Information</h2>
+          <div className="space-y-6">
+            <div className="flex items-center gap-4">
+              <MapPin className="h-8 w-8 text-primary" />
+              <div>
+                <h3 className="font-semibold text-lg">Our Location</h3>
+                <p className="text-muted-foreground">3325 Central Pkwy SW, Decatur, AL 35603</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <Mail className="h-8 w-8 text-primary" />
+              <div>
+                <h3 className="font-semibold text-lg">Email Us</h3>
+                <a href="mailto:office@rcrsal.com" className="text-muted-foreground hover:text-primary transition-colors">office@rcrsal.com</a>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <Phone className="h-8 w-8 text-primary" />
+              <div>
+                <h3 className="font-semibold text-lg">Call Us</h3>
+                <a href="tel:256-274-8530" className="text-muted-foreground hover:text-primary transition-colors">(256) 274-8530</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ContactForm />
       </div>
     </div>
-  )
+    )
 }
