@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Wrench, Home, Layers, ShieldCheck, Wind, CheckCircle } from 'lucide-react';
 import StaticImage from '@/components/StaticImage';
+import Image from 'next/image';
 
 const services = [
   {
@@ -48,16 +49,27 @@ export default function ServicesPage() {
 
       <section className="space-y-20">
         {services.map((service, index) => {
+          const isStormService = service.imageSlot === 'service-storm';
           return (
           <div key={service.title} className="grid md:grid-cols-2 gap-12 items-center">
             <div className={`order-1 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'} relative w-full h-64 md:h-auto md:aspect-video`}>
-              <StaticImage
-                imageSlot={service.imageSlot}
-                alt={service.title}
-                width={600}
-                height={400}
-                className="rounded-lg shadow-xl object-cover w-full h-full"
-              />
+              {isStormService ? (
+                 <Image
+                    src="/uploads/service-storm.jpg"
+                    alt={service.title}
+                    width={600}
+                    height={400}
+                    className="rounded-lg shadow-xl object-cover w-full h-full"
+                  />
+              ) : (
+                <StaticImage
+                  imageSlot={service.imageSlot}
+                  alt={service.title}
+                  width={600}
+                  height={400}
+                  className="rounded-lg shadow-xl object-cover w-full h-full"
+                />
+              )}
             </div>
             <div className={`order-2 ${index % 2 === 0 ? 'md:order-2' : 'md:order-1'}`}>
               <service.icon className="h-10 w-10 text-primary mb-4" />
