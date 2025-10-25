@@ -6,7 +6,6 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Chatbot from '@/components/Chatbot';
 import { EditModeProvider } from '@/hooks/use-edit-mode';
-import BitcoinPayButton from '@/components/BitcoinPayButton';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 export const metadata: Metadata = {
@@ -50,7 +49,6 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
         <EditModeProvider>
             <Header />
-            {/* <BitcoinPayButton /> */}
             <main className="flex-grow">
               {children}
             </main>
