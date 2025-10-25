@@ -5,7 +5,7 @@ import Script from 'next/script';
 
 // You can find your GA4 Measurement ID in the Google Analytics admin panel
 // In a real-world app, this would be stored in an environment variable
-const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // <-- REPLACE WITH YOUR V4 MEASUREMENT ID
+const GA_MEASUREMENT_ID = 'G-Y8PB85BZC5'; // <-- REPLACE WITH YOUR V4 MEASUREMENT ID
 
 export default function GoogleAnalytics() {
     // You can show this component conditionally based on cookie consent
