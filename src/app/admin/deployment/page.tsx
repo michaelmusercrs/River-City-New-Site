@@ -14,38 +14,48 @@ function doPost(e) {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Submissions');
     if (!sheet) {
       sheet = SpreadsheetApp.getActiveSpreadsheet().insertSheet('Submissions');
+      // Set headers for the new sheet
       sheet.appendRow(['Timestamp', 'Name', 'Email', 'Phone', 'Subject', 'Message']);
     }
 
-    var data = JSON.parse(e.postData.contents);
+    // Get data from the form submission event parameters
+    var name = e.parameter.name;
+    var email = e.parameter.email;
+    var phone = e.parameter.phone;
+    var subject = e.parameter.subject;
+    var message = e.parameter.message;
     var timestamp = new Date();
     
+    // Append the new submission to the sheet
     sheet.appendRow([
       timestamp,
-      data.name,
-      data.email,
-      data.phone,
-      data.subject,
-      data.message
+      name,
+      email,
+      phone,
+      subject,
+      message
     ]);
 
+    // Send an email notification
     var recipientEmails = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
-    var emailSubject = "New Website Contact Form Submission: " + data.subject;
+    var emailSubject = "New Website Contact Form Submission: " + subject;
     var emailBody = "You have a new contact form submission:\\n\\n" +
-                    "Name: " + data.name + "\\n" +
-                    "Email: " + data.email + "\\n" +
-                    "Phone: " + (data.phone || 'N/A') + "\\n" +
-                    "Subject: " + data.subject + "\\n" +
-                    "Message:\\n" + data.message;
+                    "Name: " + name + "\\n" +
+                    "Email: " + email + "\\n" +
+                    "Phone: " + (phone || 'N/A') + "\\n" +
+                    "Subject: " + subject + "\\n" +
+                    "Message:\\n" + message;
                     
     GmailApp.sendEmail(recipientEmails, emailSubject, emailBody);
 
+    // Return a success response (though it won't be read by the client due to no-cors)
     return ContentService
       .createTextOutput(JSON.stringify({ 'result': 'success' }))
       .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
     Logger.log(error.toString());
+    // Return an error response
     return ContentService
       .createTextOutput(JSON.stringify({ 'result': 'error', 'error': error.toString() }))
       .setMimeType(ContentService.MimeType.JSON);

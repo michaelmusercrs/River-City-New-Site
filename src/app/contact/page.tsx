@@ -74,13 +74,16 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
+      // Use URLSearchParams to send as x-www-form-urlencoded
+      const formData = new URLSearchParams();
+      Object.entries(values).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
       const response = await fetch(endpointUrl, {
         method: 'POST',
         mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
+        body: formData,
       });
 
       // Since 'no-cors' mode results in an opaque response, we can't check response.ok.
