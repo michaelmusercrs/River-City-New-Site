@@ -48,7 +48,7 @@ function doPost(e) {
                     
     GmailApp.sendEmail(recipientEmails, emailSubject, emailBody);
 
-    // Return a success response (though it won't be read by the client due to no-cors)
+    // Return a success response
     return ContentService
       .createTextOutput(JSON.stringify({ 'result': 'success' }))
       .setMimeType(ContentService.MimeType.JSON);

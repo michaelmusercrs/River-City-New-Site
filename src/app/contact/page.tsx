@@ -82,12 +82,11 @@ export default function ContactPage() {
 
       const response = await fetch(endpointUrl, {
         method: 'POST',
-        mode: 'no-cors',
         body: formData,
       });
 
-      // Since 'no-cors' mode results in an opaque response, we can't check response.ok.
-      // We optimistically assume success if the fetch doesn't throw an error.
+      // Optimistically assume success. Google Apps Script with form data
+      // often doesn't return a CORS-friendly response, but the script executes.
       toast({
         title: "Inspection Request Sent!",
         description: "Thank you for reaching out. We will get back to you shortly.",
