@@ -1,52 +1,29 @@
 
 "use client"
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import * as z from "zod"
 import { Button } from "@/components/ui/button"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
-import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
+import { Phone, Mail, MapPin, Loader2, AlertCircle, CheckCircle } from "lucide-react"
 import { useState, useEffect } from "react"
 import { getFormEndpoint } from "@/app/admin/forms/actions"
 import { useSearchParams } from "next/navigation"
-
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  phone: z.string().optional(),
-  subject: z.string().min(5, {
-    message: "Subject must be at least 5 characters.",
-  }),
-  message: z.string().min(10, {
-    message: "Message must be at least 10 characters.",
-  }),
-})
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card"
 
 function ContactForm() {
   const { toast } = useToast()
   const searchParams = useSearchParams();
   const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
+  const [loadingEndpoint, setLoadingEndpoint] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     async function fetchEndpoint() {
         const url = await getFormEndpoint();
         setEndpointUrl(url);
+        setLoadingEndpoint(false);
     }
     fetchEndpoint();
   }, []);
@@ -58,122 +35,74 @@ function ContactForm() {
             description: "Thank you for reaching out. We will get back to you shortly.",
         });
     }
+    if (searchParams.get('error') === 'true') {
+        toast({
+            variant: "destructive",
+            title: "Submission Error",
+            description: "There was a problem submitting your form. Please try again.",
+        });
+    }
   }, [searchParams, toast]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    },
-  })
 
-  function onSubmit() {
-     if (!endpointUrl) {
-      toast({
-        variant: "destructive",
-        title: "Configuration Error",
-        description: "The contact form has not been configured. Please set the endpoint URL in the admin panel.",
-      });
-      // Prevent form submission if not configured
-      const formElement = document.getElementById('contact-form') as HTMLFormElement;
-      formElement.addEventListener('submit', (e) => e.preventDefault(), { once: true });
-      return;
-    }
+  const handleSubmit = () => {
     setIsSubmitting(true);
-    // The form will now submit traditionally.
-  }
+    // The form will now submit traditionally via its action attribute.
+  };
 
   return (
       <div className="bg-card p-8 rounded-lg border">
           <h2 className="font-headline text-3xl font-bold mb-6">Request a Free Inspection</h2>
-          <Form {...form}>
             <form
               id="contact-form"
               action={endpointUrl || ''}
               method="POST"
-              onSubmit={form.handleSubmit(onSubmit)}
+              onSubmit={handleSubmit}
               className="space-y-6"
             >
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="John Doe" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email Address</FormLabel>
-                    <FormControl>
-                      <Input type="email" placeholder="you@example.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="phone"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Phone Number (Optional)</FormLabel>
-                    <FormControl>
-                      <Input type="tel" placeholder="(555) 555-5555" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="subject"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Subject</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Roof Repair Inspection" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Your Message</FormLabel>
-                    <FormControl>
-                      <Textarea
+                <div className="space-y-2">
+                    <Label htmlFor="name">Full Name</Label>
+                    <Input id="name" name="name" placeholder="John Doe" required />
+                </div>
+
+                <div className="space-y-2">
+                    <Label htmlFor="email">Email Address</Label>
+                    <Input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                
+                <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number (Optional)</Label>
+                    <Input id="phone" name="phone" type="tel" placeholder="(555) 555-5555" />
+                </div>
+                
+                <div className="space-y-2">
+                    <Label htmlFor="subject">Subject</Label>
+                    <Input id="subject" name="subject" placeholder="e.g., Roof Repair Inspection" required />
+                </div>
+
+                <div className="space-y-2">
+                    <Label htmlFor="message">Your Message</Label>
+                     <Textarea
+                        id="message"
+                        name="message"
                         placeholder="Tell us a little about your project..."
                         className="min-h-[120px]"
-                        {...field}
+                        required
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" size="lg" className="w-full font-bold" disabled={isSubmitting || !endpointUrl}>
-                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isSubmitting ? "Submitting..." : "Submit Request"}
-              </Button>
-               {!endpointUrl && <p className="text-sm text-center text-destructive">Form is not configured. Please contact an administrator.</p>}
+                </div>
+              
+                <Button 
+                    type="submit" 
+                    size="lg" 
+                    className="w-full font-bold" 
+                    disabled={isSubmitting || !endpointUrl || loadingEndpoint}
+                >
+                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isSubmitting ? "Submitting..." : "Submit Request"}
+                </Button>
+               {loadingEndpoint && <p className="text-sm text-center text-muted-foreground">Initializing form...</p>}
+               {!loadingEndpoint && !endpointUrl && <p className="text-sm text-center text-destructive">Form is not configured. Please contact an administrator.</p>}
             </form>
-          </Form>
         </div>
   )
 }
