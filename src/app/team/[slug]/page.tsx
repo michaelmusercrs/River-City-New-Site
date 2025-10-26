@@ -110,11 +110,7 @@ export default function TeamMemberPage() {
               <Card className="bg-card">
                   <CardContent className="pt-6 flex flex-col items-center text-center">
                       <Avatar className="w-48 h-48 mx-auto mb-4 border-4 border-primary">
-                          {member.profileImage ? (
-                            <AvatarImage src={member.profileImage} alt={member.name} className="object-cover w-full h-full" />
-                          ) : (
-                            <AvatarImage src="https://placehold.co/192x192.png" alt={member.name} className="object-cover" />
-                          )}
+                          <AvatarImage src={member.profileImage} alt={member.name} className="object-cover w-full h-full" />
                           <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
                       <h1 className="font-headline text-4xl font-bold">{member.name}</h1>
