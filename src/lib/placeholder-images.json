@@ -70,5 +70,9 @@
   "iko-class4-hail": {
     "src": "/uploads/iko-class4-hail.png",
     "hint": "severe storm hail"
+  },
+  "about-teaser-video": {
+    "src": "/uploads/about-teaser-video.mp4",
+    "hint": "roofing team video"
   }
 }
