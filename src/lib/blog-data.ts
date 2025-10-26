@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
     "image": "/uploads/blog-spring-storm-season.jpg",
     "data_ai_hint": "dark storm clouds",
     "excerpt": "Spring in North Alabama brings unpredictable weather. Learn how to prepare your roof and what to do after a storm hits.",
-    "content": "April in Decatur, Huntsville, and across the Tennessee Valley means beautiful blooms but also the threat of severe weather. Hail and high winds are a roof's worst enemy. We recommend a pre-season inspection to check for loose shingles or compromised flashing. After a storm, walk your property to look for any visible damage from the ground. If you suspect damage, call a licensed and insured local roofer immediately. We provide free inspections and are experts at working with insurance companies to ensure your claim is handled correctly."
+    "content": "April in Decatur, Huntsville, and across the Tennessee Valley means beautiful blooms but also the threat of severe weather. Hail and high winds are a roof's worst enemy. We recommend a pre-season inspection to check for loose shingles or compromised flashing. After a storm, walk your property to look for any visible damage from the ground. If you suspect damage, call a licensed and insured local roofer immediately. We provide free inspections and are experts at working with all insurance companies to ensure your claim is handled correctly."
   },
   {
     "slug": "metal-roofing-for-huntsville-homes",
@@ -72,14 +72,14 @@ export const blogPosts: BlogPost[] = [
     "content": "After a hailstorm, your neighborhood will be flooded with out-of-state roofing companies, or 'storm chasers.' While the offers may seem tempting, choosing a local, established contractor like River City Roofing Solutions is your safest bet. We live and work in this community. We understand local building codes, have relationships with local suppliers, and will be here for years to come to stand behind our 5-Year Workmanship Warranty. A local roofer is accountable to their community."
   },
   {
-    "slug": "understanding-iko-dynasty-shingles",
-    "title": "Deep Dive: Why We Recommend IKO Dynasty Shingles",
+    "slug": "iko-roofpro-contractor",
+    "title": "The River City Difference: What It Means to Be an IKO RoofPro Contractor",
     "date": "September 14, 2024",
     "author": "Michael Muse",
-    "image": "/uploads/blog-iko-dynasty-shingles.jpg",
-    "data_ai_hint": "IKO Dynasty shingles",
-    "excerpt": "IKO Dynasty shingles offer superior protection and stunning color blends perfect for any home style.",
-    "content": "When homeowners ask for a shingle that balances performance, beauty, and value, we often point them to the IKO Dynasty line. These architectural shingles are heavier and more durable than standard shingles, featuring an 'ArmourZone' for superior fastening and wind resistance. But what our customers really love are the color blends. With high-definition options like Biscayne, Granite Black, and Pacific Rim, you can create a stunning, high-contrast look that dramatically boosts your home's curb appeal."
+    "image": "/uploads/blog-iko-shingles.jpg",
+    "data_ai_hint": "IKO shingles",
+    "excerpt": "Our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
+    "content": "Being named an IKO RoofPro Contractor means we are part of a select network of roofing professionals who meet their highest standards for professionalism, reliability, and craftsmanship. This elite status allows us to offer our customers not only superior products like their Dynasty® and Nordic series shingles but also the best warranties in the industry. When you choose River City, you're choosing a contractor backed by one of the most trusted names in roofing."
   },
   {
     "slug": "fall-roof-maintenance-checklist",
@@ -142,19 +142,9 @@ export const blogPosts: BlogPost[] = [
     "content": "When a roof leaks, the chimney is one of the first places we inspect. The flashing—the metal strips that seal the join between the chimney and the roof deck—is a frequent failure point. Likewise, a missing or damaged chimney cap allows rain, animals, and debris to enter your flue. We offer expert chimney flashing repair and custom chimney cap installation to protect this vulnerable area of your home."
   },
   {
-    "slug": "iko-codeplus-certified",
-    "title": "What It Means to Be an IKO CodePlus Certified Contractor",
-    "date": "April 19, 2025",
-    "author": "Chris Muse",
-    "image": "/uploads/blog-iko-certification.jpg",
-    "data_ai_hint": "roofer certificate award",
-    "excerpt": "Learn how our certification with IKO benefits you with a superior roofing system and an extended warranty.",
-    "content": "Our status as an IKO CodePlus Certified contractor isn't just a plaque on the wall; it's a promise to you. This certification means our team is factory-trained to install an enhanced roofing system that provides superior protection against wind and rain. By using IKO's complete system of components, from underlayment to shingles, we're able to offer our customers an extended manufacturer's warranty, giving you an extra layer of peace of mind."
-  },
-  {
     "slug": "after-the-hail-storm",
     "title": "What to Do in the 24 Hours After a Hail Storm in Athens, AL",
-    "date": "May 16, 2025",
+    "date": "April 16, 2025",
     "author": "Michael Muse",
     "image": "/uploads/blog-hail-damage-athens.jpg",
     "data_ai_hint": "hail on ground",
@@ -164,7 +154,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "increase-home-value-new-roof",
     "title": "Boosting Curb Appeal: How a New Roof Increases Home Value",
-    "date": "June 21, 2025",
+    "date": "May 21, 2025",
     "author": "Chris Muse",
     "image": "/uploads/blog-curb-appeal-roof.jpg",
     "data_ai_hint": "beautiful house exterior",
@@ -174,7 +164,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "commercial-roof-maintenance-cullman",
     "title": "Protecting Your Investment: Commercial Roof Maintenance in Cullman",
-    "date": "July 18, 2025",
+    "date": "June 18, 2025",
     "author": "Michael Muse",
     "image": "/uploads/blog-commercial-roof-cullman.jpg",
     "data_ai_hint": "storefront building roof",
@@ -184,7 +174,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "understanding-roofing-insurance-claims",
     "title": "Decoding Your Roofing Insurance Claim",
-    "date": "August 23, 2025",
+    "date": "July 23, 2025",
     "author": "Chris Muse",
     "image": "/uploads/blog-insurance-paperwork.jpg",
     "data_ai_hint": "insurance document paperwork",
@@ -194,7 +184,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "dark-streaks-on-roof",
     "title": "What Are Those Ugly Black Streaks on My Roof?",
-    "date": "September 20, 2025",
+    "date": "August 20, 2025",
     "author": "Michael Muse",
     "image": "/uploads/blog-roof-algae-streaks.jpg",
     "data_ai_hint": "algae streaks on roof",
@@ -204,7 +194,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "leafx-gutter-protection",
     "title": "Never Clean Your Gutters Again with LeafX®",
-    "date": "October 17, 2025",
+    "date": "September 17, 2025",
     "author": "Chris Muse",
     "image": "/uploads/blog-leafx-gutter-guard.jpg",
     "data_ai_hint": "gutter with leaf guard",
@@ -212,15 +202,13 @@ export const blogPosts: BlogPost[] = [
     "content": "Tired of climbing a ladder to scoop muck out of your gutters? The LeafX® system is the solution. Made of durable aluminum, it installs over your existing gutters and uses the principle of surface tension to allow water to flow in while shedding leaves, pine needles, and other debris. It comes with a lifetime clog-free guarantee, ensuring your gutters remain clear and protect your home's foundation from water damage, season after season."
   },
   {
-    "slug": "iko-roofpro-contractor",
-    "title": "The River City Difference: What It Means to Be an IKO RoofPro Contractor",
+    "slug": "iko-roofpro-advantage",
+    "title": "The IKO RoofPro Advantage",
     "date": "October 22, 2025",
     "author": "Michael Muse",
     "image": "/uploads/blog-iko-shingles.jpg",
     "data_ai_hint": "IKO shingles",
-    "excerpt": "Our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
+    "excerpt": "Learn how our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
     "content": "Being named an IKO RoofPro Contractor means we are part of a select network of roofing professionals who meet their highest standards for professionalism, reliability, and craftsmanship. This elite status allows us to offer our customers not only superior products like their Dynasty® and Nordic series shingles but also the best warranties in the industry. When you choose River City, you're choosing a contractor backed by one of the most trusted names in roofing."
   }
 ];
-
-    

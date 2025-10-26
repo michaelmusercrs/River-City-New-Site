@@ -165,7 +165,7 @@ export default function Home() {
                 loop
                 muted
                 playsInline
-                key="/uploads/about-teaser-video.mp4" // Add key to force re-render on src change
+                key="/uploads/about-teaser-video.mp4" 
               >
                 <source src="/uploads/about-teaser-video.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
