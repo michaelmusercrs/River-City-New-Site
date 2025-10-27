@@ -72,13 +72,13 @@ export const blogPosts: BlogPost[] = [
     "content": "After a hailstorm, your neighborhood will be flooded with out-of-state roofing companies, or 'storm chasers.' While the offers may seem tempting, choosing a local, established contractor like River City Roofing Solutions is your safest bet. We live and work in this community. We understand local building codes, have relationships with local suppliers, and will be here for years to come to stand behind our 5-Year Workmanship Warranty. A local roofer is accountable to their community."
   },
   {
-    "slug": "iko-roofpro-contractor",
-    "title": "The River City Difference: What It Means to Be an IKO RoofPro Contractor",
+    "slug": "iko-roofpro-advantage",
+    "title": "The IKO RoofPro Advantage",
     "date": "September 14, 2024",
     "author": "Michael Muse",
     "image": "/uploads/blog-iko-shingles.jpg",
     "data_ai_hint": "IKO shingles",
-    "excerpt": "Our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
+    "excerpt": "Learn how our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
     "content": "Being named an IKO RoofPro Contractor means we are part of a select network of roofing professionals who meet their highest standards for professionalism, reliability, and craftsmanship. This elite status allows us to offer our customers not only superior products like their Dynasty® and Nordic series shingles but also the best warranties in the industry. When you choose River City, you're choosing a contractor backed by one of the most trusted names in roofing."
   },
   {
@@ -202,13 +202,13 @@ export const blogPosts: BlogPost[] = [
     "content": "Tired of climbing a ladder to scoop muck out of your gutters? The LeafX® system is the solution. Made of durable aluminum, it installs over your existing gutters and uses the principle of surface tension to allow water to flow in while shedding leaves, pine needles, and other debris. It comes with a lifetime clog-free guarantee, ensuring your gutters remain clear and protect your home's foundation from water damage, season after season."
   },
   {
-    "slug": "iko-roofpro-advantage",
-    "title": "The IKO RoofPro Advantage",
+    "slug": "iko-roofpro-contractor",
+    "title": "The River City Difference: What It Means to Be an IKO RoofPro Contractor",
     "date": "October 22, 2025",
     "author": "Michael Muse",
     "image": "/uploads/blog-iko-shingles.jpg",
     "data_ai_hint": "IKO shingles",
-    "excerpt": "Learn how our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
+    "excerpt": "Our elite status as an IKO RoofPro Contractor gives our customers exclusive benefits and peace of mind.",
     "content": "Being named an IKO RoofPro Contractor means we are part of a select network of roofing professionals who meet their highest standards for professionalism, reliability, and craftsmanship. This elite status allows us to offer our customers not only superior products like their Dynasty® and Nordic series shingles but also the best warranties in the industry. When you choose River City, you're choosing a contractor backed by one of the most trusted names in roofing."
   }
 ];
