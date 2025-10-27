@@ -5,15 +5,13 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { useToast } from "@/hooks/use-toast"
-import { Phone, Mail, MapPin, Loader2, AlertCircle, CheckCircle } from "lucide-react"
+import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { getFormEndpoint } from "@/app/admin/forms/actions"
 import { useSearchParams } from "next/navigation"
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card"
+import { toast } from "@/hooks/use-toast"
 
 function ContactForm() {
-  const { toast } = useToast()
   const searchParams = useSearchParams();
   const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
   const [loadingEndpoint, setLoadingEndpoint] = useState(true);
@@ -29,17 +27,12 @@ function ContactForm() {
   }, []);
 
   useEffect(() => {
-    if (searchParams.get('submitted') === 'true') {
-        toast({
-            title: "Inspection Request Sent!",
-            description: "Thank you for reaching out. We will get back to you shortly.",
-        });
-    }
+    // This effect can be used for showing an error toast if the redirect fails.
     if (searchParams.get('error') === 'true') {
         toast({
             variant: "destructive",
             title: "Submission Error",
-            description: "There was a problem submitting your form. Please try again.",
+            description: "There was a problem submitting your form. Please try again or contact us directly.",
         });
     }
   }, [searchParams, toast]);
