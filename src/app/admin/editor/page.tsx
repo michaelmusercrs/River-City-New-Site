@@ -8,23 +8,15 @@ import { Input } from '@/components/ui/input';
 import { Wand2, User, Send, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar } from '@/components/ui/avatar';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { siteEditorChat, SiteEditorChatInput } from '@/ai/flows/site-editor-flow';
+
 
 type Message = {
-    role: 'user' | 'assistant';
+    role: 'user' | 'model';
     content: string;
 };
-
-const placeholderResponse = `This is a demo of the AI Site Editor. In a real environment, I would now perform the following actions:
-
-1.  **Analyze your request:** Understand that you want to change the primary button color.
-2.  **Identify the correct file:** Locate \`src/app/globals.css\`.
-3.  **Modify the CSS variables:** Change the \`--primary\` HSL value to a shade of orange.
-4.  **Provide the changes:** Show you the file modification for your approval before applying it.
-
-To make real changes to your site, please use the main chat window in the Firebase Studio IDE.`;
-
 
 export default function AiEditorPage() {
     const [messages, setMessages] = useState<Message[]>([]);
@@ -33,7 +25,7 @@ export default function AiEditorPage() {
     const scrollAreaRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        setMessages([{ role: 'assistant', content: "Hello! I'm your AI site editor. How can I help you modify your website today? For example, you could ask me to 'change the primary button color to orange' or 'add a new section to the homepage'." }]);
+        setMessages([{ role: 'model', content: "Hello! I'm your AI site editor. How can I help you modify your website today? For example, you could ask me to 'change the primary button color to orange' or 'add a new section to the homepage'." }]);
     }, []);
 
     useEffect(() => {
@@ -49,16 +41,26 @@ export default function AiEditorPage() {
         if (!input.trim()) return;
 
         const userMessage: Message = { role: 'user', content: input };
-        setMessages(prev => [...prev, userMessage]);
+        const newMessages = [...messages, userMessage];
+        setMessages(newMessages);
         setInput('');
         setLoading(true);
 
-        // Simulate a delay and a canned response
-        setTimeout(() => {
-            const assistantMessage: Message = { role: 'assistant', content: placeholderResponse };
-            setMessages(prev => [...prev, assistantMessage]);
+        try {
+            const chatInput: SiteEditorChatInput = {
+                history: messages.map(m => ({ role: m.role, content: m.content })),
+                message: input,
+            };
+            const response = await siteEditorChat(chatInput);
+            const modelMessage: Message = { role: 'model', content: response };
+            setMessages(prev => [...prev, modelMessage]);
+        } catch (error) {
+            console.error("AI Editor error:", error);
+            const errorMessage: Message = { role: 'model', content: "I'm sorry, something went wrong. Please try again later." };
+            setMessages(prev => [...prev, errorMessage]);
+        } finally {
             setLoading(false);
-        }, 1500);
+        }
     };
 
     return (
@@ -76,7 +78,7 @@ export default function AiEditorPage() {
               <Wand2 className="h-4 w-4" />
               <AlertTitle>This is a demonstration</AlertTitle>
               <AlertDescription>
-                This interface shows how an AI site editor could work. To make **real changes** to your website code, please describe your request in the main Firebase Studio chat window.
+                This interface shows how an AI site editor could work. To make **real changes** to your website code, please describe your request in the main Firebase Studio chat window. The AI here can have a conversation but cannot yet perform actions.
               </AlertDescription>
             </Alert>
 
@@ -95,7 +97,7 @@ export default function AiEditorPage() {
                                     "flex items-start gap-4",
                                     message.role === 'user' ? 'justify-end' : 'justify-start'
                                 )}>
-                                    {message.role === 'assistant' && (
+                                    {message.role === 'model' && (
                                         <Avatar className="w-8 h-8 flex-shrink-0">
                                             <div className="w-full h-full flex items-center justify-center bg-primary rounded-full">
                                                 <Wand2 className="h-5 w-5 text-primary-foreground" />
