@@ -40,11 +40,15 @@ function ContactForm() {
     }
 
     const formData = new FormData(event.currentTarget);
+    const data = Object.fromEntries(formData.entries());
 
     try {
       const response = await fetch(endpointUrl, {
         method: 'POST',
-        body: formData,
+        headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(data),
       });
 
       const result = await response.json();

@@ -16,7 +16,8 @@ var SHEET_NAME = "Submissions";
 // This is the main function that handles the form submission
 function doPost(e) {
   try {
-    var mailData = e.parameter;
+    // Note: e.postData.contents is used for JSON payloads from fetch
+    var mailData = JSON.parse(e.postData.contents);
     
     // --- Send Email ---
     var emailSubject = "New Website Contact Form Submission: " + mailData.subject;
@@ -50,15 +51,18 @@ function doPost(e) {
     // This tells the website that the submission was successful.
     return ContentService
           .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Form submitted successfully.' }))
-          .setMimeType(ContentService.MimeType.JSON);
+          .setMimeType(ContentService.MimeType.JSON)
+          // IMPORTANT: This line is required for CORS to allow the request.
+          .setHeader('Access-Control-Allow-Origin', '*');
 
   } catch (error) {
     Logger.log(error.toString());
     // --- Return an Error Response ---
-    // This tells the website that something went wrong.
     return ContentService
           .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
-          .setMimeType(ContentService.MimeType.JSON);
+          .setMimeType(ContentService.MimeType.JSON)
+          // IMPORTANT: This line is required for CORS to allow the request.
+          .setHeader('Access-control-Allow-Origin', '*');
   }
 }
 `;
