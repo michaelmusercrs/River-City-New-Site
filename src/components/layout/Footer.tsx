@@ -6,7 +6,7 @@ import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 export default function Footer() {
   const socialLinks = [
-    { name: "Facebook", icon: Facebook, href: "https://facebook.com" },
+    { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/RiverCityRoofingSolutions" },
     { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
     { name: "Instagram", icon: Instagram, href: "https://instagram.com" },
     { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com" },
