@@ -46,8 +46,10 @@ function ContactForm() {
       const response = await fetch(endpointUrl, {
         method: 'POST',
         headers: {
+            // The Apps Script expects a plain text payload from a fetch call.
             'Content-Type': 'text/plain;charset=utf-8',
         },
+        // The body needs to be a JSON string.
         body: JSON.stringify(data),
       });
 
@@ -68,7 +70,7 @@ function ContactForm() {
         title: 'Submission Error',
         description:
           error instanceof Error
-            ? error.message
+            ? `Failed to submit form. Please ensure the Apps Script is deployed correctly. Error: ${error.message}`
             : 'There was a problem submitting your form. Please try again or contact us directly.',
       });
     } finally {

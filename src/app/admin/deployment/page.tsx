@@ -62,7 +62,7 @@ function doPost(e) {
           .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
           .setMimeType(ContentService.MimeType.JSON)
           // IMPORTANT: This line is required for CORS to allow the request.
-          .setHeader('Access-control-Allow-Origin', '*');
+          .setHeader('Access-Control-Allow-Origin', '*');
   }
 }
 `;
