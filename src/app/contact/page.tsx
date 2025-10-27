@@ -1,19 +1,24 @@
 
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Phone, Mail, MapPin, Loader2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Loader2, AlertCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { getFormEndpoint } from '@/app/admin/forms/actions';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 function ContactForm() {
   const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
   const [loadingEndpoint, setLoadingEndpoint] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+  const router = useRouter();
+
 
   useEffect(() => {
     async function fetchEndpoint() {
@@ -24,18 +29,57 @@ function ContactForm() {
     fetchEndpoint();
   }, []);
 
-  const handleSubmit = () => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setIsSubmitting(true);
-    // Let the form submit naturally
+
+    if (!endpointUrl) {
+      toast({
+        variant: 'destructive',
+        title: 'Form Error',
+        description: 'The contact form is not configured correctly. Please contact an administrator.',
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch(endpointUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.result === 'success') {
+        // On success, redirect to the thank you page
+        router.push('/contact/thank-you');
+      } else {
+        throw new Error(result.message || 'An unknown error occurred.');
+      }
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Submission Failed',
+        description: 'There was a problem sending your message. Please try again later or contact us directly.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
 
   return (
     <div className="bg-card p-8 rounded-lg border">
       <h2 className="font-headline text-3xl font-bold mb-6">Request a Free Inspection</h2>
       <form
         id="contact-form"
-        action={endpointUrl || ''}
-        method="POST"
         onSubmit={handleSubmit}
         className="space-y-6"
       >
@@ -81,7 +125,10 @@ function ContactForm() {
         </Button>
         {loadingEndpoint && <p className="text-sm text-center text-muted-foreground">Initializing form...</p>}
         {!loadingEndpoint && !endpointUrl && (
-          <p className="text-sm text-center text-destructive">Form is not configured. Please contact an administrator.</p>
+            <div className="flex items-center justify-center gap-2 text-sm text-destructive">
+                <AlertCircle className="h-4 w-4" />
+                <span>Form is not configured.</span>
+            </div>
         )}
       </form>
     </div>
