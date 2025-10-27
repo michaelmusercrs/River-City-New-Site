@@ -92,11 +92,11 @@ export const blogPosts: BlogPost[] = [
     "content": "Autumn is the perfect time to get your roof ready for the colder, wetter months ahead. Start by cleaning out your gutters to ensure water can flow freely, preventing ice dams. From the ground, visually inspect your roof for any missing or damaged shingles. Check flashing around chimneys and vents for any signs of cracking or peeling. Taking these simple steps can extend the life of your roof and give you peace of mind heading into winter."
   },
   {
-    "slug": "commercial-roofing-fall-inspection",
+    "slug": "commercial-roof-maintenance-cullman",
     "title": "Attention Business Owners: The Importance of a Fall Commercial Roof Inspection",
     "date": "November 16, 2024",
     "author": "Michael Muse",
-    "image": "/uploads/blog-commercial-roof-inspection.jpg",
+    "image": "/uploads/blog-commercial-roof-cullman.jpg",
     "data_ai_hint": "commercial building roof",
     "excerpt": "For commercial properties with flat or low-slope roofs, a fall inspection is critical to prevent winter water damage.",
     "content": "Flat commercial roofs require proactive maintenance. Before winter sets in, it's crucial to have a professional inspection. We check for ponding water, compromised seams, and damage to the roof membrane from UV exposure or foot traffic. Addressing these small issues in the fall is far more cost-effective than dealing with a major leak during a winter storm. A professional maintenance plan protects your inventory, equipment, and business operations."
