@@ -24,8 +24,8 @@ function doGet(e) {
 // This function handles the actual form submission data.
 function doPost(e) {
   try {
-    // The data sent from the website's form
-    var mailData = JSON.parse(e.postData.contents);
+    // The data sent from the website's form is in e.parameter
+    var mailData = e.parameter;
     
     // --- Send Email ---
     var emailSubject = "New Website Contact Form Submission: " + mailData.subject;
