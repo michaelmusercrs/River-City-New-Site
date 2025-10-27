@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Upload, FileText, Users, Star, Bot, Award, Mail, BarChart, Terminal } from 'lucide-react';
+import { Upload, FileText, Users, Star, Bot, Award, Mail, BarChart, Terminal, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
@@ -16,6 +16,19 @@ export default function AdminDashboardPage() {
       </section>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Link href="/admin/editor">
+          <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <Wand2 className="h-8 w-8 text-primary" />
+                <CardTitle>AI Site Editor</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">Use AI to make changes to your website.</p>
+            </CardContent>
+          </Card>
+        </Link>
         <Link href="/admin/uploads">
           <Card className="hover:border-primary/50 transition-all cursor-pointer h-full">
             <CardHeader>
