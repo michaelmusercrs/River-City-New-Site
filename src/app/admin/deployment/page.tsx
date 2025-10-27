@@ -12,8 +12,8 @@ const deploymentScript = `
 var TO_ADDRESSES = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
 var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE"; // Optional: Replace with your Google Sheet ID
 var SHEET_NAME = "Submissions";
-var FORM_REDIRECT_URL = "https://YOUR_WEBSITE_DOMAIN/contact/thank-you"; // IMPORTANT: Replace with your actual domain
 
+// This is the main function that handles the form submission
 function doPost(e) {
   try {
     var mailData = e.parameter;
@@ -46,17 +46,19 @@ function doPost(e) {
       ]);
     }
 
-    // --- Redirect user to a thank you page ---
-    return HtmlService.createHtmlOutput(
-      "<script>window.top.location.href='" + FORM_REDIRECT_URL + "';</script>"
-    );
+    // --- Return a Success Response ---
+    // This tells the website that the submission was successful.
+    return ContentService
+          .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Form submitted successfully.' }))
+          .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
     Logger.log(error.toString());
-    // In case of error, redirect with an error flag
-    return HtmlService.createHtmlOutput(
-      "<script>window.top.location.href='" + FORM_REDIRECT_URL.replace('thank-you', '') + "?error=true';</script>"
-    );
+    // --- Return an Error Response ---
+    // This tells the website that something went wrong.
+    return ContentService
+          .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
+          .setMimeType(ContentService.MimeType.JSON);
   }
 }
 `;
@@ -92,13 +94,6 @@ export default function DeploymentScriptPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                     <Alert variant="destructive" className="mb-6">
-                        <AlertTriangle className="h-4 w-4" />
-                        <AlertTitle>CRITICAL STEP</AlertTitle>
-                        <AlertDescription>
-                          You **MUST** update the `FORM_REDIRECT_URL` variable in the script below (line 4) to your website's actual domain. Failure to do so will result in a broken page after form submission.
-                        </AlertDescription>
-                    </Alert>
                      <Alert>
                       <Terminal className="h-4 w-4" />
                       <AlertTitle>How to Use This Script</AlertTitle>
@@ -107,7 +102,6 @@ export default function DeploymentScriptPage() {
                             <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project.</li>
                             <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`).</li>
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
-                            <li>**Update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain (e.g., `https://studiopages-d152a.web.app/contact/thank-you`).**</li>
                             <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
                             <li>Click "Deploy" &gt; "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
@@ -125,7 +119,7 @@ export default function DeploymentScriptPage() {
                         <div>
                             <CardTitle>Google Apps Script Code</CardTitle>
                             <CardDescription>
-                                Copy this code into your new Apps Script project. It's configured to email you, save to a spreadsheet, and redirect the user.
+                                Copy this code into your new Apps Script project. It's configured to email you, save to a spreadsheet, and return a success/error message.
                             </CardDescription>
                         </div>
                         <Button variant="outline" size="sm" onClick={() => handleCopy(deploymentScript, 'Google Apps Script')}>
