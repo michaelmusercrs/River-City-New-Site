@@ -4,7 +4,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Editor } from '@monaco-editor/react';
 import { Button } from '@/components/ui/button';
-import { Copy, Terminal } from 'lucide-react';
+import { Copy, Terminal, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -92,6 +92,13 @@ export default function DeploymentScriptPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
+                     <Alert variant="destructive" className="mb-6">
+                        <AlertTriangle className="h-4 w-4" />
+                        <AlertTitle>CRITICAL STEP</AlertTitle>
+                        <AlertDescription>
+                          You **MUST** update the `FORM_REDIRECT_URL` variable in the script below (line 4) to your website's actual domain. Failure to do so will result in a broken page after form submission.
+                        </AlertDescription>
+                    </Alert>
                      <Alert>
                       <Terminal className="h-4 w-4" />
                       <AlertTitle>How to Use This Script</AlertTitle>
@@ -100,7 +107,7 @@ export default function DeploymentScriptPage() {
                             <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project.</li>
                             <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`).</li>
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
-                            <li>**Crucially, update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain.**</li>
+                            <li>**Update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain.**</li>
                             <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
                             <li>Click "Deploy" &gt; "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
