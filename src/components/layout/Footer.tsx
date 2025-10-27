@@ -8,7 +8,7 @@ export default function Footer() {
   const socialLinks = [
     { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/RiverCityRoofingSolutions" },
     { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
-    { name: "Instagram", icon: Instagram, href: "https://instagram.com" },
+    { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/rivercityroofingsolutions/?hl=en" },
     { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com" },
   ];
 
