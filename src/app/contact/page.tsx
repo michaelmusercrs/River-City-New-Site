@@ -9,10 +9,11 @@ import { Phone, Mail, MapPin, Loader2 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { getFormEndpoint } from "@/app/admin/forms/actions"
 import { useSearchParams } from "next/navigation"
-import { toast } from "@/hooks/use-toast"
+import { useToast } from "@/hooks/use-toast"
 
 function ContactForm() {
   const searchParams = useSearchParams();
+  const { toast } = useToast();
   const [endpointUrl, setEndpointUrl] = useState<string | null>(null);
   const [loadingEndpoint, setLoadingEndpoint] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,7 +28,7 @@ function ContactForm() {
   }, []);
 
   useEffect(() => {
-    // This effect can be used for showing an error toast if the redirect fails.
+    // This effect can be used for showing an error toast if the redirect from Apps Script includes an error query.
     if (searchParams.get('error') === 'true') {
         toast({
             variant: "destructive",

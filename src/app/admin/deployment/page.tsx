@@ -12,7 +12,7 @@ const deploymentScript = `
 var TO_ADDRESSES = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
 var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE"; // Optional: Replace with your Google Sheet ID
 var SHEET_NAME = "Submissions";
-var FORM_REDIRECT_URL = "https://YOUR_WEBSITE_DOMAIN/contact?submitted=true"; // IMPORTANT: Replace with your actual domain
+var FORM_REDIRECT_URL = "https://YOUR_WEBSITE_DOMAIN/contact/thank-you"; // IMPORTANT: Replace with your actual domain
 
 function doPost(e) {
   try {
@@ -55,7 +55,7 @@ function doPost(e) {
     Logger.log(error.toString());
     // In case of error, redirect with an error flag
     return HtmlService.createHtmlOutput(
-      "<script>window.top.location.href='" + FORM_REDIRECT_URL + "&error=true';</script>"
+      "<script>window.top.location.href='" + FORM_REDIRECT_URL.replace('thank-you', '') + "?error=true';</script>"
     );
   }
 }
@@ -75,7 +75,7 @@ export default function DeploymentScriptPage() {
         toast({
             variant: "destructive",
             title: "Copy Failed",
-            description: "Could not copy to clipboard. Please copy the content manually.",
+            description: "Could not copy the content. Please copy it manually.",
         });
         console.error("Failed to copy to clipboard:", err);
       }
@@ -107,7 +107,7 @@ export default function DeploymentScriptPage() {
                             <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project.</li>
                             <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`).</li>
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
-                            <li>**Update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain.**</li>
+                            <li>**Update the `FORM_REDIRECT_URL` variable at the top of the script to your website's domain (e.g., `https://studiopages-d152a.web.app/contact/thank-you`).**</li>
                             <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
                             <li>Click "Deploy" &gt; "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
