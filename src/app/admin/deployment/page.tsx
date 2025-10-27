@@ -13,6 +13,11 @@ var TO_ADDRESSES = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions
 var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE"; // Optional: Replace with your Google Sheet ID
 var SHEET_NAME = "Submissions";
 
+// This is required for the web app to properly handle POST requests.
+function doGet(e) {
+  return ContentService.createTextOutput("Method not allowed").setMimeType(ContentService.MimeType.TEXT);
+}
+
 // This is the main function that handles the form submission
 function doPost(e) {
   try {
