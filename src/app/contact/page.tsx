@@ -44,18 +44,23 @@ function ContactForm() {
     }
 
     const formData = new FormData(event.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    
+    // Convert FormData to URL-encoded string, which is what Apps Script expects
+    const body = new URLSearchParams(formData as any).toString();
 
     try {
       const response = await fetch(endpointUrl, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: JSON.stringify(data),
+        body: body,
       });
 
-      const result = await response.json();
+      // Google Apps Script, when successful with a JSON response, might need to be parsed as text first
+      const rawResponse = await response.text();
+      const result = JSON.parse(rawResponse);
+
 
       if (result.result === 'success') {
         // On success, redirect to the thank you page
