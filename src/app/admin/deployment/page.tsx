@@ -12,17 +12,19 @@ const deploymentScript = `
 var TO_ADDRESSES = "rcrs@rivercityroofingsolutions.com,rivercityroofingsolutions@gmail.com";
 var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE"; // Optional: Replace with your Google Sheet ID
 var SHEET_NAME = "Submissions";
+// *** IMPORTANT: Replace this with your actual website's thank you page URL ***
+var FORM_REDIRECT_URL = "https://YOUR_WEBSITE_DOMAIN/contact/thank-you"; 
 
-// This is required for the web app to properly handle POST requests.
+// This function is required for the web app to function correctly.
 function doGet(e) {
-  return ContentService.createTextOutput("Method not allowed").setMimeType(ContentService.MimeType.TEXT);
+  return HtmlService.createHtmlOutput("This script is for form submissions only.");
 }
 
 // This is the main function that handles the form submission
 function doPost(e) {
   try {
-    // Note: e.postData.contents is used for JSON payloads from fetch
-    var mailData = JSON.parse(e.postData.contents);
+    // Note: e.parameter is used for standard form submissions
+    var mailData = e.parameter;
     
     // --- Send Email ---
     var emailSubject = "New Website Contact Form Submission: " + mailData.subject;
@@ -35,7 +37,7 @@ function doPost(e) {
     GmailApp.sendEmail(TO_ADDRESSES, emailSubject, emailBody);
 
     // --- Save to Google Sheet (Optional) ---
-    if (SPREADSHEET_ID !== "YOUR_SPREADSHEET_ID_HERE") {
+    if (SPREADSHEET_ID && SPREADSHEET_ID !== "YOUR_SPREADSHEET_ID_HERE") {
       var spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
       var sheet = spreadsheet.getSheetByName(SHEET_NAME);
       if (!sheet) {
@@ -52,22 +54,17 @@ function doPost(e) {
       ]);
     }
 
-    // --- Return a Success Response ---
-    // This tells the website that the submission was successful.
-    return ContentService
-          .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Form submitted successfully.' }))
-          .setMimeType(ContentService.MimeType.JSON)
-          // IMPORTANT: This line is required for CORS to allow the request.
-          .setHeader('Access-Control-Allow-Origin', '*');
+    // --- Create the Redirect Response ---
+    // This tells the user's browser to go to your thank you page.
+    var redirectJs = '<script>window.top.location.href="' + FORM_REDIRECT_URL + '";</script>';
+    return HtmlService.createHtmlOutput(redirectJs);
 
   } catch (error) {
     Logger.log(error.toString());
-    // --- Return an Error Response ---
-    return ContentService
-          .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
-          .setMimeType(ContentService.MimeType.JSON)
-          // IMPORTANT: This line is required for CORS to allow the request.
-          .setHeader('Access-Control-Allow-Origin', '*');
+    // In case of an error, redirect to a generic error page or back to the contact page with an error flag.
+    var errorRedirectUrl = FORM_REDIRECT_URL.replace('thank-you', '?error=true');
+    var errorRedirectJs = '<script>window.top.location.href="' + errorRedirectUrl + '";</script>';
+    return HtmlService.createHtmlOutput(errorRedirectJs);
   }
 }
 `;
@@ -109,9 +106,11 @@ export default function DeploymentScriptPage() {
                       <AlertDescription>
                         <ol className="list-decimal list-inside space-y-2 mt-2">
                             <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">script.google.com</a> and start a new project.</li>
-                            <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`).</li>
+                             <li>
+                              **Crucially**, find the line `var FORM_REDIRECT_URL = "..."` and replace the placeholder with your **full** "thank you" page URL (e.g., `https://your-site.web.app/contact/thank-you`).
+                            </li>
+                            <li>(Optional) Create a new Google Sheet. Copy its unique ID from the URL (e.g., the long string in `.../d/SPREADSHEET_ID/edit`) and paste it into the `SPREADSHEET_ID` variable.</li>
                             <li>Delete any placeholder code and paste the entire script from the card below into the editor.</li>
-                            <li>(Optional) Update the `SPREADSHEET_ID` variable with your ID from step 2.</li>
                             <li>Click "Deploy" &gt; "New deployment". For "Select type," choose "Web app".</li>
                             <li>In the "Who has access" dropdown, select **"Anyone"**. This is required for the form to work.</li>
                             <li>Click "Deploy". You'll need to authorize the script's permissions.</li>
@@ -128,7 +127,7 @@ export default function DeploymentScriptPage() {
                         <div>
                             <CardTitle>Google Apps Script Code</CardTitle>
                             <CardDescription>
-                                Copy this code into your new Apps Script project. It's configured to email you, save to a spreadsheet, and return a success/error message.
+                                Copy this code into your new Apps Script project.
                             </CardDescription>
                         </div>
                         <Button variant="outline" size="sm" onClick={() => handleCopy(deploymentScript, 'Google Apps Script')}>
