@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { blogPosts } from '@/lib/blog-data';
-import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck } from 'lucide-react';
+import { Home as HomeIcon, Wrench, Layers, Star, ArrowRight, Users, Wind, ShieldCheck, Phone } from 'lucide-react';
 import LoadingScreen from '@/components/LoadingScreen';
 import { useEffect, useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
@@ -130,9 +130,17 @@ export default function Home() {
           <p className={cn("font-body text-lg md:text-2xl max-w-3xl mx-auto mb-8 text-primary transition-opacity duration-500", isFading ? 'opacity-0' : 'opacity-100')}>
             {rotatingPhrases[phraseIndex]}
           </p>
-          <Button asChild size="lg" className="font-bold">
-            <Link href="/contact">Get a Free Inspection</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button asChild size="lg" className="font-bold">
+                <Link href="/contact">Get a Free Inspection</Link>
+            </Button>
+            <Button asChild size="lg" className="font-bold" variant="outline">
+                <a href="tel:256-274-8530" className="flex items-center gap-2">
+                    <Phone className="h-5 w-5" />
+                    Call Us Now
+                </a>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -263,5 +271,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
