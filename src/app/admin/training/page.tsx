@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BookOpen, Upload, Users, Star, Bot, Award, Mail, BarChart, Terminal, Wand2, FileText, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
+import { BookOpen, Upload, Users, Star, Bot, Award, Mail, BarChart, Terminal, Wand2, FileText, Link as LinkIcon, Image as ImageIcon, Edit } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TrainingPage() {
@@ -36,6 +36,30 @@ export default function TrainingPage() {
                                         <li><strong>Best Practices:</strong> Be as specific as you can. If you want to change text, provide the new text. If you want to change an image, describe the new image you want or provide a link to it.</li>
                                         <li><strong>Demonstration:</strong> The <Link href="/admin/editor" className="text-primary hover:underline">AI Site Editor</Link> page in your admin panel is a live demonstration of this capability, but the real editor is the main chat you're using.</li>
                                     </ul>
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Card>
+
+                    <Card>
+                        <AccordionItem value="item-edit-mode">
+                            <AccordionTrigger className="p-6">
+                                <div className="flex items-center gap-4">
+                                    <Edit className="h-6 w-6 text-primary" />
+                                    <h3 className="font-headline text-xl font-bold">Using Edit Mode</h3>
+                                </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="px-6 pb-6">
+                                <div className="prose dark:prose-invert text-muted-foreground">
+                                    <p>Edit Mode is designed for making quick content changes directly on your public-facing website, without needing to go through the admin panel every time.</p>
+                                    <h4>How to Use It:</h4>
+                                    <ol>
+                                        <li>Log into the admin panel. In the header, click the "Enable Edit Mode" button.</li>
+                                        <li>Navigate to the page you want to edit. For now, this feature is active on blog post pages.</li>
+                                        <li>Hover over an editable area. For example, on a blog post page, hover over the main hero image.</li>
+                                        <li>An edit button (like "Change Image") will appear. Click it to make a quick update right on the page.</li>
+                                    </ol>
+                                    <p>This feature is designed to be expanded. In the future, it could be used for editing text blocks, headlines, or other images directly from your live site.</p>
                                 </div>
                             </AccordionContent>
                         </AccordionItem>
