@@ -134,7 +134,7 @@ export default function Home() {
             <Button asChild size="lg" className="font-bold">
                 <Link href="/contact">Get a Free Inspection</Link>
             </Button>
-            <Button asChild size="lg" className="font-bold" variant="outline">
+            <Button asChild size="lg" className="font-bold">
                 <a href="tel:256-274-8530" className="flex items-center gap-2">
                     <Phone className="h-5 w-5" />
                     Call Us Now
@@ -271,7 +271,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
