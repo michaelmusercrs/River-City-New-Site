@@ -81,7 +81,7 @@ export default function Chatbot() {
                     transform: translateY(60px);
                 }
             `}</style>
-            <div className={cn("fixed bottom-6 right-6 z-50 transition-transform duration-300 ease-in-out", isOpen ? 'translate-x-[500px]' : 'translate-x-0')}>
+            <div className={cn("fixed bottom-24 right-6 z-50 transition-transform duration-300 ease-in-out", isOpen ? 'translate-x-[500px]' : 'translate-x-0')}>
                 <Button
                     size="icon"
                     className="rounded-full w-16 h-16 shadow-lg"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import RequestInspectionButton from "../RequestInspectionButton";
 
 const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -80,6 +81,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <RequestInspectionButton />
     </footer>
   );
 }
