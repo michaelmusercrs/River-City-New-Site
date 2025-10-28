@@ -1,5 +1,4 @@
 
-
 'use server';
 
 import { writeFile, readFile, stat, mkdir, unlink } from 'fs/promises';
@@ -8,6 +7,9 @@ import { revalidatePath } from 'next/cache';
 import { classifyImage } from '@/ai/flows/classify-image-flow';
 import { dataDirectory, clearTeamMembersCache, type TeamMember } from '@/lib/team-data';
 import { blogPosts, type BlogPost } from '@/lib/blog-data';
+import placeholderImages from '@/lib/placeholder-images.json';
+
+type PlaceholderImages = typeof placeholderImages;
 
 // Helper function to check if a file/directory exists
 async function pathExists(path: string) {
@@ -21,7 +23,7 @@ async function pathExists(path: string) {
 
 // Helper to find an existing image for a slug/slot, trying multiple extensions
 async function findExistingImage(directory: string, name: string): Promise<string | null> {
-    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'mp4'];
+    const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'mp4', 'mov', 'wmv'];
     for (const ext of extensions) {
         const fullPath = join(directory, `${name}.${ext}`);
         if (await pathExists(fullPath)) {
@@ -52,6 +54,12 @@ export const blogPosts: BlogPost[] = ${JSON.stringify(updatedData, null, 2)};
     await writeFile(filePath, fileContent, 'utf-8');
 }
 
+// Helper to update the placeholder JSON file
+async function updatePlaceholderFile(updatedData: PlaceholderImages) {
+    const filePath = join(process.cwd(), 'src', 'lib', 'placeholder-images.json');
+    await writeFile(filePath, JSON.stringify(updatedData, null, 2), 'utf-8');
+}
+
 // Main consolidated upload action
 export async function uploadFile(formData: FormData): Promise<{ success: boolean; message: string; path?: string; prompt?: string }> {
   const file = formData.get('file') as File | null;
@@ -66,7 +74,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
     const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
-    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'pdf', 'doc', 'docx', 'mp4'];
+    const allowedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'tiff', 'ico', 'pdf', 'doc', 'docx', 'mp4', 'mov', 'wmv'];
     if (!allowedExtensions.includes(extension)) {
         return { success: false, message: `Invalid file type. Please upload one of: ${allowedExtensions.join(', ')}` };
     }
@@ -90,10 +98,7 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
             await unlink(oldImageFullPath);
         }
         
-        if (imageSlot === 'about-teaser-video') {
-             filename = 'about-teaser-video.mp4';
-             publicPath = `/uploads/${filename}`;
-        } else if (imageSlot === 'main-logo') {
+        if (imageSlot === 'main-logo') {
             filename = 'logo.png'; // Force png for consistency
             targetDir = publicDir;
             publicPath = `/${filename}`;
@@ -117,6 +122,13 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
              // Covers other website slots
             filename = `${slotName}.${extension}`;
             publicPath = `/uploads/${filename}`;
+            
+            // Update placeholder-images.json if the slot exists there
+            if (imageSlot in placeholderImages) {
+              const currentPlaceholders: PlaceholderImages = JSON.parse(await readFile(join(process.cwd(), 'src', 'lib', 'placeholder-images.json'), 'utf-8'));
+              currentPlaceholders[imageSlot as keyof PlaceholderImages].src = publicPath;
+              await updatePlaceholderFile(currentPlaceholders);
+            }
         }
         
         const path = join(targetDir, filename);
@@ -168,3 +180,5 @@ export async function uploadFile(formData: FormData): Promise<{ success: boolean
     return { success: false, message: 'An unknown error occurred during file upload.' };
   }
 }
+
+    

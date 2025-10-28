@@ -74,5 +74,9 @@
   "about-teaser-video": {
     "src": "/uploads/about-teaser-video.mp4",
     "hint": "roofing team video"
+  },
+  "hero-video": {
+    "src": "/uploads/hero-video.mp4",
+    "hint": "roofing drone footage"
   }
 }

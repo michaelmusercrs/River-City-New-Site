@@ -15,6 +15,7 @@ import { reviews } from '@/lib/reviews-data';
 import { ReviewCard } from '@/components/ReviewCard';
 import Image from 'next/image';
 import StaticImage from '@/components/StaticImage';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 const services = [
   {
@@ -54,9 +55,12 @@ export default function Home() {
   const generalReviews = reviews.filter(r => !r.teamMemberSlugs || r.teamMemberSlugs.length === 0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
-
+  const [heroVideoUrl, setHeroVideoUrl] = useState('');
+  const [teaserVideoUrl, setTeaserVideoUrl] = useState('');
 
   useEffect(() => {
+    setHeroVideoUrl(placeholderImages['hero-video'].src);
+    setTeaserVideoUrl(placeholderImages['about-teaser-video'].src);
     const timer = setTimeout(() => setLoading(false), 2000); // Simulate loading time
     return () => clearTimeout(timer);
   }, []);
@@ -109,14 +113,14 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/60 z-10" />
         <video
           ref={videoRef}
+          key={heroVideoUrl}
           className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
           autoPlay
           muted
           loop={!hasPlayedOnce}
           playsInline
         >
-          {/* To use your own video, upload it to public/ and change the src below */}
-          <source src="/uploads/hero-video.mp4" type="video/mp4" />
+          <source src={heroVideoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="z-20 container mx-auto px-4">
@@ -165,9 +169,9 @@ export default function Home() {
                 loop
                 muted
                 playsInline
-                key="/uploads/about-teaser-video.mp4" 
+                key={teaserVideoUrl}
               >
-                <source src="/uploads/about-teaser-video.mp4" type="video/mp4" />
+                <source src={teaserVideoUrl} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -259,3 +263,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

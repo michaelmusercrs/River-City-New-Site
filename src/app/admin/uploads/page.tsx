@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useRef, useMemo } from 'react';
@@ -28,9 +27,8 @@ type UploadResult = {
 
 const websiteImageSlots = [
     { label: "Main Logo (Header/Footer)", value: "main-logo" },
-    { label: "Homepage Hero Image", value: "hero-main" },
-    { label: "Homepage About Teaser Image", value: "about-teaser" },
-    { label: "Homepage About Teaser (Video)", value: "about-teaser-video" },
+    { label: "Homepage Hero Video", value: "hero-video" },
+    { label: "Homepage About Teaser Video", value: "about-teaser-video" },
     { label: "About Page - Owners", value: "about-owners" },
     { label: "Services - Residential", value: "service-residential" },
     { label: "Services - Commercial", value: "service-commercial" },
@@ -44,6 +42,9 @@ const websiteImageSlots = [
     { label: "Cert - Google Guaranteed", value: "cert-google" },
     { label: "Cert - Boral", value: "cert-boral" },
     { label: "Cert - PROCAT", value: "cert-procat" },
+    { label: "IKO CodePlus Page Logo", value: "iko-codeplus-logo" },
+    { label: "IKO Class 3 Hail Image", value: "iko-class3-hail" },
+    { label: "IKO Class 4 Hail Image", value: "iko-class4-hail" },
 ];
 
 const blogImageSlots = blogPosts.map(post => ({
@@ -113,10 +114,10 @@ export default function FileUploadPage() {
                 <CardHeader>
                     <CardTitle className="text-2xl font-bold flex items-center gap-2">
                         <UploadCloud className="h-8 w-8 text-primary"/>
-                        File Uploads
+                        Media Manager
                     </CardTitle>
                     <CardDescription>
-                        Use "Website Slots" for specific images like logos or page banners. Use "Smart Upload" for general project photos. To manage team member photos, please go to the "Manage Profiles" page.
+                        Use "Website Slots" for specific images and videos like logos or page banners. Use "Smart Upload" for general project photos. To manage team member photos, please go to the "Manage Profiles" page.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -216,3 +217,5 @@ export default function FileUploadPage() {
     </div>
   );
 }
+
+    
