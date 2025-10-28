@@ -4,7 +4,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Editor } from '@monaco-editor/react';
 import { Button } from '@/components/ui/button';
-import { Copy, Terminal } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -124,25 +124,6 @@ DO=all
 `
 
 export default function DeploymentScriptPage() {
-    const { toast } = useToast();
-
-    const handleCopy = (content: string, title: string) => {
-      try {
-        navigator.clipboard.writeText(content);
-        toast({
-            title: "Copied to clipboard!",
-            description: `The ${title} has been copied to your clipboard.`,
-        });
-      } catch (err) {
-         toast({
-            variant: "destructive",
-            title: "Copy Failed",
-            description: "Could not copy to clipboard. Please copy the content manually.",
-        });
-        console.error("Failed to copy to clipboard:", err);
-      }
-    };
-
   return (
     <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -178,10 +159,6 @@ export default function DeploymentScriptPage() {
                                 This script reads configuration from a <code>.env</code> file.
                             </CardDescription>
                         </div>
-                        <Button variant="outline" size="sm" onClick={() => handleCopy(deploymentScript, 'deployment script')}>
-                            <Copy className="mr-2 h-4 w-4" />
-                            Copy Script
-                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -214,10 +191,6 @@ export default function DeploymentScriptPage() {
                                 Create this file in the same directory as your script to configure the variables.
                             </CardDescription>
                         </div>
-                        <Button variant="outline" size="sm" onClick={() => handleCopy(envFileContent, '.env content')}>
-                            <Copy className="mr-2 h-4 w-4" />
-                            Copy Content
-                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>

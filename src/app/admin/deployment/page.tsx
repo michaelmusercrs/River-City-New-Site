@@ -82,23 +82,6 @@ function doPost(e) {
 export default function DeploymentScriptPage() {
     const { toast } = useToast();
 
-    const handleCopy = (content: string, title: string) => {
-      try {
-        navigator.clipboard.writeText(content);
-        toast({
-            title: "Copied to clipboard!",
-            description: `The ${title} has been copied to your clipboard.`,
-        });
-      } catch (err) {
-        toast({
-            variant: "destructive",
-            title: "Copy Failed",
-            description: "Could not copy the content. Please copy it manually.",
-        });
-        console.error("Failed to copy to clipboard:", err);
-      }
-    };
-
   return (
     <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -140,10 +123,6 @@ export default function DeploymentScriptPage() {
                                 Copy this code into your new Apps Script project.
                             </CardDescription>
                         </div>
-                        <Button variant="outline" size="sm" onClick={() => handleCopy(deploymentScript, 'Google Apps Script')}>
-                            <Copy className="mr-2 h-4 w-4" />
-                            Copy Script
-                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
