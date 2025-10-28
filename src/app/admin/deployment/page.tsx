@@ -3,9 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Editor } from '@monaco-editor/react';
-import { Button } from '@/components/ui/button';
-import { Copy, Terminal, AlertTriangle } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Terminal } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const deploymentScript = `
@@ -80,8 +78,6 @@ function doPost(e) {
 `;
 
 export default function DeploymentScriptPage() {
-    const { toast } = useToast();
-
   return (
     <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto space-y-8">

@@ -3,9 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Editor } from '@monaco-editor/react';
-import { Button } from '@/components/ui/button';
 import { Terminal } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const deploymentScript = `#!/usr/bin/env bash
