@@ -22,7 +22,7 @@ import { ReviewCard } from '@/components/ReviewCard';
 import { Badge } from '@/components/ui/badge';
 import type { TeamMember } from '@/lib/team-data-client';
 import { useEffect, useState, useRef } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, notFound } from 'next/navigation';
 
 async function generateVCard(name: string, role: string, phone: string, email: string, profileUrl: string) {
     const nameParts = name.split(' ');
@@ -47,7 +47,8 @@ END:VCARD`;
 export default function TeamMemberPage() {
   const params = useParams();
   const slug = params.slug as string;
-  const [member, setMember] = useState<TeamMember | undefined>(undefined);
+  const [member, setMember] = useState<TeamMember | null>(null);
+  const [loading, setLoading] = useState(true);
   const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -58,11 +59,13 @@ export default function TeamMemberPage() {
     if (memberData) {
       setMember(memberData);
     }
+    setLoading(false);
   }, [slug]);
 
   useEffect(() => {
     const generateAndDrawQrCode = async () => {
-      if (isQrDialogOpen && member?.phone && member?.altEmail && canvasRef.current) {
+      // This effect runs only on the client, and only when the dialog is open and we have a member
+      if (isQrDialogOpen && member?.phone && member?.altEmail && canvasRef.current && typeof window !== 'undefined') {
         try {
           const host = window.location.host;
           const protocol = window.location.protocol;
@@ -81,19 +84,22 @@ export default function TeamMemberPage() {
     generateAndDrawQrCode();
   }, [isQrDialogOpen, member]);
 
+  if (loading) {
+    return (
+        <div className="container mx-auto px-4 py-16">
+            <Button asChild variant="ghost" className="mb-8">
+                <Link href="/team">
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Back to Team
+                </Link>
+            </Button>
+            <div>Loading profile...</div>
+        </div>
+    )
+  }
   
   if (!member) {
-    return (
-      <div className="container mx-auto px-4 py-16">
-        <Button asChild variant="ghost" className="mb-8">
-            <Link href="/team">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Team
-            </Link>
-        </Button>
-        <div>Loading profile...</div>
-      </div>
-    );
+    notFound();
   }
 
   return (
@@ -130,18 +136,22 @@ export default function TeamMemberPage() {
                      {member.category !== 'In Loving Memory' && (
                         <>
                             <div className="mt-6 space-y-4 text-left w-full">
+                                {member.altEmail && (
                                 <div className="flex items-center gap-4">
                                     <Mail className="h-5 w-5 text-muted-foreground" />
-                                    <a href={`mailto:${member.altEmail}`} className="text-foreground hover:text-primary transition-colors">
+                                    <a href={`mailto:${member.altEmail}`} className="text-foreground hover:text-primary transition-colors break-all">
                                         {member.altEmail}
                                     </a>
                                 </div>
+                                )}
+                                {member.phone && (
                                 <div className="flex items-center gap-4">
                                     <Phone className="h-5 w-5 text-muted-foreground" />
                                     <a href={`tel:${member.phone}`} className="text-foreground hover:text-primary transition-colors">
                                         {member.phone}
                                     </a>
                                 </div>
+                                )}
                             </div>
                             <Button asChild size="lg" className="mt-8 w-full">
                                 <Link href="/contact">Contact {member.name.split(' ')[0]}</Link>
