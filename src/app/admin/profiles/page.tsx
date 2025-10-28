@@ -1,16 +1,24 @@
 
+'use client';
+
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { teamMembers as getAllTeamMembers, teamCategories } from '@/lib/team-data';
+import { teamMembers as getAllTeamMembers, teamCategories } from '@/lib/team-data-client';
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useEffect, useState } from 'react';
+import type { TeamMember } from '@/lib/team-data-client';
 
-// Force the page to be dynamically rendered to ensure fresh data
-export const revalidate = 0;
 
-export default async function ManageProfilesPage() {
-  const allMembers = await getAllTeamMembers();
+export default function ManageProfilesPage() {
+  const [allMembers, setAllMembers] = useState<TeamMember[]>([]);
+
+  useEffect(() => {
+    // Client-side fetch/set of team members
+    setAllMembers(getAllTeamMembers);
+  }, []);
+
 
   return (
     <div className="container mx-auto px-4 py-12">
