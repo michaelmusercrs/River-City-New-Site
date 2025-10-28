@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles, Image as ImageIcon, User } from 'lucide-react';
+import { CheckCircle, UploadCloud, XCircle, Loader2, Sparkles, Image as ImageIcon, User, Video } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { uploadFile } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -15,7 +15,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { blogPosts } from '@/lib/blog-data';
-import { teamMembers } from '@/lib/team-data-client';
+import Image from 'next/image';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 type UploadResult = {
   fileName: string;
@@ -60,6 +61,25 @@ export default function FileUploadPage() {
   const [file, setFile] = useState<File | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+
+  const selectedMedia = useMemo(() => {
+    if (!selectedSlot) return null;
+
+    if (selectedSlot.startsWith('blog-')) {
+        const slug = selectedSlot.replace('blog-', '');
+        const post = blogPosts.find(p => p.slug === slug);
+        return post ? { src: post.image, type: 'image' } : null;
+    }
+
+    const slotData = placeholderImages[selectedSlot as keyof typeof placeholderImages];
+    if (slotData) {
+        const isVideo = slotData.src.endsWith('.mp4');
+        return { src: slotData.src, type: isVideo ? 'video' : 'image' };
+    }
+    
+    return null;
+  }, [selectedSlot]);
   
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
@@ -100,6 +120,9 @@ export default function FileUploadPage() {
   const onFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    if(selectedSlot) {
+        formData.set('imageSlot', selectedSlot);
+    }
     handleFormSubmit(formData);
   }
 
@@ -133,7 +156,7 @@ export default function FileUploadPage() {
                                     <CardContent className="pt-6 space-y-4">
                                         <div className="space-y-2">
                                             <Label htmlFor="imageSlot">Target Slot</Label>
-                                            <Select name="imageSlot" required>
+                                            <Select name="imageSlot" required onValueChange={setSelectedSlot}>
                                                 <SelectTrigger>
                                                     <SelectValue placeholder="Select a destination for the file..." />
                                                 </SelectTrigger>
@@ -154,8 +177,32 @@ export default function FileUploadPage() {
                                             </Select>
                                             <p className="text-xs text-muted-foreground">Select where this file should be placed. This will overwrite any existing file in that slot.</p>
                                         </div>
+
+                                        {selectedMedia && selectedMedia.src && (
+                                            <div>
+                                                <Label>Current Media</Label>
+                                                <div className="mt-2 border rounded-lg p-2 bg-background flex items-center justify-center">
+                                                    {selectedMedia.type === 'video' ? (
+                                                        <div className="text-center">
+                                                            <Video className="h-16 w-16 mx-auto text-muted-foreground"/>
+                                                            <p className="text-sm text-muted-foreground mt-2">Current video: <span className="font-mono">{selectedMedia.src}</span></p>
+                                                        </div>
+                                                    ) : (
+                                                        <Image 
+                                                            src={selectedMedia.src}
+                                                            alt={`Preview for ${selectedSlot}`}
+                                                            width={200}
+                                                            height={120}
+                                                            className="object-contain rounded-md"
+                                                            key={selectedMedia.src}
+                                                        />
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+
                                         <div className="space-y-2">
-                                            <Label htmlFor="slot-file">File</Label>
+                                            <Label htmlFor="slot-file">New File</Label>
                                             <Input id="slot-file" name="file" type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*,video/mp4,.pdf,.doc,.docx" />
                                         </div>
                                     </CardContent>
@@ -217,5 +264,3 @@ export default function FileUploadPage() {
     </div>
   );
 }
-
-    
