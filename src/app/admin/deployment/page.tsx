@@ -1,8 +1,5 @@
 
-"use client";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Editor } from '@monaco-editor/react';
 import { Terminal } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -58,10 +55,7 @@ function doPost(e) {
     // This confirms to the website that the submission was received.
     return ContentService
       .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Email sent successfully.' }))
-      .setMimeType(ContentService.MimeType.JSON)
-      .withHeaders({
-        'Access-Control-Allow-Origin': '*' // Allows your website to make this request
-      });
+      .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
     Logger.log(error.toString());
@@ -69,10 +63,7 @@ function doPost(e) {
     // This tells the website that something went wrong.
     return ContentService
       .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
-      .setMimeType(ContentService.MimeType.JSON)
-      .withHeaders({
-        'Access-Control-Allow-Origin': '*'
-      });
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 `;
@@ -102,7 +93,7 @@ export default function DeploymentScriptPage() {
                             <li>Click "Deploy" &gt; "New deployment".</li>
                             <li>In the popup, click the gear icon next to "Select type" and choose "Web app".</li>
                             <li>In the "Who has access" dropdown, you **MUST** select **"Anyone"**. This is required for the form to work.</li>
-                            <li>Click "Deploy". You'll need to authorize the script's permissions.</li>
+                             <li>Click "Deploy". You'll need to authorize the script's permissions.</li>
                             <li>Copy the **Web app URL** it gives you. Go to the "Form Settings" page in this admin panel, paste the URL into the endpoint field, and save.</li>
                         </ol>
                       </AlertDescription>
@@ -122,22 +113,10 @@ export default function DeploymentScriptPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="border rounded-md overflow-hidden">
-                         <Editor
-                            height="60vh"
-                            language="javascript"
-                            theme="vs-dark"
-                            value={deploymentScript}
-                            options={{
-                                readOnly: true,
-                                domReadOnly: true,
-                                minimap: { enabled: false },
-                                scrollbar: {
-                                    vertical: 'auto'
-                                },
-                                wordWrap: 'on'
-                            }}
-                        />
+                    <div className="border rounded-md overflow-hidden bg-[#1e1e1e] p-4">
+                        <pre className="text-sm text-white overflow-x-auto">
+                            <code>{deploymentScript}</code>
+                        </pre>
                     </div>
                 </CardContent>
             </Card>

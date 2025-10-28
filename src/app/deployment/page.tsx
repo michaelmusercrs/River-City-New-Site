@@ -1,8 +1,5 @@
 
-"use client";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Editor } from '@monaco-editor/react';
 import { Terminal } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -160,22 +157,10 @@ export default function DeploymentScriptPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="border rounded-md overflow-hidden">
-                         <Editor
-                            height="60vh"
-                            language="shell"
-                            theme="vs-dark"
-                            value={deploymentScript}
-                            options={{
-                                readOnly: true,
-                                domReadOnly: true,
-                                minimap: { enabled: false },
-                                scrollbar: {
-                                    vertical: 'auto'
-                                },
-                                wordWrap: 'on'
-                            }}
-                        />
+                     <div className="border rounded-md overflow-hidden bg-[#1e1e1e] p-4">
+                        <pre className="text-sm text-white overflow-x-auto">
+                            <code>{deploymentScript}</code>
+                        </pre>
                     </div>
                 </CardContent>
             </Card>
@@ -192,22 +177,10 @@ export default function DeploymentScriptPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="border rounded-md overflow-hidden">
-                         <Editor
-                            height="30vh"
-                            language="shell"
-                            theme="vs-dark"
-                            value={envFileContent}
-                            options={{
-                                readOnly: true,
-                                domReadOnly: true,
-                                minimap: { enabled: false },
-                                scrollbar: {
-                                    vertical: 'auto'
-                                },
-                                wordWrap: 'on'
-                            }}
-                        />
+                    <div className="border rounded-md overflow-hidden bg-[#1e1e1e] p-4">
+                        <pre className="text-sm text-white overflow-x-auto">
+                            <code>{envFileContent}</code>
+                        </pre>
                     </div>
                 </CardContent>
             </Card>
